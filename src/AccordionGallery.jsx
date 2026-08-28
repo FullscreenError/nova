@@ -85,7 +85,7 @@ export default function AccordionGallery({
           <div className="aa-detail" ref={element => detailRefs.current[index] = element}>
             <div className="aa-detail-top"><span>{item.en}</span><ArrowUpRight size={20}/></div>
             <div><Icon size={30}/><h3>{item.title}</h3><p>{item.text}</p></div>
-            <small>INTEGRATED SERVICE · NOVA NUTRA</small>
+            <small>INTEGRATED SERVICE · MINGRI HEALTH</small>
           </div></div>
         </BorderGlow>
       </a>

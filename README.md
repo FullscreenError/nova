@@ -1,4 +1,4 @@
-# NOVA NUTRA 公司官网
+# MINGRI HEALTH 公司官网
 
 React + Vite 单页公司官网，围绕配方研发、自有生产、OEM/ODM、
 自有品牌和国际贸易交付组织内容。

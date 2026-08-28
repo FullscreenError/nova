@@ -20,11 +20,11 @@ export default function PrivacyPolicy(){
   const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'en')
   const text=translations[language]||translations.en
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
-  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=`${text.title} — NOVA NUTRA`},[language,text.title])
+  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=`${text.title} — MINGRI HEALTH`},[language,text.title])
   return <main className="privacy-page" id="main-content">
-    <header className="privacy-nav shell"><a href="/" translate="no"><span>N</span><b>NOVA NUTRA<small>HEALTH INNOVATION</small></b></a><div className="privacy-actions"><div role="group" aria-label="Language">{['zh','en','ru'].map(code=><button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><a href="/"><ArrowLeft size={17} aria-hidden="true"/>{text.back}</a></div></header>
+    <header className="privacy-nav shell"><a href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a><div className="privacy-actions"><div role="group" aria-label="Language">{['zh','en','ru'].map(code=><button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><a href="/"><ArrowLeft size={17} aria-hidden="true"/>{text.back}</a></div></header>
     <article className="privacy-content shell">
-      <p className="kicker">PRIVACY / NOVA NUTRA</p>
+      <p className="kicker">PRIVACY / MINGRI HEALTH</p>
       <h1>{text.title}</h1>
       <p className="privacy-updated">{text.updated}</p>
       <p className="privacy-intro">{text.intro}</p>
