@@ -26,7 +26,7 @@ export default function CardNav({ items, language = 'en', onLanguageChange, onCo
     const resize = () => gsap.set(nav, { height: nav.classList.contains('open') ? expandedHeight() : 68 })
     addEventListener('resize', resize)
     return () => { timeline.kill();removeEventListener('resize', resize) }
-  }, [ease, items])
+  }, [ease])
 
   const toggle = () => {
     if (open) {
@@ -62,9 +62,9 @@ export default function CardNav({ items, language = 'en', onLanguageChange, onCo
         <div className="card-nav-actions"><div className="language-switch" role="group" aria-label="Language">{['zh','en','ru'].map(code => <button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language === code ? 'active' : ''} onClick={() => onLanguageChange?.(code)}>{code === 'zh' ? '中' : code.toUpperCase()}</button>)}</div><a className="card-nav-cta" href="#contact" onClick={event=>{close();onContactClick?.(event)}}>{ctaLabel} <ArrowUpRight size={16} aria-hidden="true"/></a></div>
       </div>
       <div className="card-nav-content" aria-hidden={!open}>
-        {items.map((item, index) => <section key={item.label} ref={element => cardsRef.current[index] = element} className="nav-card" style={{ background:item.bgColor, color:item.textColor }}>
+        {items.map((item, index) => <section key={index} ref={element => cardsRef.current[index] = element} className="nav-card" style={{ background:item.bgColor, color:item.textColor }}>
           <div className="nav-card-head"><span>0{index + 1}</span><h3>{item.label}</h3></div>
-          <div className="nav-card-links">{item.links.map(link => <a key={link.label} href={link.href} onClick={close}><ArrowUpRight size={14}/>{link.label}</a>)}</div>
+          <div className="nav-card-links">{item.links.map(link => <a key={link.href} href={link.href} onClick={close}><ArrowUpRight size={14}/>{link.label}</a>)}</div>
         </section>)}
       </div>
     </nav>
