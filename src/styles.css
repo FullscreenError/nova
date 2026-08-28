@@ -166,3 +166,22 @@ body{background:var(--paper)}
 :where(a,button,input,textarea):focus-visible{outline:2px solid #477567;outline-offset:3px}
 :where(a,button){touch-action:manipulation}
 .nav-links a{transition:color .25s}.strength-grid article{transition:background-color .3s}
+
+/* Readability pass: keep the editorial hierarchy without sub-12px body copy. */
+.section-index,.kicker{font-size:12px;line-height:1.5}.brand small{font-size:10px;line-height:1.35}
+.nav-links,.nav-contact,.primary,.text-link{font-size:13px}.eyebrow{font-size:11px}.hero-bottom{font-size:10px}
+.portrait-visual>span,.status{font-size:10px}.contact-lines a{font-size:13px}.metrics span{font-size:11px}.section-head>p{font-size:14px}
+.object-logo{font-size:11px}.product-object small{font-size:10px}.project-meta>div:first-child{font-size:10px}.project-meta p{font-size:12px}
+.strength-grid small,.card-check{font-size:10px}.strength-grid p{font-size:14px}
+.proof-grid span{font-size:14px;line-height:1.45}.proof-grid small{font-size:10px;line-height:1.4}
+.company-principles strong{font-size:12px}.company-principles span{font-size:14px;line-height:1.65}
+.service-top{font-size:11px}.service-bento p{font-size:15px;line-height:1.75}.service-bento small{font-size:10px}
+.product-tile__copy>span{font-size:10px;line-height:1.4}.product-tile__copy p{font-size:15px;line-height:1.75}.product-tile__copy>div small{font-size:12px}
+.more-formats>span{font-size:13px}.more-formats small{font-size:10px;line-height:1.45}
+.process-list>li>span{font-size:11px}.process-list p{font-size:15px;line-height:1.65}
+.quality-list>article>span{font-size:10px}.quality-list p{font-size:14px;line-height:1.75}
+.certificate-wall-head span{font-size:10px}.certificate-wall-head>p{font-size:15px;line-height:1.75}.certificate-wall figcaption{font-size:11px;line-height:1.55}
+.dual-story>article>span{font-size:10px}.dual-story p{font-size:15px;line-height:1.8}
+.contact-button{font-size:14px}.footer-row p{font-size:11px;line-height:1.45}.footer-row>div>span,.footer-row>div>a{font-size:13px;line-height:1.5}.copyright{font-size:10px}
+html[lang="en"] .card-nav-cta,html[lang="ru"] .card-nav-cta{font-size:11px}
+@media(max-width:680px){.section-index,.kicker{font-size:11px}.hero-bottom{font-size:9px}.proof-grid span{font-size:13px}.proof-grid small{font-size:9px}.product-tile__copy p,.process-list p,.certificate-wall-head>p,.dual-story p{font-size:14px}.footer-row p{font-size:10px}.footer-row>div>span,.footer-row>div>a{font-size:12px}}

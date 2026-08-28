@@ -5,3 +5,10 @@
 /* Shared natural research palette */
 .business-page{background:var(--paper)}.business-language{background:#e6e8dc}.business-language button.active{background:var(--surface)}.business-body>aside>a:hover{background:var(--green-deep)}.business-service{background:var(--surface)}.business-service:nth-child(even){background:var(--sage)}.business-inquiry,.business-footer{background:var(--green-deep)}.business-footer h2 span{color:#a9bd81}
 .business-body>aside>a{transition:padding .25s,background-color .25s,color .25s}
+
+/* Readability pass */
+.business-brand small{font-size:10px;line-height:1.35}.business-language button{font-size:11px}.business-back{font-size:13px}
+.business-hero>div>p:last-child{font-size:15px;line-height:1.8}.business-body>aside>p{font-size:11px;line-height:1.45}
+.business-body>aside>a{font-size:14px}.business-body>aside span{font-size:10px}.business-service-head{font-size:11px}
+.business-title p{font-size:16px;line-height:1.8}.business-details small{font-size:10px}.business-details p{font-size:14px;line-height:1.65}
+.business-inquiry{font-size:13px}.business-footer p{font-size:12px;line-height:1.5}.business-footer a{font-size:14px}
