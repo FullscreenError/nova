@@ -24,3 +24,4 @@
 /* Expanded softgel collection */
 @media(max-width:900px){.real-product-card:last-child{grid-column:auto;display:flex;grid-template-columns:none}.real-product-card:last-child .real-product-image{aspect-ratio:1;min-height:0}}
 @media(max-width:600px){.real-product-card:last-child{display:flex}}
+.format-filter button svg{transition:opacity .25s,transform .25s}

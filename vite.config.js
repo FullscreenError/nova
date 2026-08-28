@@ -9,6 +9,7 @@ export default defineConfig({
         home: 'index.html',
         products: 'products.html',
         services: 'services.html',
+        privacy: 'privacy.html',
       },
     },
   },

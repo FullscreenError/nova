@@ -4,3 +4,4 @@
 
 /* Shared natural research palette */
 .business-page{background:var(--paper)}.business-language{background:#e6e8dc}.business-language button.active{background:var(--surface)}.business-body>aside>a:hover{background:var(--green-deep)}.business-service{background:var(--surface)}.business-service:nth-child(even){background:var(--sage)}.business-inquiry,.business-footer{background:var(--green-deep)}.business-footer h2 span{color:#a9bd81}
+.business-body>aside>a{transition:padding .25s,background-color .25s,color .25s}

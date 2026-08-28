@@ -11,6 +11,7 @@ import ProductCatalog from './ProductCatalog'
 import ShapeGrid from './ShapeGrid'
 import BusinessServices from './BusinessServices'
 import InquiryForm from './InquiryForm'
+import PrivacyPolicy from './PrivacyPolicy'
 import { localizedProductCopy } from './i18n'
 
 const LightPillar = React.lazy(() => import('./LightPillar'))
@@ -92,7 +93,7 @@ function App(){
   const navItems=[
     {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dce5d6',textColor:'#1c2d21',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
     {label:t('产品与服务','Products & services','Продукты'),bgColor:'#c8d5c0',textColor:'#16271b',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
-    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e7e1d4',textColor:'#302d22',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'}]},
+    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e7e1d4',textColor:'#302d22',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
   ]
 
   return <main id="main-content">
@@ -166,5 +167,6 @@ function App(){
 const pagePath = window.location.pathname.replace(/\/+$/, '') || '/'
 const isProductCatalog = pagePath.endsWith('/products') || pagePath.endsWith('/products.html')
 const isBusinessServices = pagePath.endsWith('/services') || pagePath.endsWith('/services.html')
-const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : <App/>
+const isPrivacyPolicy = pagePath.endsWith('/privacy') || pagePath.endsWith('/privacy.html')
+const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : isPrivacyPolicy ? <PrivacyPolicy/> : <App/>
 ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode>{rootPage}</React.StrictMode>)
