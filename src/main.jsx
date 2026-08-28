@@ -39,10 +39,10 @@ const productPhotos={
 }
 
 const serviceData = [
-  {icon:FlaskConical,no:'01',title:'配方与产品研发',en:'FORMULA & PRODUCT',text:'围绕目标人群、渠道和价格带，完成配方方向、剂型选择、打样与产品落地。',href:'/services.html#formula'},
-  {icon:Factory,no:'02',title:'OEM / ODM 制造',en:'OWN MANUFACTURING',text:'以自有生产体系承接成熟配方生产、定制开发、贴牌与包装协同。',href:'/services.html#manufacturing'},
-  {icon:Sparkles,no:'03',title:'自有品牌与成熟方案',en:'OWN BRAND & SOLUTIONS',text:'以真实品牌运营经验沉淀产品、包装与市场方法，为合作伙伴提供成熟方案。',href:'/services.html#solutions'},
-  {icon:Globe2,no:'04',title:'贸易与全球交付',en:'TRADE & DELIVERY',text:'协同标签、产品资料、包材与交付，让合作从样品稳定走向批量。',href:'/services.html#delivery'},
+  {icon:FlaskConical,no:'01',title:'配方与产品研发',en:'FORMULA & PRODUCT',text:'围绕目标人群、渠道和价格带，完成配方方向、剂型选择、打样与产品落地。',href:'/services#formula'},
+  {icon:Factory,no:'02',title:'OEM / ODM 制造',en:'OWN MANUFACTURING',text:'以自有生产体系承接成熟配方生产、定制开发、贴牌与包装协同。',href:'/services#manufacturing'},
+  {icon:Sparkles,no:'03',title:'自有品牌与成熟方案',en:'OWN BRAND & SOLUTIONS',text:'以真实品牌运营经验沉淀产品、包装与市场方法，为合作伙伴提供成熟方案。',href:'/services#solutions'},
+  {icon:Globe2,no:'04',title:'贸易与全球交付',en:'TRADE & DELIVERY',text:'协同标签、产品资料、包材与交付，让合作从样品稳定走向批量。',href:'/services#delivery'},
 ]
 
 const processData = [
@@ -138,8 +138,8 @@ function App(){
     <section className="products section" id="products"><div className="shell">
       <div className="section-index">03 / PRODUCT FORMATS</div>
       <div className="section-head"><div><p className="kicker">{t('产品剂型','Product formats','Формы продуктов')} / PRODUCT FORMATS</p><h2>{t('成熟剂型能力，','Proven formats,','Проверенные формы,')}<br/><span>{t('支持灵活定制。','built for customization.','готовые к адаптации.')}</span></h2></div><p>{t('从配方、口感与规格，到包装形式和市场定位，围绕真实销售场景推进产品落地。','Formula, taste, specification and packaging developed around real market needs.','Рецептура, вкус, спецификация и упаковка под реальные потребности рынка.')}</p></div>
-      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={320} particleCount={10} glowColor="71, 117, 103">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products.html?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)}/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>NOVA</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
-      <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products.html?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
+      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={320} particleCount={10} glowColor="71, 117, 103">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)}/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>NOVA</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
+      <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
     </div></section>
 
     <section className="process section shell" id="process">
@@ -163,5 +163,8 @@ function App(){
   </main>
 }
 
-const rootPage = window.location.pathname.endsWith('/products.html') ? <ProductCatalog products={products}/> : window.location.pathname.endsWith('/services.html') ? <BusinessServices/> : <App/>
+const pagePath = window.location.pathname.replace(/\/+$/, '') || '/'
+const isProductCatalog = pagePath.endsWith('/products') || pagePath.endsWith('/products.html')
+const isBusinessServices = pagePath.endsWith('/services') || pagePath.endsWith('/services.html')
+const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : <App/>
 ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode>{rootPage}</React.StrictMode>)
