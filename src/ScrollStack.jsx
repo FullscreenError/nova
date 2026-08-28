@@ -74,6 +74,7 @@ export default function ScrollStack({
     }
     measure()
     const reduced = matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if(reduced){cards.forEach(card=>{card.style.transform='none';card.style.filter='none';card.style.willChange='auto'});return}
     const lenis = new Lenis({ duration: reduced ? .01 : 1.05, smoothWheel: !reduced, syncTouch: true, lerp: reduced ? 1 : .1 })
     lenis.on('scroll', update)
     const raf = time => { lenis.raf(time); rafRef.current = requestAnimationFrame(raf) }

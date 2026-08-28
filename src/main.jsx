@@ -82,7 +82,7 @@ function App(){
   const t=(zh,en,ru)=>language==='zh'?zh:language==='en'?en:ru
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
   const openInquiry=event=>{event?.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'});setInquiryOpen(true)}
-  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('NOVA NUTRA — 营养健康产品研发与制造','NOVA NUTRA — Nutrition product development and manufacturing','NOVA NUTRA — Разработка и производство продуктов питания');const copyright=document.querySelector('.copyright');if(copyright)copyright.textContent=`© ${new Date().getFullYear()} NOVA NUTRA`},[language])
+  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('NOVA NUTRA — 营养健康产品研发与制造','NOVA NUTRA — Nutrition product development and manufacturing','NOVA NUTRA — Разработка и производство продуктов питания');const copyright=document.querySelector('.copyright');if(copyright)copyright.textContent=`© ${new Date().getFullYear()} NOVA NUTRA`;document.querySelector('.footer-row .brand')?.setAttribute('translate','no')},[language])
   const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
   const serviceTranslations = language === 'en'
     ? [['Formula & product development','Formulation, dosage form, sampling and product realization built around audience, channel and price point.'],['OEM / ODM manufacturing','Own manufacturing for proven formulas, custom development, private label and packaging.'],['Own brand & ready solutions','Brand operating experience translated into market-ready products, packaging and proven solutions.'],['Trade & global delivery','Coordinated labels, documentation, packaging and delivery for reliable cross-border execution.']]
@@ -139,7 +139,7 @@ function App(){
     <section className="products section" id="products"><div className="shell">
       <div className="section-index">03 / PRODUCT FORMATS</div>
       <div className="section-head"><div><p className="kicker">{t('产品剂型','Product formats','Формы продуктов')} / PRODUCT FORMATS</p><h2>{t('成熟剂型能力，','Proven formats,','Проверенные формы,')}<br/><span>{t('支持灵活定制。','built for customization.','готовые к адаптации.')}</span></h2></div><p>{t('从配方、口感与规格，到包装形式和市场定位，围绕真实销售场景推进产品落地。','Formula, taste, specification and packaging developed around real market needs.','Рецептура, вкус, спецификация и упаковка под реальные потребности рынка.')}</p></div>
-      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={320} particleCount={10} glowColor="71, 117, 103">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)}/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>NOVA</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
+      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={320} particleCount={10} glowColor="71, 117, 103">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)} width="1200" height="1200" loading="lazy" decoding="async"/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>NOVA</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
       <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
     </div></section>
 
@@ -164,9 +164,20 @@ function App(){
   </main>
 }
 
+function AccessibilityBoundary({children}){
+  React.useEffect(()=>{
+    const sync=()=>document.querySelectorAll('svg:not([aria-label])').forEach(icon=>icon.setAttribute('aria-hidden','true'))
+    sync()
+    const observer=new MutationObserver(sync)
+    observer.observe(document.body,{childList:true,subtree:true})
+    return()=>observer.disconnect()
+  },[])
+  return children
+}
+
 const pagePath = window.location.pathname.replace(/\/+$/, '') || '/'
 const isProductCatalog = pagePath.endsWith('/products') || pagePath.endsWith('/products.html')
 const isBusinessServices = pagePath.endsWith('/services') || pagePath.endsWith('/services.html')
 const isPrivacyPolicy = pagePath.endsWith('/privacy') || pagePath.endsWith('/privacy.html')
 const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : isPrivacyPolicy ? <PrivacyPolicy/> : <App/>
-ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode>{rootPage}</React.StrictMode>)
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><AccessibilityBoundary>{rootPage}</AccessibilityBoundary></React.StrictMode>)

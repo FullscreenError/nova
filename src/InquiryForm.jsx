@@ -36,8 +36,10 @@ export default function InquiryForm({open,onClose,language='en'}){
     }
     document.body.classList.add('inquiry-open')
     document.addEventListener('keydown',onKeyDown)
+    const beforeUnload=event=>{const dirty=formRef.current&&[...new FormData(formRef.current).values()].some(value=>String(value).trim());if(dirty){event.preventDefault();event.returnValue=''}}
+    window.addEventListener('beforeunload',beforeUnload)
     requestAnimationFrame(()=>closeRef.current?.focus())
-    return()=>{document.body.classList.remove('inquiry-open');document.removeEventListener('keydown',onKeyDown);previous?.focus?.()}
+    return()=>{document.body.classList.remove('inquiry-open');document.removeEventListener('keydown',onKeyDown);window.removeEventListener('beforeunload',beforeUnload);previous?.focus?.()}
   },[open,requestClose])
   const submit=async event=>{
     event.preventDefault()
