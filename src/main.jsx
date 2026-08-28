@@ -1,0 +1,153 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { ArrowDownRight, ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
+import './styles.css'
+import './ScrollStack.css'
+import CardNav from './CardNav'
+import BorderGlow from './BorderGlow'
+import AccordionGallery from './AccordionGallery'
+import MagicBento from './MagicBento'
+import ProductCatalog from './ProductCatalog'
+import ShapeGrid from './ShapeGrid'
+import BusinessServices from './BusinessServices'
+import InquiryForm from './InquiryForm'
+import { localizedProductCopy } from './i18n'
+
+const LightPillar = React.lazy(() => import('./LightPillar'))
+const Prism = React.lazy(() => import('./Prism'))
+
+const products = [
+  ['01','固体饮料','POWDER FORMULA','powder','linear-gradient(135deg,#c4d8ce,#e7ede7)','独立袋装、罐装及条包粉剂方案，覆盖蛋白肽、益生菌与综合营养配方。',['速溶粉','独立条包','罐装']],
+  ['02','压片糖果','TABLET CANDY','tablet','linear-gradient(135deg,#cdd9da,#edf0eb)','适用于维生素、矿物质与植物提取物的便携片剂产品开发。',['咀嚼片','含片','泡腾片']],
+  ['03','饮品','ORAL LIQUID','drink','linear-gradient(135deg,#d8e0d3,#eef1e7)','口服液、玻璃瓶及便携液体袋装方案，兼顾风味、稳定性与饮用体验。',['口服液','液体袋','玻璃瓶']],
+  ['04','软糖','FUNCTIONAL GUMMY','gummy','linear-gradient(135deg,#e2d4c2,#f1e9dd)','高接受度的功能营养零食化载体，提供多种造型、口感及果味选择。',['果胶软糖','低糖','定制造型']],
+  ['05','软胶囊','SOFTGEL','softgel','linear-gradient(135deg,#dfd2b8,#f1eadb)','适用于油脂、脂溶性维生素与复合营养油的密封胶囊剂型。',['植物胶','明胶','油脂配方']],
+  ['06','硬胶囊','HARD CAPSULE','capsule','linear-gradient(135deg,#bdcec8,#e8ede9)','成熟稳定的粉末与颗粒灌装方案，支持植物胶囊和多规格选择。',['植物胶囊','粉末灌装','颗粒灌装']],
+  ['07','膏方','NUTRITION PASTE','paste','linear-gradient(135deg,#d6c8b8,#eee7dd)','面向滋补营养场景的浓缩膏滋产品。',['膏滋','浓缩配方','袋装']],
+  ['08','能量棒','ENERGY BAR','bar','linear-gradient(135deg,#c9cdbb,#ebeadd)','面向运动、代餐和户外场景的固体营养方案。',['蛋白棒','谷物棒','代餐']],
+  ['09','果冻','FUNCTIONAL JELLY','jelly','linear-gradient(135deg,#c8dbd4,#e8efea)','适配美容、能量及日常营养场景的即食剂型。',['吸吸冻','杯装','条包']],
+  ['10','茶包','FUNCTIONAL TEA','tea','linear-gradient(135deg,#becdbd,#e5ebe2)','支持草本复配与独立包装的袋泡茶产品。',['袋泡茶','草本复配','独立包装']],
+].map(([id,title,en,shape,bg,desc,tags])=>({id,title,en,shape,bg,desc,tags}))
+
+const productPhotos={
+  powder:{src:'/solid-beverage-product.jpg',alt:['罐装固体饮料与粉末产品展示','Solid beverage powder and canister product display','Порошковый напиток и банка продукта']},
+  tablet:{src:'/tablet-candy-product.png',alt:['袋装压片糖果产品展示','Pouch of portable tablet candy','Упаковка таблетированных конфет']},
+  drink:{src:'/oral-liquid-product.jpg',alt:['罐装便携饮品与独立小瓶产品展示','Portable drink tubes and canister product display','Портативные напитки во флаконах и банке']},
+  gummy:{src:'/gummy-product.jpg',alt:['罐装红色营养软糖产品展示','Red nutrition gummies in a clear bottle','Красные жевательные витамины в банке']},
+  softgel:{src:'/softgel-product.jpg',alt:['金色透明软胶囊产品展示','Golden translucent softgel capsules','Золотистые прозрачные мягкие капсулы']},
+  capsule:{src:'/hard-capsule-product.jpg',alt:['白色硬胶囊产品展示','White hard capsules product display','Белые твердые капсулы']},
+}
+
+const serviceData = [
+  {icon:FlaskConical,no:'01',title:'配方与产品研发',en:'FORMULA & PRODUCT',text:'围绕目标人群、渠道和价格带，完成配方方向、剂型选择、打样与产品落地。',href:'/services.html#formula'},
+  {icon:Factory,no:'02',title:'OEM / ODM 制造',en:'OWN MANUFACTURING',text:'以自有生产体系承接成熟配方生产、定制开发、贴牌与包装协同。',href:'/services.html#manufacturing'},
+  {icon:Sparkles,no:'03',title:'自有品牌与成熟方案',en:'OWN BRAND & SOLUTIONS',text:'以真实品牌运营经验沉淀产品、包装与市场方法，为合作伙伴提供成熟方案。',href:'/services.html#solutions'},
+  {icon:Globe2,no:'04',title:'贸易与全球交付',en:'TRADE & DELIVERY',text:'协同标签、产品资料、包材与交付，让合作从样品稳定走向批量。',href:'/services.html#delivery'},
+]
+
+const processData = [
+  ['需求定义','明确市场、渠道、人群、剂型与目标成本'],
+  ['方案与配方','评估成熟配方或进入定制研发'],
+  ['样品测试','确认口感、规格、稳定性与包装方向'],
+  ['合规与包材','协同标签、产品资料和包装落地'],
+  ['规模生产','按确认标准组织生产与质量控制'],
+  ['交付复盘','完成交付并支持后续产品迭代'],
+]
+
+const qualityData = [
+  ['原料管理','从供应商与来料环节开始建立质量边界。'],
+  ['过程控制','围绕配方、工艺、环境与批次执行过程管理。'],
+  ['检测与留样','按产品和市场要求安排检测、记录与留样。'],
+  ['批次追溯','让原料、生产、检验与交付信息保持可追溯。'],
+]
+
+function App(){
+  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'zh')
+  const [inquiryOpen,setInquiryOpen]=React.useState(false)
+  const t=(zh,en,ru)=>language==='zh'?zh:language==='en'?en:ru
+  const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
+  const openInquiry=event=>{event?.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'});setInquiryOpen(true)}
+  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language},[language])
+  const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
+  const serviceTranslations = language === 'en'
+    ? [['Formula & product development','Formulation, dosage form, sampling and product realization built around audience, channel and price point.'],['OEM / ODM manufacturing','Own manufacturing for proven formulas, custom development, private label and packaging.'],['Own brand & ready solutions','Brand operating experience translated into market-ready products, packaging and proven solutions.'],['Trade & global delivery','Coordinated labels, documentation, packaging and delivery for reliable cross-border execution.']]
+    : language === 'ru'
+      ? [['Разработка рецептур','Рецептура, форма продукта, образцы и запуск с учетом аудитории, канала и цены.'],['OEM / ODM производство','Собственное производство, разработка под заказ, private label и упаковка.'],['Собственный бренд','Опыт собственного бренда превращен в готовые продукты, упаковку и решения.'],['Торговля и поставки','Маркировка, документы, упаковка и надежная международная поставка.']]
+      : null
+  const displayServices = serviceTranslations ? serviceData.map((item,index)=>({...item,title:serviceTranslations[index][0],text:serviceTranslations[index][1]})) : serviceData
+  const navItems=[
+    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dce5d6',textColor:'#1c2d21',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
+    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#c8d5c0',textColor:'#16271b',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
+    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e7e1d4',textColor:'#302d22',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'}]},
+  ]
+
+  return <main>
+    <section className="hero" id="home">
+      <div className="hero-bg" aria-hidden="true">
+        <img className="hero-photo" src="/hero-realistic-capsule.webp" alt=""/>
+        <React.Suspense fallback={null}>
+          <LightPillar className="hero-pillar hero-pillar--realistic" topColor="#d9efba" bottomColor="#82ad8d" intensity={0.42} rotationSpeed={0.1} glowAmount={0.004} pillarWidth={3.2} pillarHeight={0.42} noiseIntensity={0.08} pillarRotation={-18} interactive quality="medium" mixBlendMode="soft-light"/>
+        </React.Suspense>
+        <div className="hero-photo-shade"/>
+        <ShapeGrid className="hero-shape-grid" speed={0.05} squareSize={96} direction="diagonal" borderColor="rgba(255,255,255,.32)" hoverFillColor="rgba(73,121,80,.22)" shape="square" hoverTrailAmount={4}/>
+      </div>
+      <CardNav items={navItems} language={language} onLanguageChange={changeLanguage} onContactClick={openInquiry} ctaLabel={t('联系合作','Work with us','Сотрудничество')}/>
+      <InquiryForm open={inquiryOpen} onClose={()=>setInquiryOpen(false)} language={language}/>
+      <div className="hero-content shell">
+        <div className="eyebrow"><span/>FORMULA · MANUFACTURING · GLOBAL DELIVERY</div>
+        <h1>{t('从配方研发到','From formula to','От рецептуры до')}<br/><span>{t('规模制造。','trusted manufacturing.','надежного производства.')}</span></h1>
+        <p>{t('集营养健康产品研发、生产、品牌运营与国际贸易于一体，为合作伙伴提供自有配方、OEM、ODM、贴牌及供应链服务。','An integrated partner for nutrition product development, manufacturing, own-brand operations and international trade.','Единый партнер по разработке, производству, брендингу и международной торговле продуктами для здоровья.')}</p>
+        <div className="hero-actions"><a className="primary" href="#services">{t('了解合作能力','Explore capabilities','Наши возможности')} <MoveRight size={18}/></a><a className="text-link" href="#about">{t('认识我们','About us','О компании')} <ArrowDownRight size={18}/></a></div>
+      </div>
+      <div className="hero-bottom shell"><span>HEALTH PRODUCTS, BUILT WITH EVIDENCE</span><span>CHINA · GLOBAL SUPPLY</span></div>
+    </section>
+
+    <section className="proof-strip"><div className="shell proof-grid">
+      {[[Factory,'自有生产体系','OWN MANUFACTURING'],[FlaskConical,'配方与产品研发','FORMULA DEVELOPMENT'],[PackageCheck,'OEM / ODM 与贴牌','PRIVATE LABEL'],[Globe2,'贸易与全球交付','GLOBAL DELIVERY']].map(([Icon,zh,en])=><div key={en}><Icon size={18}/><span>{language==='zh'?zh:en}<small>{en}</small></span></div>)}
+    </div></section>
+
+    <section className="about section shell" id="about">
+      <div className="section-index">01 / COMPANY & FACTORY</div>
+      <div className="about-grid company-grid">
+        <div className="portrait-card factory-card"><BorderGlow className="portrait-glow" edgeSensitivity={22} glowColor="94 128 77" backgroundColor="#d8dfd1" borderRadius={18} glowRadius={28} glowIntensity={0.55} coneSpread={22} fillOpacity={0.12} colors={['#789269','#b7c49d','#d7c9aa']}><div className="portrait-visual factory-visual"><img src="/factory-production-line.jpg" alt={t('现代化营养健康产品生产车间与自动化设备','Modern nutrition manufacturing workshop and automated production equipment','Современный производственный цех и автоматизированное оборудование')}/><span>RESEARCH · PRODUCTION<br/>QUALITY · DELIVERY</span></div></BorderGlow><div className="status"><i/>INTEGRATED HEALTH MANUFACTURING</div></div>
+        <div className="about-copy"><p className="kicker">{t('公司定位','Who we are','Кто мы')} / WHO WE ARE</p><h2>{t('不只生产产品，','More than manufacturing,','Больше, чем производство —')}<br/><span>{t('更理解产品如何走向市场。','we understand how products reach markets.','мы понимаем путь продукта на рынок.')}</span></h2><p className="lead">{t('我们既是营养健康产品制造商，也是自有品牌运营者与贸易服务伙伴。把研发、生产、包装、品牌和交付放在同一条链路上，为不同阶段的客户提供更清晰、更稳定的合作方式。','We manufacture nutrition products, operate our own brands and support international trade, connecting development, production, packaging, branding and delivery.','Мы производим продукты для здоровья, развиваем собственные бренды и обеспечиваем международные поставки в единой цепочке.')}</p></div>
+        <div className="company-principles">{['制造是基础','研发决定产品','质量建立信任','交付完成合作'].map((item,i)=><div key={item}><strong>0{i+1}</strong><span>{item}</span></div>)}</div>
+      </div>
+    </section>
+
+    <section className="services section" id="services"><div className="shell">
+      <div className="section-index">02 / CAPABILITIES</div>
+      <div className="section-head"><div><p className="kicker">{t('核心业务','What we do','Что мы делаем')} / WHAT WE DO</p><h2>{t('从一个产品想法，','From one product idea,','От идеи продукта')}<br/><span>{t('到稳定规模交付。','to reliable scale.','до стабильного производства.')}</span></h2></div><p>{t('根据客户所处阶段，提供成熟方案、定制开发、品牌贴牌或完整供应链合作。','Ready formulas, custom development, private label or an integrated supply chain.','Готовые рецептуры, разработка под заказ, private label или полная цепочка поставок.')}</p></div>
+      <div className="service-accordion"><AccordionGallery items={displayServices} defaultIndex={1} height={520} gap={12} expandRatio={0.56} duration={0.68} ease="power3.out" tilt={6} trigger="hover"/></div>
+    </div></section>
+
+    <section className="products section" id="products"><div className="shell">
+      <div className="section-index">03 / PRODUCT FORMATS</div>
+      <div className="section-head"><div><p className="kicker">{t('产品剂型','Product formats','Формы продуктов')} / PRODUCT FORMATS</p><h2>{t('成熟剂型能力，','Proven formats,','Проверенные формы,')}<br/><span>{t('支持灵活定制。','built for customization.','готовые к адаптации.')}</span></h2></div><p>{t('从配方、口感与规格，到包装形式和市场定位，围绕真实销售场景推进产品落地。','Formula, taste, specification and packaging developed around real market needs.','Рецептура, вкус, спецификация и упаковка под реальные потребности рынка.')}</p></div>
+      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={320} particleCount={10} glowColor="71, 117, 103">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products.html?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)}/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>NOVA</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
+      <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products.html?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
+    </div></section>
+
+    <section className="process section shell" id="process">
+      <div className="section-index">04 / OEM & ODM PROCESS</div>
+      <div className="section-head"><div><p className="kicker">OEM / ODM</p><h2>{t('每一步清晰，','A clear process,','Понятный процесс,')}<br/><span>{t('合作才更确定。','from brief to delivery.','от задачи до поставки.')}</span></h2></div><p>{t('根据项目复杂度调整流程，以阶段确认减少返工与信息损耗。','A staged process that reduces rework and keeps decisions aligned.','Поэтапный процесс снижает переделки и сохраняет согласованность решений.')}</p></div>
+      <ol className="process-list">{processData.map(([title,text],i)=><li key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowDownRight size={20}/></li>)}</ol>
+    </section>
+
+    <section className="quality section" id="quality"><div className="shell">
+      <div className="section-index">05 / QUALITY SYSTEM</div>
+      <div className="quality-layout"><div><p className="kicker">{t('质量体系','Quality system','Система качества')}</p><h2>{t('信赖不是一句口号，','Trust needs evidence,','Доверие требует доказательств,')}<br/><span>{t('而是可追溯的过程。','but a traceable process.','а процесс — прослеживаемости.')}</span></h2><p className="quality-intro">{t('质量信息建立在生产记录、检测结果与有效认证之上。具体认证范围和有效状态，以对应证书原件及最新审核结果为准。','Quality is supported by production records, testing and valid certifications. Certification scope and status are subject to the original documents and latest audits.','Качество подтверждается производственными записями, испытаниями и действующими сертификатами. Область и статус сертификации определяются оригиналами документов.')}</p></div><div className="quality-list">{qualityData.map(([title,text],i)=><article key={title}><span>Q{i+1}</span><div><h3>{title}</h3><p>{text}</p></div><Check size={18}/></article>)}</div></div>
+      <div className="certificate-wall"><div className="certificate-wall-head"><div><span>QUALIFICATIONS / CERTIFICATIONS</span><h3>{t('资质与认证','Qualifications & certifications','Квалификация и сертификаты')}</h3></div><p>{t('以真实资质、检测资料与持续审核，为产品合作建立清晰的信任基础。','Real qualifications, testing records and ongoing audits form a clear foundation for cooperation.','Реальные документы, испытания и регулярные аудиты создают основу доверия.')}</p></div><figure><img src="/certificate-wall.webp" alt={t('公司资质认证与荣誉证书展示墙','Company qualification, certification and honor wall','Стена сертификатов, квалификаций и наград компании')}/><figcaption>{t('认证范围、证书编号及有效期限以证书原件为准。','Certification scope, certificate numbers and validity are subject to the original documents.','Область сертификации, номера и сроки действия определяются оригиналами документов.')}</figcaption></figure></div>
+    </div></section>
+
+    <section className="brand-trade section shell">
+      <div className="section-index">06 / BRAND & GLOBAL TRADE</div>
+      <div className="dual-story"><article><span>OWN BRAND</span><h2>做自己的品牌，<br/><em>更理解品牌客户。</em></h2><p>从配方选择、包装表达，到市场反馈和产品迭代，自有品牌让我们的制造建议更接近真实商业环境。</p></article><article><span>GLOBAL TRADE</span><h2>让产品稳定生产，<br/><em>也稳定抵达。</em></h2><p>围绕目标市场协同产品资料、标签、包材与交付节点，让跨境合作从样品顺利进入批量。</p></article></div>
+    </section>
+
+    <footer className="contact" id="contact"><div className="contact-prism" aria-hidden="true"><React.Suspense fallback={null}><Prism height={3.6} baseWidth={5.8} scale={3.1} glow={0.62} bloom={0.7} noise={0.1} hueShift={-0.28} colorFrequency={0.72} timeScale={0.2} suspendWhenOffscreen/></React.Suspense></div><div className="contact-bg" aria-hidden="true"><img src="/factory-exterior-contact.webp" alt=""/><div className="contact-photo-overlay"/><div className="contact-ambient"/></div><div className="shell contact-inner"><div className="section-index">07 / START A PROJECT</div><div className="contact-main"><p className="kicker">{t('发起合作','Start a project','Начать проект')} / START A PROJECT</p><h2>{t('告诉我们你的市场、','Tell us your market,','Расскажите о рынке,')}<br/><span>{t('产品方向与预计数量。','product direction and expected volume.','продукте и планируемом объеме.')}</span></h2><p className="contact-note">{t('我们将根据需求梳理适合的配方、剂型与合作路径。欢迎通过邮箱或电话联系我们。','We will map the right formula, dosage form and cooperation route for your project. Contact us by email or phone.','Мы предложим подходящую рецептуру, форму продукта и модель сотрудничества. Свяжитесь с нами по почте или телефону.')}</p><a className="contact-button" href="mailto:mrjk168@outlook.com">mrjk168@outlook.com <ArrowUpRight size={22}/></a></div><div className="footer-row"><div className="brand light"><span className="brand-mark">N</span><span>NOVA NUTRA<small>HEALTH INNOVATION</small></span></div><div><p>WECHAT / PHONE</p><a href="tel:+8618024502228">+86 180 2450 2228</a></div><div><p>LOCATION</p><span>CHINA · GLOBAL SERVICE</span></div><div className="copyright">© 2024 NOVA NUTRA</div></div></div></footer>
+  </main>
+}
+
+const rootPage = window.location.pathname.endsWith('/products.html') ? <ProductCatalog products={products}/> : window.location.pathname.endsWith('/services.html') ? <BusinessServices/> : <App/>
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode>{rootPage}</React.StrictMode>)
