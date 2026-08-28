@@ -12,12 +12,22 @@ const copy={
 export default function InquiryForm({open,onClose,language='en'}){
   const labels=copy[language]||copy.en
   const closeRef=React.useRef(null)
+  const dialogRef=React.useRef(null)
   const [status,setStatus]=React.useState('idle')
   const [message,setMessage]=React.useState('')
+  const [errors,setErrors]=React.useState({})
   React.useEffect(()=>{
     if(!open)return
     const previous=document.activeElement
-    const onKeyDown=event=>{if(event.key==='Escape')onClose()}
+    const onKeyDown=event=>{
+      if(event.key==='Escape'){onClose();return}
+      if(event.key!=='Tab')return
+      const focusable=[...dialogRef.current?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]):not([tabindex="-1"]),textarea:not([disabled])')||[]]
+      if(!focusable.length)return
+      const first=focusable[0],last=focusable[focusable.length-1]
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+    }
     document.body.classList.add('inquiry-open')
     document.addEventListener('keydown',onKeyDown)
     requestAnimationFrame(()=>closeRef.current?.focus())
@@ -27,8 +37,12 @@ export default function InquiryForm({open,onClose,language='en'}){
     event.preventDefault()
     const form=event.currentTarget
     const data=Object.fromEntries(new FormData(form))
-    if(!data.name||!data.email||!data.market||!data.product||data.consent!=='accepted'){setStatus('error');setMessage(labels.required);return}
-    if(data.email&&!/^\S+@\S+\.\S+$/.test(data.email)){setStatus('error');setMessage(labels.invalidEmail);return}
+    const nextErrors={}
+    ;['name','email','market','product'].forEach(name=>{if(!data[name])nextErrors[name]=labels.required})
+    if(data.email&&!/^\S+@\S+\.\S+$/.test(data.email))nextErrors.email=labels.invalidEmail
+    if(data.consent!=='accepted')nextErrors.consent=labels.required
+    if(Object.keys(nextErrors).length){setErrors(nextErrors);setStatus('error');setMessage(labels.required);requestAnimationFrame(()=>form.elements[Object.keys(nextErrors)[0]]?.focus());return}
+    setErrors({})
     setStatus('sending');setMessage('')
     try{
       const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
@@ -46,17 +60,17 @@ export default function InquiryForm({open,onClose,language='en'}){
   }
   if(!open)return null
   return createPortal(<div className="inquiry-overlay" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}>
-    <section className="inquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
-      <header className="inquiry-head"><div><span>{labels.eyebrow}</span><h2 id="inquiry-title">{labels.title}</h2><p>{labels.intro}</p></div><button ref={closeRef} type="button" onClick={onClose} aria-label={labels.close}><X size={23}/></button></header>
+    <section ref={dialogRef} className="inquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
+      <header className="inquiry-head"><div><span>{labels.eyebrow}</span><h2 id="inquiry-title">{labels.title}</h2><p>{labels.intro}</p></div><button ref={closeRef} type="button" onClick={onClose} aria-label={labels.close}><X size={23} aria-hidden="true"/></button></header>
       <form className="inquiry-form" onSubmit={submit} noValidate>
         <input className="inquiry-honeypot" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true"/>
-        <label><span>{labels.name}</span><input name="name" maxLength="60" autoComplete="name" required/></label><label><span>{labels.phone}</span><input name="phone" maxLength="40" autoComplete="tel"/></label>
-        <label><span>{labels.email}</span><input name="email" type="email" maxLength="100" autoComplete="email" required/></label><label><span>{labels.company}</span><input name="company" maxLength="100" autoComplete="organization"/></label>
+        <label><span>{labels.name}</span><input name="name" maxLength="60" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={errors.name?'error-name':undefined}/>{errors.name&&<small id="error-name" className="field-error">{errors.name}</small>}</label><label><span>{labels.phone}</span><input name="phone" type="tel" inputMode="tel" maxLength="40" autoComplete="tel"/></label>
+        <label><span>{labels.email}</span><input name="email" type="email" maxLength="100" autoComplete="email" spellCheck="false" required aria-invalid={!!errors.email} aria-describedby={errors.email?'error-email':undefined}/>{errors.email&&<small id="error-email" className="field-error">{errors.email}</small>}</label><label><span>{labels.company}</span><input name="company" maxLength="100" autoComplete="organization"/></label>
         <label><span>{labels.role}</span><input name="role" maxLength="60" autoComplete="organization-title"/></label><label><span>{labels.channel}</span><input name="channel" maxLength="100"/></label>
-        <label><span>{labels.market}</span><input name="market" maxLength="100" required/></label><label><span>{labels.product}</span><input name="product" maxLength="160" required/></label>
+        <label><span>{labels.market}</span><input name="market" maxLength="100" autoComplete="off" required aria-invalid={!!errors.market} aria-describedby={errors.market?'error-market':undefined}/>{errors.market&&<small id="error-market" className="field-error">{errors.market}</small>}</label><label><span>{labels.product}</span><input name="product" maxLength="160" autoComplete="off" required aria-invalid={!!errors.product} aria-describedby={errors.product?'error-product':undefined}/>{errors.product&&<small id="error-product" className="field-error">{errors.product}</small>}</label>
         <label><span>{labels.volume}</span><input name="volume" maxLength="100"/></label><label className="inquiry-wide"><span>{labels.message}</span><textarea name="message" rows="2" maxLength="1200"/></label>
-        <label className="inquiry-consent inquiry-wide"><input name="consent" type="checkbox" value="accepted" required/><span><Check size={13}/>{labels.consent}</span></label>
-        <div className="inquiry-submit inquiry-wide"><p className={status==='error'?'is-error':status==='success'?'is-success':''} role="status">{message}</p><button type="submit" disabled={status==='sending'}>{status==='sending'?labels.sending:labels.submit}<ArrowUpRight size={17}/></button></div>
+        <label className="inquiry-consent inquiry-wide"><input name="consent" type="checkbox" value="accepted" required aria-invalid={!!errors.consent} aria-describedby={errors.consent?'error-consent':undefined}/><span><Check size={13} aria-hidden="true"/>{labels.consent}</span>{errors.consent&&<small id="error-consent" className="field-error">{errors.consent}</small>}</label>
+        <div className="inquiry-submit inquiry-wide"><p className={status==='error'?'is-error':status==='success'?'is-success':''} role="status">{message}</p><button type="submit" disabled={status==='sending'} aria-busy={status==='sending'}>{status==='sending'&&<span className="submit-spinner" aria-hidden="true"/>}{status==='sending'?labels.sending:labels.submit}<ArrowUpRight size={17} aria-hidden="true"/></button></div>
       </form>
     </section>
   </div>,document.body)

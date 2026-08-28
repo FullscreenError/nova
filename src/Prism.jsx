@@ -21,13 +21,17 @@ export default function Prism({ height=3.5, baseWidth=5.5, glow=.65, noise=.12, 
     const mesh=new Mesh(gl,{geometry:new Triangle(gl),program})
     const resize=()=>{renderer.setSize(container.clientWidth||1,container.clientHeight||1);res[0]=gl.drawingBufferWidth;res[1]=gl.drawingBufferHeight}
     const ro=new ResizeObserver(resize);ro.observe(container);resize()
-    let raf=0,visible=true
+    let raf=0,visible=true,pageVisible=!document.hidden
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const setRotation=t=>{const yaw=t*.28,pitch=Math.sin(t*.36)*.24,roll=Math.sin(t*.21)*.14;const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch),cz=Math.cos(roll),sz=Math.sin(roll);rot.set([cy*cz+sy*sx*sz,cx*sz,-sy*cz+cy*sx*sz,-cy*sz+sy*sx*cz,cx*cz,sy*sz+cy*sx*cz,sy*cx,-sx,cy*cx])}
     const start=performance.now()
-    const render=now=>{if(!visible)return;const t=(now-start)*.001*timeScale;program.uniforms.iTime.value=t;setRotation(t);renderer.render({scene:mesh});raf=requestAnimationFrame(render)}
-    const io=suspendWhenOffscreen?new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);cancelAnimationFrame(raf);if(visible)raf=requestAnimationFrame(render)}):null
+    const render=now=>{if(!visible||!pageVisible)return;const t=reduced?0:(now-start)*.001*timeScale;program.uniforms.iTime.value=t;setRotation(t);renderer.render({scene:mesh});if(!reduced)raf=requestAnimationFrame(render)}
+    const restart=()=>{cancelAnimationFrame(raf);if(visible&&pageVisible)raf=requestAnimationFrame(render)}
+    const io=suspendWhenOffscreen?new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);restart()}):null
+    const onVisibility=()=>{pageVisible=!document.hidden;restart()}
+    document.addEventListener('visibilitychange',onVisibility)
     io?.observe(container);raf=requestAnimationFrame(render)
-    return()=>{cancelAnimationFrame(raf);io?.disconnect();ro.disconnect();gl.canvas.remove()}
+    return()=>{cancelAnimationFrame(raf);io?.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',onVisibility);gl.canvas.remove()}
   },[baseWidth,bloom,colorFrequency,glow,height,hueShift,noise,scale,suspendWhenOffscreen,timeScale])
   return <div className="prism-container" ref={containerRef}/>
 }

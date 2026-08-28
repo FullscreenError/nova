@@ -60,16 +60,23 @@ export default function LightPillar({
     scene.add(new THREE.Mesh(geometry, material))
     let time = 0
     let last = performance.now()
+    let visible = true
+    let pageVisible = !document.hidden
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const fps = effectiveQuality === 'low' ? 30 : 60
-    const animate = now => { if (now-last >= 1000/fps) { time += .016*speedRef.current; material.uniforms.uTime.value=time;material.uniforms.uRotCos.value=Math.cos(time*.3);material.uniforms.uRotSin.value=Math.sin(time*.3);renderer.render(scene,camera);last=now } rafRef.current=requestAnimationFrame(animate) }
-    rafRef.current=requestAnimationFrame(animate)
+    const stop = () => { if(rafRef.current){cancelAnimationFrame(rafRef.current);rafRef.current=null} }
+    const animate = now => { if (now-last >= 1000/fps) { if(!reduced)time += .016*speedRef.current; material.uniforms.uTime.value=time;material.uniforms.uRotCos.value=Math.cos(time*.3);material.uniforms.uRotSin.value=Math.sin(time*.3);renderer.render(scene,camera);last=now } if(!reduced)rafRef.current=requestAnimationFrame(animate) }
+    const start = () => { if(visible&&pageVisible&&!rafRef.current)rafRef.current=requestAnimationFrame(animate) }
+    const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?start():stop()})
+    const handleVisibility = () => {pageVisible=!document.hidden;pageVisible?start():stop()}
+    observer.observe(container);document.addEventListener('visibilitychange',handleVisibility);start()
     const handleMouse = event => { if (!interactive) return; const rect=container.getBoundingClientRect();mouse.set((event.clientX-rect.left)/rect.width*2-1,-((event.clientY-rect.top)/rect.height*2-1)) }
     const handleResize = () => { const w=container.clientWidth,h=container.clientHeight;renderer.setSize(w,h);material.uniforms.uResolution.value.set(w,h) }
     container.addEventListener('pointermove',handleMouse,{passive:true});window.addEventListener('resize',handleResize,{passive:true})
-    return () => { cancelAnimationFrame(rafRef.current);container.removeEventListener('pointermove',handleMouse);window.removeEventListener('resize',handleResize);geometry.dispose();material.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();materialRef.current=null }
+    return () => { stop();observer.disconnect();document.removeEventListener('visibilitychange',handleVisibility);container.removeEventListener('pointermove',handleMouse);window.removeEventListener('resize',handleResize);geometry.dispose();material.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();materialRef.current=null }
   }, [bottomColor, glowAmount, intensity, interactive, noiseIntensity, pillarHeight, pillarRotation, pillarWidth, quality, supported, topColor])
 
   useEffect(() => { speedRef.current = rotationSpeed }, [rotationSpeed])
   if (!supported) return <div className={`light-pillar-fallback ${className}`} style={{ mixBlendMode }}/>
-  return <div ref={containerRef} className={`light-pillar-container ${className}`} style={{ mixBlendMode }}/>
+  return <div ref={containerRef} className={`light-pillar-container ${className}`} style={{ mixBlendMode }} aria-hidden="true"/>
 }

@@ -55,7 +55,6 @@ export default function AccordionGallery({
 
   const activate = index => setActive(index)
   const handleKey = (index, event) => {
-    if (event.key === 'Enter' && items[index].href) { window.location.href = items[index].href; return }
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
       event.preventDefault(); activate((index + 1) % items.length)
     } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
@@ -63,21 +62,19 @@ export default function AccordionGallery({
     }
   }
 
-  return <div ref={rootRef} className="advantage-accordion" style={{ '--aa-gap': `${gap}px`, height }} role="list" aria-label={ariaLabel}>
+  return <nav ref={rootRef} className="advantage-accordion" style={{ '--aa-gap': `${gap}px`, height }} aria-label={ariaLabel}>
     {items.map((item, index) => {
       const Icon = item.icon
       const open = active === index
-      return <article
+      return <a
         key={item.no}
+        href={item.href}
         ref={element => panelRefs.current[index] = element}
         className={`aa-panel aa-panel--${index + 1}${open ? ' is-active' : ''}`}
         onMouseEnter={() => trigger === 'hover' && activate(index)}
-        onClick={() => item.href ? window.location.href = item.href : activate(index)}
         onFocus={() => activate(index)}
         onKeyDown={event => handleKey(index, event)}
-        role="listitem"
-        tabIndex="0"
-        aria-current={open ? 'true' : undefined}
+        aria-expanded={open}
       >
         <BorderGlow className="advantage-glow" edgeSensitivity={20} glowColor="158 40 72" backgroundColor="transparent" borderRadius={0} glowRadius={24} glowIntensity={0.52} coneSpread={21} fillOpacity={0} colors={['#a5d6c2','#b9d7df','#e3d4ae']}>
           <div className="aa-panel-content"><div className="aa-visual" ref={element => visualRefs.current[index] = element} aria-hidden="true">
@@ -91,7 +88,7 @@ export default function AccordionGallery({
             <small>INTEGRATED SERVICE · NOVA NUTRA</small>
           </div></div>
         </BorderGlow>
-      </article>
+      </a>
     })}
-  </div>
+  </nav>
 }

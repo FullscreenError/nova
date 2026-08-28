@@ -72,10 +72,10 @@ export default function ProductCatalog({products}){
 
   React.useEffect(()=>{document.title=t(['产品目录 — NOVA NUTRA','Product catalog — NOVA NUTRA','Каталог продуктов — NOVA NUTRA']);document.documentElement.lang=language==='zh'?'zh-CN':language},[language])
 
-  return <main className="catalog-page">
+  return <main className="catalog-page" id="main-content">
     <header className="catalog-nav shell">
-      <a className="catalog-brand" href="/"><span>N</span><b>NOVA NUTRA<small>HEALTH INNOVATION</small></b></a>
-      <div className="catalog-language" aria-label="Language">{['zh','en','ru'].map(code=><button key={code} className={language===code?'active':''} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div>
+      <a className="catalog-brand" href="/" translate="no"><span>N</span><b>NOVA NUTRA<small>HEALTH INNOVATION</small></b></a>
+      <div className="catalog-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div>
       <a className="catalog-back" href="/"><ArrowLeft size={17}/>{t(['返回首页','Back home','На главную'])}</a>
     </header>
 
