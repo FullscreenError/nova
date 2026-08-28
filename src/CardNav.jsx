@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ArrowUpRight } from 'lucide-react'
 import './CardNav.css'
 
-export default function CardNav({ items, language = 'zh', onLanguageChange, onContactClick, ctaLabel = '联系合作', ease = 'power3.out' }) {
+export default function CardNav({ items, language = 'en', onLanguageChange, onContactClick, ctaLabel = 'Work with us', ease = 'power3.out' }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const navRef = useRef(null)
@@ -49,10 +49,15 @@ export default function CardNav({ items, language = 'zh', onLanguageChange, onCo
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const navLabel = language === 'zh' ? '主导航' : language === 'ru' ? 'Основная навигация' : 'Main navigation'
+  const menuLabel = open
+    ? language === 'zh' ? '关闭导航' : language === 'ru' ? 'Закрыть меню' : 'Close navigation'
+    : language === 'zh' ? '打开导航' : language === 'ru' ? 'Открыть меню' : 'Open navigation'
+
   return <div className={`card-nav-container${scrolled ? ' is-scrolled' : ''}`}>
-    <nav ref={navRef} className={`card-nav${open ? ' open' : ''}`} aria-label="主导航">
+    <nav ref={navRef} className={`card-nav${open ? ' open' : ''}`} aria-label={navLabel}>
       <div className="card-nav-top">
-        <button className={`hamburger-menu${open ? ' open' : ''}`} onClick={toggle} aria-label={open ? '关闭导航' : '打开导航'} aria-expanded={open}><span/><span/></button>
+        <button className={`hamburger-menu${open ? ' open' : ''}`} onClick={toggle} aria-label={menuLabel} aria-expanded={open}><span/><span/></button>
         <a className="card-nav-brand" href="#home" onClick={close}><span className="card-nav-mark">N</span><span>NOVA NUTRA<small>HEALTH INNOVATION</small></span></a>
         <div className="card-nav-actions"><div className="language-switch" aria-label="Language">{['zh','en','ru'].map(code => <button key={code} className={language === code ? 'active' : ''} onClick={() => onLanguageChange?.(code)}>{code === 'zh' ? '中' : code.toUpperCase()}</button>)}</div><a className="card-nav-cta" href="#contact" onClick={event=>{close();onContactClick?.(event)}}>{ctaLabel} <ArrowUpRight size={16}/></a></div>
       </div>

@@ -9,8 +9,8 @@ const copy={
   ru:{eyebrow:'PROJECT INQUIRY',title:'Расскажите о вашем продукте',intro:'Укажите основные данные, и мы предложим форму продукта и модель сотрудничества.',name:'Имя *',phone:'Телефон',email:'Email *',company:'Компания',role:'Должность',channel:'Основной канал',market:'Целевой рынок *',product:'Продукт и форма *',volume:'Первая партия',message:'Дополнительная информация',consent:'Я согласен передать эти данные для обсуждения проекта.',submit:'Отправить запрос',sending:'Отправка',close:'Закрыть форму',required:'Заполните обязательные поля и подтвердите согласие.',invalidEmail:'Укажите корректный email.',success:'Запрос отправлен. Мы скоро свяжемся с вами.',unavailable:'Сервис временно недоступен. Напишите на mrjk168@outlook.com.',error:'Не удалось отправить форму. Повторите попытку или напишите на mrjk168@outlook.com.'},
 }
 
-export default function InquiryForm({open,onClose,language='zh'}){
-  const labels=copy[language]||copy.zh
+export default function InquiryForm({open,onClose,language='en'}){
+  const labels=copy[language]||copy.en
   const closeRef=React.useRef(null)
   const [status,setStatus]=React.useState('idle')
   const [message,setMessage]=React.useState('')

@@ -61,7 +61,7 @@ const hardCapsuleProducts=[
 ]
 
 export default function ProductCatalog({products}){
-  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'zh')
+  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'en')
   const t=values=>values[language==='zh'?0:language==='en'?1:2]
   const initial=new URLSearchParams(window.location.search).get('format')||'all'
   const [active,setActive]=React.useState(formatLabels[initial]?initial:'all')

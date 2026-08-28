@@ -46,28 +46,42 @@ const serviceData = [
 ]
 
 const processData = [
-  ['需求定义','明确市场、渠道、人群、剂型与目标成本'],
-  ['方案与配方','评估成熟配方或进入定制研发'],
-  ['样品测试','确认口感、规格、稳定性与包装方向'],
-  ['合规与包材','协同标签、产品资料和包装落地'],
-  ['规模生产','按确认标准组织生产与质量控制'],
-  ['交付复盘','完成交付并支持后续产品迭代'],
+  [['需求定义','Define the brief','Определение задачи'],['明确市场、渠道、人群、剂型与目标成本','Align the market, channel, audience, format and target cost.','Определяем рынок, канал, аудиторию, форму и целевую стоимость.']],
+  [['方案与配方','Solution and formula','Решение и рецептура'],['评估成熟配方或进入定制研发','Select a proven formula or begin custom development.','Выбираем готовую рецептуру или начинаем индивидуальную разработку.']],
+  [['样品测试','Sample testing','Тестирование образцов'],['确认口感、规格、稳定性与包装方向','Confirm taste, specification, stability and packaging direction.','Подтверждаем вкус, спецификацию, стабильность и упаковку.']],
+  [['合规与包材','Compliance and packaging','Соответствие и упаковка'],['协同标签、产品资料和包装落地','Coordinate labels, product documents and packaging execution.','Согласуем маркировку, документы и производство упаковки.']],
+  [['规模生产','Scaled manufacturing','Серийное производство'],['按确认标准组织生产与质量控制','Manufacture and control quality against approved standards.','Производим и контролируем качество по утвержденным стандартам.']],
+  [['交付复盘','Delivery and review','Поставка и анализ'],['完成交付并支持后续产品迭代','Complete delivery and support the next product iteration.','Завершаем поставку и поддерживаем дальнейшее развитие продукта.']],
 ]
 
 const qualityData = [
-  ['原料管理','从供应商与来料环节开始建立质量边界。'],
-  ['过程控制','围绕配方、工艺、环境与批次执行过程管理。'],
-  ['检测与留样','按产品和市场要求安排检测、记录与留样。'],
-  ['批次追溯','让原料、生产、检验与交付信息保持可追溯。'],
+  [['原料管理','Ingredient management','Управление сырьем'],['从供应商与来料环节开始建立质量边界。','Set quality boundaries from supplier approval through incoming inspection.','Устанавливаем требования к качеству от поставщика до входного контроля.']],
+  [['过程控制','Process control','Контроль процесса'],['围绕配方、工艺、环境与批次执行过程管理。','Control formulas, processes, production conditions and batches.','Контролируем рецептуру, процесс, условия производства и партии.']],
+  [['检测与留样','Testing and retention','Испытания и образцы'],['按产品和市场要求安排检测、记录与留样。','Plan testing, records and retained samples for each product and market.','Проводим испытания, ведем записи и храним образцы по требованиям рынка.']],
+  [['批次追溯','Batch traceability','Прослеживаемость партий'],['让原料、生产、检验与交付信息保持可追溯。','Keep ingredients, production, inspection and delivery records traceable.','Обеспечиваем прослеживаемость сырья, производства, контроля и поставки.']],
+]
+
+const proofData = [
+  [Factory,['自有生产体系','Own manufacturing','Собственное производство'],'OWN MANUFACTURING'],
+  [FlaskConical,['配方与产品研发','Formula development','Разработка рецептур'],'FORMULA DEVELOPMENT'],
+  [PackageCheck,['OEM / ODM 与贴牌','OEM / ODM & private label','OEM / ODM и private label'],'PRIVATE LABEL'],
+  [Globe2,['贸易与全球交付','Trade & global delivery','Торговля и глобальная поставка'],'GLOBAL DELIVERY'],
+]
+
+const principleData = [
+  ['制造是基础','Manufacturing is the foundation','Производство — основа'],
+  ['研发决定产品','Development shapes the product','Разработка определяет продукт'],
+  ['质量建立信任','Quality builds trust','Качество создает доверие'],
+  ['交付完成合作','Delivery completes the partnership','Поставка завершает сотрудничество'],
 ]
 
 function App(){
-  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'zh')
+  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'en')
   const [inquiryOpen,setInquiryOpen]=React.useState(false)
   const t=(zh,en,ru)=>language==='zh'?zh:language==='en'?en:ru
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
   const openInquiry=event=>{event?.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'});setInquiryOpen(true)}
-  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language},[language])
+  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('NOVA NUTRA — 营养健康产品研发与制造','NOVA NUTRA — Nutrition product development and manufacturing','NOVA NUTRA — Разработка и производство продуктов питания')},[language])
   const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
   const serviceTranslations = language === 'en'
     ? [['Formula & product development','Formulation, dosage form, sampling and product realization built around audience, channel and price point.'],['OEM / ODM manufacturing','Own manufacturing for proven formulas, custom development, private label and packaging.'],['Own brand & ready solutions','Brand operating experience translated into market-ready products, packaging and proven solutions.'],['Trade & global delivery','Coordinated labels, documentation, packaging and delivery for reliable cross-border execution.']]
@@ -103,7 +117,7 @@ function App(){
     </section>
 
     <section className="proof-strip"><div className="shell proof-grid">
-      {[[Factory,'自有生产体系','OWN MANUFACTURING'],[FlaskConical,'配方与产品研发','FORMULA DEVELOPMENT'],[PackageCheck,'OEM / ODM 与贴牌','PRIVATE LABEL'],[Globe2,'贸易与全球交付','GLOBAL DELIVERY']].map(([Icon,zh,en])=><div key={en}><Icon size={18}/><span>{language==='zh'?zh:en}<small>{en}</small></span></div>)}
+      {proofData.map(([Icon,labels,en])=><div key={en}><Icon size={18}/><span>{labels[language==='zh'?0:language==='en'?1:2]}<small>{en}</small></span></div>)}
     </div></section>
 
     <section className="about section shell" id="about">
@@ -111,14 +125,14 @@ function App(){
       <div className="about-grid company-grid">
         <div className="portrait-card factory-card"><BorderGlow className="portrait-glow" edgeSensitivity={22} glowColor="94 128 77" backgroundColor="#d8dfd1" borderRadius={18} glowRadius={28} glowIntensity={0.55} coneSpread={22} fillOpacity={0.12} colors={['#789269','#b7c49d','#d7c9aa']}><div className="portrait-visual factory-visual"><img src="/factory-production-line.jpg" alt={t('现代化营养健康产品生产车间与自动化设备','Modern nutrition manufacturing workshop and automated production equipment','Современный производственный цех и автоматизированное оборудование')}/><span>RESEARCH · PRODUCTION<br/>QUALITY · DELIVERY</span></div></BorderGlow><div className="status"><i/>INTEGRATED HEALTH MANUFACTURING</div></div>
         <div className="about-copy"><p className="kicker">{t('公司定位','Who we are','Кто мы')} / WHO WE ARE</p><h2>{t('不只生产产品，','More than manufacturing,','Больше, чем производство —')}<br/><span>{t('更理解产品如何走向市场。','we understand how products reach markets.','мы понимаем путь продукта на рынок.')}</span></h2><p className="lead">{t('我们既是营养健康产品制造商，也是自有品牌运营者与贸易服务伙伴。把研发、生产、包装、品牌和交付放在同一条链路上，为不同阶段的客户提供更清晰、更稳定的合作方式。','We manufacture nutrition products, operate our own brands and support international trade, connecting development, production, packaging, branding and delivery.','Мы производим продукты для здоровья, развиваем собственные бренды и обеспечиваем международные поставки в единой цепочке.')}</p></div>
-        <div className="company-principles">{['制造是基础','研发决定产品','质量建立信任','交付完成合作'].map((item,i)=><div key={item}><strong>0{i+1}</strong><span>{item}</span></div>)}</div>
+        <div className="company-principles">{principleData.map((item,i)=><div key={item[1]}><strong>0{i+1}</strong><span>{item[language==='zh'?0:language==='en'?1:2]}</span></div>)}</div>
       </div>
     </section>
 
     <section className="services section" id="services"><div className="shell">
       <div className="section-index">02 / CAPABILITIES</div>
       <div className="section-head"><div><p className="kicker">{t('核心业务','What we do','Что мы делаем')} / WHAT WE DO</p><h2>{t('从一个产品想法，','From one product idea,','От идеи продукта')}<br/><span>{t('到稳定规模交付。','to reliable scale.','до стабильного производства.')}</span></h2></div><p>{t('根据客户所处阶段，提供成熟方案、定制开发、品牌贴牌或完整供应链合作。','Ready formulas, custom development, private label or an integrated supply chain.','Готовые рецептуры, разработка под заказ, private label или полная цепочка поставок.')}</p></div>
-      <div className="service-accordion"><AccordionGallery items={displayServices} defaultIndex={1} height={520} gap={12} expandRatio={0.56} duration={0.68} ease="power3.out" tilt={6} trigger="hover"/></div>
+      <div className="service-accordion"><AccordionGallery items={displayServices} defaultIndex={1} height={520} gap={12} expandRatio={0.56} duration={0.68} ease="power3.out" tilt={6} trigger="hover" ariaLabel={t('核心能力','Core capabilities','Ключевые возможности')}/></div>
     </div></section>
 
     <section className="products section" id="products"><div className="shell">
@@ -131,21 +145,21 @@ function App(){
     <section className="process section shell" id="process">
       <div className="section-index">04 / OEM & ODM PROCESS</div>
       <div className="section-head"><div><p className="kicker">OEM / ODM</p><h2>{t('每一步清晰，','A clear process,','Понятный процесс,')}<br/><span>{t('合作才更确定。','from brief to delivery.','от задачи до поставки.')}</span></h2></div><p>{t('根据项目复杂度调整流程，以阶段确认减少返工与信息损耗。','A staged process that reduces rework and keeps decisions aligned.','Поэтапный процесс снижает переделки и сохраняет согласованность решений.')}</p></div>
-      <ol className="process-list">{processData.map(([title,text],i)=><li key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowDownRight size={20}/></li>)}</ol>
+      <ol className="process-list">{processData.map(([title,text],i)=><li key={title[1]}><span>0{i+1}</span><div><h3>{t(...title)}</h3><p>{t(...text)}</p></div><ArrowDownRight size={20}/></li>)}</ol>
     </section>
 
     <section className="quality section" id="quality"><div className="shell">
       <div className="section-index">05 / QUALITY SYSTEM</div>
-      <div className="quality-layout"><div><p className="kicker">{t('质量体系','Quality system','Система качества')}</p><h2>{t('信赖不是一句口号，','Trust needs evidence,','Доверие требует доказательств,')}<br/><span>{t('而是可追溯的过程。','but a traceable process.','а процесс — прослеживаемости.')}</span></h2><p className="quality-intro">{t('质量信息建立在生产记录、检测结果与有效认证之上。具体认证范围和有效状态，以对应证书原件及最新审核结果为准。','Quality is supported by production records, testing and valid certifications. Certification scope and status are subject to the original documents and latest audits.','Качество подтверждается производственными записями, испытаниями и действующими сертификатами. Область и статус сертификации определяются оригиналами документов.')}</p></div><div className="quality-list">{qualityData.map(([title,text],i)=><article key={title}><span>Q{i+1}</span><div><h3>{title}</h3><p>{text}</p></div><Check size={18}/></article>)}</div></div>
+      <div className="quality-layout"><div><p className="kicker">{t('质量体系','Quality system','Система качества')}</p><h2>{t('信赖不是一句口号，','Trust needs evidence,','Доверие требует доказательств,')}<br/><span>{t('而是可追溯的过程。','but a traceable process.','а процесс — прослеживаемости.')}</span></h2><p className="quality-intro">{t('质量信息建立在生产记录、检测结果与有效认证之上。具体认证范围和有效状态，以对应证书原件及最新审核结果为准。','Quality is supported by production records, testing and valid certifications. Certification scope and status are subject to the original documents and latest audits.','Качество подтверждается производственными записями, испытаниями и действующими сертификатами. Область и статус сертификации определяются оригиналами документов.')}</p></div><div className="quality-list">{qualityData.map(([title,text],i)=><article key={title[1]}><span>Q{i+1}</span><div><h3>{t(...title)}</h3><p>{t(...text)}</p></div><Check size={18}/></article>)}</div></div>
       <div className="certificate-wall"><div className="certificate-wall-head"><div><span>QUALIFICATIONS / CERTIFICATIONS</span><h3>{t('资质与认证','Qualifications & certifications','Квалификация и сертификаты')}</h3></div><p>{t('以真实资质、检测资料与持续审核，为产品合作建立清晰的信任基础。','Real qualifications, testing records and ongoing audits form a clear foundation for cooperation.','Реальные документы, испытания и регулярные аудиты создают основу доверия.')}</p></div><figure><img src="/certificate-wall.webp" alt={t('公司资质认证与荣誉证书展示墙','Company qualification, certification and honor wall','Стена сертификатов, квалификаций и наград компании')}/><figcaption>{t('认证范围、证书编号及有效期限以证书原件为准。','Certification scope, certificate numbers and validity are subject to the original documents.','Область сертификации, номера и сроки действия определяются оригиналами документов.')}</figcaption></figure></div>
     </div></section>
 
     <section className="brand-trade section shell">
       <div className="section-index">06 / BRAND & GLOBAL TRADE</div>
-      <div className="dual-story"><article><span>OWN BRAND</span><h2>做自己的品牌，<br/><em>更理解品牌客户。</em></h2><p>从配方选择、包装表达，到市场反馈和产品迭代，自有品牌让我们的制造建议更接近真实商业环境。</p></article><article><span>GLOBAL TRADE</span><h2>让产品稳定生产，<br/><em>也稳定抵达。</em></h2><p>围绕目标市场协同产品资料、标签、包材与交付节点，让跨境合作从样品顺利进入批量。</p></article></div>
+      <div className="dual-story"><article><span>OWN BRAND</span><h2>{t('做自己的品牌，','Building our own brand,','Развивая собственный бренд,')}<br/><em>{t('更理解品牌客户。','helps us understand yours.','мы лучше понимаем ваш.')}</em></h2><p>{t('从配方选择、包装表达，到市场反馈和产品迭代，自有品牌让我们的制造建议更接近真实商业环境。','From formula selection and packaging to market feedback and iteration, our own-brand experience keeps manufacturing advice grounded in commercial reality.','Опыт собственного бренда — от рецептуры и упаковки до обратной связи и развития — делает наши производственные рекомендации практичными.')}</p></article><article><span>GLOBAL TRADE</span><h2>{t('让产品稳定生产，','Reliable manufacturing,','Стабильное производство,')}<br/><em>{t('也稳定抵达。','and reliable arrival.','и надежная поставка.')}</em></h2><p>{t('围绕目标市场协同产品资料、标签、包材与交付节点，让跨境合作从样品顺利进入批量。','We coordinate documents, labels, packaging and delivery milestones so cross-border projects move smoothly from samples to volume.','Мы согласуем документы, маркировку, упаковку и этапы поставки, чтобы проект уверенно перешел от образцов к серии.')}</p></article></div>
     </section>
 
-    <footer className="contact" id="contact"><div className="contact-prism" aria-hidden="true"><React.Suspense fallback={null}><Prism height={3.6} baseWidth={5.8} scale={3.1} glow={0.62} bloom={0.7} noise={0.1} hueShift={-0.28} colorFrequency={0.72} timeScale={0.2} suspendWhenOffscreen/></React.Suspense></div><div className="contact-bg" aria-hidden="true"><img src="/factory-exterior-contact.webp" alt=""/><div className="contact-photo-overlay"/><div className="contact-ambient"/></div><div className="shell contact-inner"><div className="section-index">07 / START A PROJECT</div><div className="contact-main"><p className="kicker">{t('发起合作','Start a project','Начать проект')} / START A PROJECT</p><h2>{t('告诉我们你的市场、','Tell us your market,','Расскажите о рынке,')}<br/><span>{t('产品方向与预计数量。','product direction and expected volume.','продукте и планируемом объеме.')}</span></h2><p className="contact-note">{t('我们将根据需求梳理适合的配方、剂型与合作路径。欢迎通过邮箱或电话联系我们。','We will map the right formula, dosage form and cooperation route for your project. Contact us by email or phone.','Мы предложим подходящую рецептуру, форму продукта и модель сотрудничества. Свяжитесь с нами по почте или телефону.')}</p><a className="contact-button" href="mailto:mrjk168@outlook.com">mrjk168@outlook.com <ArrowUpRight size={22}/></a></div><div className="footer-row"><div className="brand light"><span className="brand-mark">N</span><span>NOVA NUTRA<small>HEALTH INNOVATION</small></span></div><div><p>WECHAT / PHONE</p><a href="tel:+8618024502228">+86 180 2450 2228</a></div><div><p>LOCATION</p><span>CHINA · GLOBAL SERVICE</span></div><div className="copyright">© 2024 NOVA NUTRA</div></div></div></footer>
+    <footer className="contact" id="contact"><div className="contact-prism" aria-hidden="true"><React.Suspense fallback={null}><Prism height={3.6} baseWidth={5.8} scale={3.1} glow={0.62} bloom={0.7} noise={0.1} hueShift={-0.28} colorFrequency={0.72} timeScale={0.2} suspendWhenOffscreen/></React.Suspense></div><div className="contact-bg" aria-hidden="true"><img src="/factory-exterior-contact.webp" alt=""/><div className="contact-photo-overlay"/><div className="contact-ambient"/></div><div className="shell contact-inner"><div className="section-index">07 / START A PROJECT</div><div className="contact-main"><p className="kicker">{t('发起合作','Start a project','Начать проект')} / START A PROJECT</p><h2>{t('告诉我们你的市场、','Tell us your market,','Расскажите о рынке,')}<br/><span>{t('产品方向与预计数量。','product direction and expected volume.','продукте и планируемом объеме.')}</span></h2><p className="contact-note">{t('我们将根据需求梳理适合的配方、剂型与合作路径。欢迎通过邮箱或电话联系我们。','We will map the right formula, dosage form and cooperation route for your project. Contact us by email or phone.','Мы предложим подходящую рецептуру, форму продукта и модель сотрудничества. Свяжитесь с нами по почте или телефону.')}</p><a className="contact-button" href="mailto:mrjk168@outlook.com">mrjk168@outlook.com <ArrowUpRight size={22}/></a></div><div className="footer-row"><div className="brand light"><span className="brand-mark">N</span><span>NOVA NUTRA<small>HEALTH INNOVATION</small></span></div><div><p>{t('微信 / 电话','WECHAT / PHONE','WECHAT / ТЕЛЕФОН')}</p><a href="tel:+8618024502228">+86 180 2450 2228</a></div><div><p>{t('所在地','LOCATION','РАСПОЛОЖЕНИЕ')}</p><span>{t('中国 · 全球服务','CHINA · GLOBAL SERVICE','КИТАЙ · ГЛОБАЛЬНЫЙ СЕРВИС')}</span></div><div className="copyright">© 2024 NOVA NUTRA</div></div></div></footer>
   </main>
 }
 

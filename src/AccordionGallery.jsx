@@ -14,6 +14,7 @@ export default function AccordionGallery({
   ease = 'power3.out',
   tilt = 5,
   trigger = 'hover',
+  ariaLabel = 'Core capabilities',
 }) {
   const rootRef = useRef(null)
   const panelRefs = useRef([])
@@ -62,7 +63,7 @@ export default function AccordionGallery({
     }
   }
 
-  return <div ref={rootRef} className="advantage-accordion" style={{ '--aa-gap': `${gap}px`, height }} role="list" aria-label="核心能力">
+  return <div ref={rootRef} className="advantage-accordion" style={{ '--aa-gap': `${gap}px`, height }} role="list" aria-label={ariaLabel}>
     {items.map((item, index) => {
       const Icon = item.icon
       const open = active === index
