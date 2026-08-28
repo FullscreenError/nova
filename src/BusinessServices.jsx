@@ -30,6 +30,16 @@ export default function BusinessServices(){
   const t=values=>values[index]
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t(['核心业务 — NOVA NUTRA','Capabilities — NOVA NUTRA','Услуги — NOVA NUTRA'])},[language])
+  React.useEffect(()=>{
+    const scrollToHash=()=>{
+      const id=decodeURIComponent(window.location.hash.slice(1))
+      if(!id)return
+      requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'})))
+    }
+    scrollToHash()
+    window.addEventListener('hashchange',scrollToHash)
+    return()=>window.removeEventListener('hashchange',scrollToHash)
+  },[])
   return <main className="business-page" id="main-content">
     <header className="business-nav shell"><a className="business-brand" href="/" translate="no"><span>N</span><b>NOVA NUTRA<small>HEALTH INNOVATION</small></b></a><div className="business-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} key={code} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><a className="business-back" href="/#services"><ArrowLeft size={17}/>{t(['返回首页','Back home','На главную'])}</a></header>
     <section className="business-hero shell"><div className="section-index">CORE CAPABILITIES / 2024</div><div><p className="kicker">{t(['核心业务','Core capabilities','Ключевые услуги'])}</p><h1>{t(['从产品定义，','From product definition,','От идеи продукта'])}<br/><span>{t(['到稳定抵达市场。','to reliable market delivery.','до стабильной поставки.'])}</span></h1><p>{t(['研发、制造、品牌方案与全球交付不是彼此割裂的服务，而是一条围绕产品成功建立的完整协作链路。','Development, manufacturing, brand solutions and global delivery form one connected route to market.','Разработка, производство, бренд и поставка образуют единую цепочку выхода на рынок.'])}</p></div></section>

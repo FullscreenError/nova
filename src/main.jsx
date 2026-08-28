@@ -81,7 +81,7 @@ function App(){
   const t=(zh,en,ru)=>language==='zh'?zh:language==='en'?en:ru
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
   const openInquiry=event=>{event?.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'});setInquiryOpen(true)}
-  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('NOVA NUTRA — 营养健康产品研发与制造','NOVA NUTRA — Nutrition product development and manufacturing','NOVA NUTRA — Разработка и производство продуктов питания')},[language])
+  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('NOVA NUTRA — 营养健康产品研发与制造','NOVA NUTRA — Nutrition product development and manufacturing','NOVA NUTRA — Разработка и производство продуктов питания');const copyright=document.querySelector('.copyright');if(copyright)copyright.textContent=`© ${new Date().getFullYear()} NOVA NUTRA`},[language])
   const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
   const serviceTranslations = language === 'en'
     ? [['Formula & product development','Formulation, dosage form, sampling and product realization built around audience, channel and price point.'],['OEM / ODM manufacturing','Own manufacturing for proven formulas, custom development, private label and packaging.'],['Own brand & ready solutions','Brand operating experience translated into market-ready products, packaging and proven solutions.'],['Trade & global delivery','Coordinated labels, documentation, packaging and delivery for reliable cross-border execution.']]
