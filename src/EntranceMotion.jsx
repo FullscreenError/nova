@@ -66,7 +66,12 @@ export default function EntranceMotion() {
         const group = card.closest('.advantage-accordion, .product-grid, .catalog-list, .real-products-grid')
         const siblings = group ? [...group.querySelectorAll(cardMotionSelector)].filter(item => item.closest('.advantage-accordion, .product-grid, .catalog-list, .real-products-grid') === group) : [card]
         const index = Math.max(0, siblings.indexOf(card))
-        card.dataset.cardMotion = index % 2 === 0 ? 'from-left' : 'from-right'
+        const isCatalogCard = card.matches('.catalog-format, .real-product-card')
+        card.dataset.cardMotion = isCatalogCard
+          ? 'from-bottom'
+          : index % 2 === 0
+            ? 'from-left'
+            : 'from-right'
         card.style.setProperty('--card-motion-order', Math.min(index, 5))
 
         if (reduced) card.classList.add('is-card-visible')

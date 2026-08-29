@@ -27,6 +27,7 @@
 }
 .entrance-motion-ready [data-card-motion="from-left"]{transform:translate3d(-64px,0,0)}
 .entrance-motion-ready [data-card-motion="from-right"]{transform:translate3d(64px,0,0)}
+.entrance-motion-ready [data-card-motion="from-bottom"]{transform:translate3d(0,56px,0)}
 .entrance-motion-ready [data-card-motion].is-card-visible{
   opacity:1;
   transform:translate3d(0,0,0);
@@ -38,6 +39,7 @@
   .entrance-motion-ready [data-entrance].is-entered{transform:none}
   .entrance-motion-ready [data-card-motion="from-left"]{transform:translate3d(-28px,0,0)}
   .entrance-motion-ready [data-card-motion="from-right"]{transform:translate3d(28px,0,0)}
+  .entrance-motion-ready [data-card-motion="from-bottom"]{transform:translate3d(0,32px,0)}
   .entrance-motion-ready [data-card-motion].is-card-visible{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
