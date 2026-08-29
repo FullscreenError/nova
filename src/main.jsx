@@ -8,13 +8,12 @@ import BorderGlow from './BorderGlow'
 import AccordionGallery from './AccordionGallery'
 import MagicBento from './MagicBento'
 import ProductCatalog from './ProductCatalog'
-import ShapeGrid from './ShapeGrid'
 import BusinessServices from './BusinessServices'
 import InquiryForm from './InquiryForm'
 import PrivacyPolicy from './PrivacyPolicy'
+import GlobalDeliveryMap from './GlobalDeliveryMap'
 import { localizedProductCopy } from './i18n'
 
-const LightPillar = React.lazy(() => import('./LightPillar'))
 const Prism = React.lazy(() => import('./Prism'))
 
 const products = [
@@ -99,12 +98,8 @@ function App(){
   return <main id="main-content">
     <section className="hero" id="home">
       <div className="hero-bg" aria-hidden="true">
-        <img className="hero-photo" src="/hero-realistic-capsule.webp" alt="" width="1672" height="941" fetchPriority="high" decoding="async"/>
-        <React.Suspense fallback={null}>
-          <LightPillar className="hero-pillar hero-pillar--realistic" topColor="#d9efba" bottomColor="#82ad8d" intensity={0.42} rotationSpeed={0.1} glowAmount={0.004} pillarWidth={3.2} pillarHeight={0.42} noiseIntensity={0.08} pillarRotation={-18} interactive quality="medium" mixBlendMode="soft-light"/>
-        </React.Suspense>
-        <div className="hero-photo-shade"/>
-        <ShapeGrid className="hero-shape-grid" speed={0.05} squareSize={96} direction="diagonal" borderColor="rgba(255,255,255,.32)" hoverFillColor="rgba(73,121,80,.22)" shape="square" hoverTrailAmount={4}/>
+        <GlobalDeliveryMap language={language}/>
+        <div className="hero-map-shade"/>
       </div>
       <CardNav items={navItems} language={language} onLanguageChange={changeLanguage} onContactClick={openInquiry} ctaLabel={t('联系合作','Work with us','Сотрудничество')}/>
       <InquiryForm open={inquiryOpen} onClose={()=>setInquiryOpen(false)} language={language}/>
