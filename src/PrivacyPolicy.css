@@ -3,3 +3,10 @@
 /* Readability pass */
 .privacy-nav>a{font-size:13px}.privacy-nav small{font-size:10px;line-height:1.35}.privacy-updated{font-size:12px}
 .privacy-intro{font-size:17px;line-height:1.8}.privacy-content section p{font-size:15px;line-height:1.85}
+
+/* Precision biotech palette */
+.privacy-page{background:var(--paper);color:var(--ink)}
+.privacy-nav{border-color:var(--line)}
+.privacy-actions button{color:#667277}.privacy-actions button.active{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px rgba(24,33,38,.08)}
+.privacy-updated{color:#6d787c}.privacy-intro{color:#53636a;border-color:var(--green)}
+.privacy-content section{border-color:var(--line)}.privacy-content section p{color:#5e6b70}

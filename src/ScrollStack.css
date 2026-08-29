@@ -11,3 +11,8 @@
 /* Readability pass */
 .dosage-card__top{font-size:11px}.dosage-card__copy>p{font-size:15px;line-height:1.8}.dosage-tags span{font-size:11px}
 .dose-object small{font-size:10px}.dose-object:before{font-size:10px}
+
+/* Precision biotech palette */
+.dosage-card__copy h3 span{color:#526a73}.dosage-tags span{border-color:rgba(82,106,115,.22);color:#526a73;background:rgba(250,250,247,.38)}
+.dose-object{background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(222,229,229,.76));box-shadow:34px 42px 60px rgba(39,55,62,.18),inset -12px 0 24px rgba(82,106,115,.07)}.dose-object b{color:#526a73}
+.dose-gummy{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(207,220,222,.76))}.dose-softgel{background:linear-gradient(120deg,rgba(221,229,229,.94),rgba(143,166,173,.68))}.dose-capsule{background:linear-gradient(90deg,rgba(255,255,255,.95) 0 50%,rgba(143,172,180,.8) 50%)}

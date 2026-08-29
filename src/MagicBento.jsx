@@ -106,9 +106,9 @@ export default function MagicBento({
   enableTilt=true,
   enableMagnetism=true,
   clickEffect=true,
-  spotlightRadius=300,
-  particleCount=10,
-  glowColor='71, 117, 103'
+  spotlightRadius=280,
+  particleCount=7,
+  glowColor='143, 198, 209'
 }) {
   const rootRef = useRef(null)
   const cardsRef = useRef([])

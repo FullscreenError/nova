@@ -18,3 +18,17 @@
 .inquiry-head>div>span{font-size:11px}.field-error{font-size:12px}
 @media(min-width:901px){.inquiry-head p{font-size:13px}.inquiry-form label>span{font-size:12px}.inquiry-form input,.inquiry-form textarea{font-size:14px}.inquiry-consent>span{font-size:12px}}
 @media(min-width:901px) and (max-height:800px){.inquiry-head>div>span{font-size:10px}.inquiry-head p{font-size:12px}.inquiry-form label>span{font-size:11px}.inquiry-form input,.inquiry-form textarea{font-size:13px}.inquiry-consent>span{font-size:11px}}
+
+/* Precision biotech palette */
+.inquiry-overlay{background:rgba(10,18,22,.72)}
+.inquiry-dialog{background:var(--surface);color:var(--ink);box-shadow:0 34px 100px rgba(8,16,20,.42)}
+.inquiry-head{border-color:var(--line)}.inquiry-head>div>span{color:var(--green)}.inquiry-head p,.inquiry-submit p{color:var(--muted)}
+.inquiry-head button{border-color:rgba(82,106,115,.22)}.inquiry-head button:hover{background:var(--sage)}
+.inquiry-form label>span{color:#536167}
+.inquiry-form input,.inquiry-form textarea{border-color:rgba(82,106,115,.2);background:rgba(242,244,243,.74);color:var(--ink)}
+.inquiry-form input:hover,.inquiry-form textarea:hover{background:#f5f7f5}.inquiry-form input:focus,.inquiry-form textarea:focus{border-color:var(--green);background:#fff}
+.inquiry-head button:focus-visible,.inquiry-form input:focus-visible,.inquiry-form textarea:focus-visible,.inquiry-submit button:focus-visible{outline-color:var(--green)}
+.inquiry-consent>input{accent-color:var(--green)}
+.inquiry-submit button{background:var(--green-deep);color:#f4f6f3}.inquiry-submit button:hover{background:#344b55}
+.inquiry-submit p.is-success{color:#42717a}
+@media(min-width:681px){.inquiry-form input,.inquiry-form textarea{border-color:rgba(82,106,115,.2)}}

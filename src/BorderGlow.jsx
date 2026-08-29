@@ -5,7 +5,7 @@ const positions = ['80% 55%', '69% 34%', '8% 6%', '41% 38%', '86% 85%', '82% 18%
 const colorMap = [0, 1, 2, 0, 1, 2, 1]
 
 export default function BorderGlow({
-  children, className = '', edgeSensitivity = 30, glowColor = '155 34 60',
+  children, className = '', edgeSensitivity = 30, glowColor = '82 106 115',
   backgroundColor = '#f6f6f2', borderRadius = 2, glowRadius = 30,
   glowIntensity = .58, coneSpread = 22,
   colors = ['#81ad9b', '#aac6cc', '#decda8'], fillOpacity = .14,
