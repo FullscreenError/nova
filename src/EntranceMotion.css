@@ -16,11 +16,31 @@
 .entrance-motion-ready .contact[data-entrance],
 .entrance-motion-ready .catalog-footer[data-entrance],
 .entrance-motion-ready .business-footer[data-entrance]{transform:translate3d(0,24px,0)}
+
+.entrance-motion-ready [data-card-motion]{
+  opacity:0;
+  transition:
+    opacity .62s cubic-bezier(.22,.72,.18,1),
+    transform .74s cubic-bezier(.22,.72,.18,1);
+  transition-delay:calc(var(--card-motion-order,0) * 45ms);
+  will-change:opacity,transform;
+}
+.entrance-motion-ready [data-card-motion="from-left"]{transform:translate3d(-64px,0,0)}
+.entrance-motion-ready [data-card-motion="from-right"]{transform:translate3d(64px,0,0)}
+.entrance-motion-ready [data-card-motion].is-card-visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  will-change:auto;
+}
 @media(max-width:768px){
   .entrance-motion-ready [data-entrance]{transform:translate3d(0,18px,0);transition-duration:.58s,.64s;transition-delay:calc(var(--entrance-order,0) * 35ms)}
   .entrance-motion-ready [data-entrance="item"]{transform:translate3d(0,14px,0)}
   .entrance-motion-ready [data-entrance].is-entered{transform:none}
+  .entrance-motion-ready [data-card-motion="from-left"]{transform:translate3d(-28px,0,0)}
+  .entrance-motion-ready [data-card-motion="from-right"]{transform:translate3d(28px,0,0)}
+  .entrance-motion-ready [data-card-motion].is-card-visible{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
   .entrance-motion-ready [data-entrance]{opacity:1!important;transform:none!important;transition:none!important}
+  .entrance-motion-ready [data-card-motion]{opacity:1!important;transform:none!important;transition:none!important}
 }
