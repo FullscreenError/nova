@@ -3,19 +3,28 @@ import './GlobalDeliveryMap.css'
 
 const locations = {
   guangzhou:{ x:166, y:45.899 },
-  losAngeles:{ x:29, y:38.971 }, newYork:{ x:55, y:33.775 },
-  vancouver:{ x:26, y:26.847 }, toronto:{ x:52, y:32.043 },
-  london:{ x:99, y:25.115 }, rotterdam:{ x:101.5, y:24.249 },
-  moscow:{ x:121.5, y:20.785 }, vladivostok:{ x:177, y:32.043 },
-  singapore:{ x:160, y:59.756 }, jakarta:{ x:161.5, y:64.086 },
-  sydney:{ x:188.5, y:81.406 }, melbourne:{ x:184, y:84.004 },
+  fairbanks:{ x:10, y:17 }, vancouver:{ x:26, y:26.847 }, chicago:{ x:43, y:34 }, newYork:{ x:55, y:33.775 }, mexicoCity:{ x:40, y:50 },
+  bogota:{ x:50, y:59 }, lima:{ x:48, y:70 }, saoPaulo:{ x:62, y:75 }, santiago:{ x:53, y:84 }, buenosAires:{ x:61, y:88 },
+  reykjavik:{ x:88, y:18 }, london:{ x:99, y:25.115 }, rotterdam:{ x:101.5, y:24.249 }, stockholm:{ x:110, y:18 }, madrid:{ x:96, y:34 },
+  casablanca:{ x:94, y:45 }, cairo:{ x:110, y:47 }, lagos:{ x:101, y:62 }, nairobi:{ x:115, y:68 }, capeTown:{ x:106, y:84 },
+  dubai:{ x:128, y:51 }, mumbai:{ x:139, y:55 }, newDelhi:{ x:145, y:47 }, istanbul:{ x:116, y:36 },
+  moscow:{ x:121.5, y:20.785 }, novosibirsk:{ x:145, y:25 }, yakutsk:{ x:165, y:18 }, vladivostok:{ x:177, y:32.043 }, seoul:{ x:174, y:40 }, tokyo:{ x:181, y:42 },
+  bangkok:{ x:157, y:55 }, singapore:{ x:160, y:59.756 }, jakarta:{ x:161.5, y:64.086 }, manila:{ x:171, y:57 },
+  perth:{ x:174, y:79 }, sydney:{ x:188.5, y:81.406 }, melbourne:{ x:184, y:84.004 }, auckland:{ x:198, y:88 },
 }
 
-const routeSets = [
-  ['losAngeles','vancouver','rotterdam','moscow','singapore','sydney'],
-  ['newYork','toronto','london','vladivostok','jakarta','melbourne'],
-  ['losAngeles','toronto','london','moscow','jakarta','sydney'],
+const regionalPools = [
+  ['fairbanks','vancouver','chicago','newYork','mexicoCity'],
+  ['bogota','lima','saoPaulo','santiago','buenosAires'],
+  ['reykjavik','london','rotterdam','stockholm','madrid'],
+  ['casablanca','cairo','lagos','nairobi','capeTown'],
+  ['dubai','mumbai','newDelhi','istanbul'],
+  ['moscow','novosibirsk','yakutsk','vladivostok','seoul','tokyo'],
+  ['bangkok','singapore','jakarta','manila'],
+  ['perth','sydney','melbourne','auckland'],
 ]
+
+const buildRouteSet = () => regionalPools.map(pool=>pool[Math.floor(Math.random()*pool.length)])
 
 const copy = {
   zh:{ network:'全球交付网络', origin:'广州 · 制造起点' },
@@ -31,18 +40,15 @@ function routePath(start,end){
 
 export default function HeroWorldMap({language='en'}){
   const labels=copy[language]||copy.en
-  const [routeIndex,setRouteIndex]=React.useState(0)
+  const [routeState,setRouteState]=React.useState(()=>({cycle:0,routes:buildRouteSet()}))
 
   React.useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return undefined
-    const timer=window.setInterval(()=>setRouteIndex(current=>{
-      const offset=1+Math.floor(Math.random()*(routeSets.length-1))
-      return(current+offset)%routeSets.length
-    }),5600)
+    const timer=window.setInterval(()=>setRouteState(current=>({cycle:current.cycle+1,routes:buildRouteSet()})),5600)
     return()=>window.clearInterval(timer)
   },[])
 
-  const routes=routeSets[routeIndex]
+  const {cycle,routes}=routeState
   const origin=locations.guangzhou
 
   return <div className="hero-world-map" aria-label={labels.network}>
@@ -56,7 +62,7 @@ export default function HeroWorldMap({language='en'}){
       </defs>
       <g aria-hidden="true">{routes.map((key,index)=>{
         const destination=locations[key];const path=routePath(locations.guangzhou,destination)
-        return <g className={`hero-map-route hero-map-route--${index+1}`} key={`${routeIndex}-${key}`}><path d={path}/><circle className="hero-map-traveller" r=".62"><animateMotion dur={`${3.9+index*.36}s`} begin={`${index*.18}s`} repeatCount="indefinite" path={path}/></circle><circle className="hero-map-destination-pulse" cx={destination.x} cy={destination.y} r="1.8"/><circle className="hero-map-destination" cx={destination.x} cy={destination.y} r=".7"/></g>
+        return <g className={`hero-map-route hero-map-route--${index+1}`} key={`${cycle}-${key}`}><path d={path}/><circle className="hero-map-traveller" r=".62"><animateMotion dur={`${3.9+index*.28}s`} begin={`${index*.14}s`} repeatCount="indefinite" path={path}/></circle><circle className="hero-map-destination-pulse" cx={destination.x} cy={destination.y} r="1.8"/><circle className="hero-map-destination" cx={destination.x} cy={destination.y} r=".7"/></g>
       })}</g>
       <g className="hero-map-origin" transform={`translate(${origin.x} ${origin.y})`} aria-hidden="true"><circle className="hero-map-origin-pulse" r="3.1"/><circle className="hero-map-origin-ring" r="1.45"/><circle className="hero-map-origin-core" r=".62"/></g>
     </svg>
