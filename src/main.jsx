@@ -12,6 +12,7 @@ import BusinessServices from './BusinessServices'
 import InquiryForm from './InquiryForm'
 import PrivacyPolicy from './PrivacyPolicy'
 import GlobalDeliveryMap from './GlobalDeliveryMap'
+import EntranceMotion from './EntranceMotion'
 import { localizedProductCopy } from './i18n'
 
 const Prism = React.lazy(() => import('./Prism'))
@@ -30,10 +31,10 @@ const products = [
 ].map(([id,title,en,shape,bg,desc,tags])=>({id,title,en,shape,bg,desc,tags}))
 
 const productPhotos={
-  powder:{src:'/solid-beverage-product.jpg',alt:['罐装固体饮料与粉末产品展示','Solid beverage powder and canister product display','Порошковый напиток и банка продукта']},
+  powder:{src:'/format-powder-protein.png',alt:['香草植物蛋白粉罐装产品与粉末展示','Vanilla plant protein powder canister and powder','Банка ванильного растительного протеина и порошок']},
   tablet:{src:'/tablet-candy-product.png',alt:['袋装压片糖果产品展示','Pouch of portable tablet candy','Упаковка таблетированных конфет']},
-  drink:{src:'/oral-liquid-product.jpg',alt:['罐装便携饮品与独立小瓶产品展示','Portable drink tubes and canister product display','Портативные напитки во флаконах и банке']},
-  gummy:{src:'/gummy-product.jpg',alt:['罐装红色营养软糖产品展示','Red nutrition gummies in a clear bottle','Красные жевательные витамины в банке']},
+  drink:{src:'/format-oral-liquid-collagen.png',alt:['独立小瓶装胶原蛋白复合饮品展示','Single-bottle collagen blend drink','Коллагеновый напиток в порционном флаконе']},
+  gummy:{src:'/format-gummy-ashwagandha.png',alt:['罐装南非醉茄复合营养软糖展示','Ashwagandha blend gummies in a bottle','Мармелад с ашвагандой в банке']},
   softgel:{src:'/softgel-product.jpg',alt:['金色透明软胶囊产品展示','Golden translucent softgel capsules','Золотистые прозрачные мягкие капсулы']},
   capsule:{src:'/hard-capsule-product.jpg',alt:['白色硬胶囊产品展示','White hard capsules product display','Белые твердые капсулы']},
 }
@@ -175,4 +176,4 @@ const isProductCatalog = pagePath.endsWith('/products') || pagePath.endsWith('/p
 const isBusinessServices = pagePath.endsWith('/services') || pagePath.endsWith('/services.html')
 const isPrivacyPolicy = pagePath.endsWith('/privacy') || pagePath.endsWith('/privacy.html')
 const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : isPrivacyPolicy ? <PrivacyPolicy/> : <App/>
-ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><AccessibilityBoundary>{rootPage}</AccessibilityBoundary></React.StrictMode>)
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>)
