@@ -17,12 +17,12 @@ import { localizedProductCopy } from './i18n'
 const Prism = React.lazy(() => import('./Prism'))
 
 const products = [
-  ['01','固体饮料','POWDER FORMULA','powder','linear-gradient(135deg,#c6d6cf,#e5ebe7)','独立袋装、罐装及条包粉剂方案，覆盖蛋白肽、益生菌与综合营养配方。',['速溶粉','独立条包','罐装']],
-  ['02','压片糖果','TABLET CANDY','tablet','linear-gradient(135deg,#cbd6d5,#e9eeea)','适用于维生素、矿物质与植物提取物的便携片剂产品开发。',['咀嚼片','含片','泡腾片']],
-  ['03','饮品','ORAL LIQUID','drink','linear-gradient(135deg,#d4ddd2,#e9ede5)','口服液、玻璃瓶及便携液体袋装方案，兼顾风味、稳定性与饮用体验。',['口服液','液体袋','玻璃瓶']],
-  ['04','软糖','FUNCTIONAL GUMMY','gummy','linear-gradient(135deg,#d9ddd4,#ecece4)','高接受度的功能营养零食化载体，提供多种造型、口感及果味选择。',['果胶软糖','低糖','定制造型']],
-  ['05','软胶囊','SOFTGEL','softgel','linear-gradient(135deg,#d8d8cb,#ebeae0)','适用于油脂、脂溶性维生素与复合营养油的密封胶囊剂型。',['植物胶','明胶','油脂配方']],
-  ['06','硬胶囊','HARD CAPSULE','capsule','linear-gradient(135deg,#c2d0cb,#e5ebe7)','成熟稳定的粉末与颗粒灌装方案，支持植物胶囊和多规格选择。',['植物胶囊','粉末灌装','颗粒灌装']],
+  ['01','固体饮料','POWDER FORMULA','powder','linear-gradient(135deg,#c4d1d2,#e7ebea)','独立袋装、罐装及条包粉剂方案，覆盖蛋白肽、益生菌与综合营养配方。',['速溶粉','独立条包','罐装']],
+  ['02','压片糖果','TABLET CANDY','tablet','linear-gradient(135deg,#c8d2d5,#edf0ef)','适用于维生素、矿物质与植物提取物的便携片剂产品开发。',['咀嚼片','含片','泡腾片']],
+  ['03','饮品','ORAL LIQUID','drink','linear-gradient(135deg,#d3dbd9,#eceeeb)','口服液、玻璃瓶及便携液体袋装方案，兼顾风味、稳定性与饮用体验。',['口服液','液体袋','玻璃瓶']],
+  ['04','软糖','FUNCTIONAL GUMMY','gummy','linear-gradient(135deg,#d5dcdd,#eef0ed)','高接受度的功能营养零食化载体，提供多种造型、口感及果味选择。',['果胶软糖','低糖','定制造型']],
+  ['05','软胶囊','SOFTGEL','softgel','linear-gradient(135deg,#d7dcd9,#eeefea)','适用于油脂、脂溶性维生素与复合营养油的密封胶囊剂型。',['植物胶','明胶','油脂配方']],
+  ['06','硬胶囊','HARD CAPSULE','capsule','linear-gradient(135deg,#bccbce,#e5eae9)','成熟稳定的粉末与颗粒灌装方案，支持植物胶囊和多规格选择。',['植物胶囊','粉末灌装','颗粒灌装']],
   ['07','膏方','NUTRITION PASTE','paste','linear-gradient(135deg,#d6c8b8,#eee7dd)','面向滋补营养场景的浓缩膏滋产品。',['膏滋','浓缩配方','袋装']],
   ['08','能量棒','ENERGY BAR','bar','linear-gradient(135deg,#c9cdbb,#ebeadd)','面向运动、代餐和户外场景的固体营养方案。',['蛋白棒','谷物棒','代餐']],
   ['09','果冻','FUNCTIONAL JELLY','jelly','linear-gradient(135deg,#c8dbd4,#e8efea)','适配美容、能量及日常营养场景的即食剂型。',['吸吸冻','杯装','条包']],
@@ -90,9 +90,9 @@ function App(){
       : null
   const displayServices = serviceTranslations ? serviceData.map((item,index)=>({...item,title:serviceTranslations[index][0],text:serviceTranslations[index][1]})) : serviceData
   const navItems=[
-    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dce5d6',textColor:'#1c2d21',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
-    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#c8d5c0',textColor:'#16271b',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
-    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e3e2d9',textColor:'#263028',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
+    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
+    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
+    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
   ]
 
   return <main id="main-content">
