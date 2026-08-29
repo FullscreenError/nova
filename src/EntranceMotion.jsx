@@ -12,7 +12,6 @@ const moduleSelector = [
 const itemSelector = [
   '.proof-grid > *', '.company-principles > *', '.more-formats > *',
   '.process-list > *', '.quality-list > *', '.dual-story > *',
-  '.format-filter > *', '.catalog-format', '.real-product-card',
   '.business-service', '.privacy-content > section',
 ].join(',')
 
