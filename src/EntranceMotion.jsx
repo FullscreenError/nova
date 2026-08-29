@@ -13,7 +13,7 @@ const itemSelector = [
   '.proof-grid > *', '.company-principles > *', '.more-formats > *',
   '.process-list > *', '.quality-list > *', '.dual-story > *',
   '.format-filter > *', '.catalog-format', '.real-product-card',
-  '.business-service', '.privacy-content > section', '.footer-row > *',
+  '.business-service', '.privacy-content > section',
 ].join(',')
 
 export default function EntranceMotion() {
@@ -51,7 +51,7 @@ export default function EntranceMotion() {
       entries.forEach(entry => {
         if (entry.isIntersecting) reveal(entry.target)
       })
-    }, { threshold: 0.08, rootMargin: '0px 0px -7% 0px' })
+    }, { threshold: 0.025, rootMargin: '0px 0px 2% 0px' })
 
     document.documentElement.classList.add('entrance-motion-ready')
     register(document.body)
