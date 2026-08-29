@@ -3,25 +3,25 @@ import './GlobalDeliveryMap.css'
 
 const locations = {
   guangzhou:{ x:166, y:45.899 },
-  fairbanks:{ x:10.5, y:10.392 }, vancouver:{ x:26, y:26.847 }, chicago:{ x:47.5, y:32.909 }, newYork:{ x:55, y:33.775 }, mexicoCity:{ x:40.5, y:48.497 },
-  bogota:{ x:55.5, y:57.158 }, lima:{ x:53.5, y:67.55 }, saoPaulo:{ x:71.5, y:74.478 }, santiago:{ x:57.5, y:81.406 }, buenosAires:{ x:64.5, y:81.406 },
+  calgary:{ x:32, y:25.115 }, denver:{ x:37.5, y:34.641 }, dallas:{ x:41.5, y:39.837 }, chicago:{ x:47.5, y:32.909 }, mexicoCity:{ x:40.5, y:48.497 },
+  manaus:{ x:63.5, y:62.354 }, brasilia:{ x:70.5, y:69.282 }, cochabamba:{ x:60, y:70.148 }, cordoba:{ x:61.5, y:79.674 }, asuncion:{ x:65, y:75.344 },
   reykjavik:{ x:86.5, y:10.392 }, london:{ x:99, y:25.115 }, rotterdam:{ x:101.5, y:24.249 }, stockholm:{ x:110, y:16.454 }, madrid:{ x:96.5, y:34.641 },
-  casablanca:{ x:95, y:38.971 }, cairo:{ x:117.5, y:41.569 }, lagos:{ x:101, y:56.292 }, nairobi:{ x:120.5, y:60.622 }, capeTown:{ x:109.5, y:81.406 },
+  cairo:{ x:117.5, y:41.569 }, niamey:{ x:100.5, y:51.962 }, abuja:{ x:103, y:54.56 }, addisAbaba:{ x:122, y:54.56 }, johannesburg:{ x:115.5, y:76.21 },
   dubai:{ x:131.5, y:45.033 }, mumbai:{ x:141.5, y:48.497 }, newDelhi:{ x:144, y:42.435 }, istanbul:{ x:116, y:33.775 },
   moscow:{ x:121.5, y:20.785 }, novosibirsk:{ x:148, y:21.651 }, yakutsk:{ x:175, y:12.99 }, vladivostok:{ x:177, y:32.043 }, seoul:{ x:173.5, y:36.373 }, tokyo:{ x:181.5, y:38.105 },
   bangkok:{ x:158.5, y:51.962 }, singapore:{ x:160, y:59.756 }, jakarta:{ x:161.5, y:64.086 }, manila:{ x:170, y:51.095 },
-  perth:{ x:167.5, y:79.674 }, brisbane:{ x:189, y:77.076 }, sydney:{ x:188.5, y:81.406 }, melbourne:{ x:184, y:84.004 },
+  aliceSprings:{ x:177.5, y:74.478 }, mountIsa:{ x:181.5, y:72.746 }, brokenHill:{ x:182.5, y:79.674 }, canberra:{ x:187, y:82.272 },
 }
 
 const regionalPools = [
-  ['fairbanks','vancouver','chicago','newYork','mexicoCity'],
-  ['bogota','lima','saoPaulo','santiago','buenosAires'],
+  ['calgary','denver','dallas','chicago','mexicoCity'],
+  ['manaus','brasilia','cochabamba','cordoba','asuncion'],
   ['reykjavik','london','rotterdam','stockholm','madrid'],
-  ['casablanca','cairo','lagos','nairobi','capeTown'],
+  ['cairo','niamey','abuja','addisAbaba','johannesburg'],
   ['dubai','mumbai','newDelhi','istanbul'],
   ['moscow','novosibirsk','yakutsk','vladivostok','seoul','tokyo'],
   ['bangkok','singapore','jakarta','manila'],
-  ['perth','brisbane','sydney','melbourne'],
+  ['aliceSprings','mountIsa','brokenHill','canberra'],
 ]
 
 const buildRouteSet = () => regionalPools.map(pool=>pool[Math.floor(Math.random()*pool.length)])
@@ -63,7 +63,7 @@ export default function HeroWorldMap({language='en'}){
       </defs>
       <g clipPath="url(#hero-map-clip)" aria-hidden="true">{routes.map((key,index)=>{
         const destination=locations[key];const path=routePath(locations.guangzhou,destination)
-        return <g className={`hero-map-route hero-map-route--${index+1}`} key={`${cycle}-${key}`}><path d={path}/><circle className="hero-map-traveller" r=".62"><animateMotion dur={`${3.9+index*.28}s`} begin={`${index*.14}s`} repeatCount="indefinite" path={path}/></circle><circle className="hero-map-destination-pulse" cx={destination.x} cy={destination.y} r="1.8"/><circle className="hero-map-destination" cx={destination.x} cy={destination.y} r=".7"/></g>
+        return <g className={`hero-map-route hero-map-route--${index+1}`} key={`${cycle}-${key}`}><path d={path}/><circle className="hero-map-traveller" r=".62"><animateMotion dur={`${3.9+index*.28}s`} begin={`${index*.14}s`} repeatCount="indefinite" path={path}/></circle><circle className="hero-map-destination-pulse" cx={destination.x} cy={destination.y} r="1.25"/><circle className="hero-map-destination" cx={destination.x} cy={destination.y} r=".52"/></g>
       })}</g>
       <g className="hero-map-origin" transform={`translate(${origin.x} ${origin.y})`} aria-hidden="true"><circle className="hero-map-origin-pulse" r="3.1"/><circle className="hero-map-origin-ring" r="1.45"/><circle className="hero-map-origin-core" r=".62"/></g>
     </svg>
