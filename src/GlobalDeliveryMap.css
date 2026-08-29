@@ -1,0 +1,39 @@
+.global-delivery{background:var(--paper);overflow:hidden}
+.global-delivery__head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.55fr);gap:10%;align-items:end;padding:72px 0 60px}
+.global-delivery__head>p{max-width:520px;margin:0;color:var(--muted);font-size:15px;line-height:1.8;text-wrap:pretty}
+.world-map-card{position:relative;overflow:hidden;border-radius:22px;background:#e5eadf;color:var(--green-deep);box-shadow:0 34px 90px rgba(36,62,43,.12)}
+.world-map-card:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 77% 18%,rgba(255,255,255,.68),transparent 29%),radial-gradient(circle at 17% 82%,rgba(145,168,94,.14),transparent 25%);z-index:0}
+.world-map-card__top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid rgba(20,36,26,.12);font-size:10px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
+.world-map-card__top span:first-child{display:flex;align-items:center;gap:10px}.world-map-card__top span:last-child{color:#6a766b;font-variant-numeric:tabular-nums}
+.route-status{width:7px;height:7px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 5px rgba(145,168,94,.16);animation:route-status 2.1s ease-in-out infinite}
+.world-map-stage{position:relative;z-index:1;min-height:580px;padding:18px 18px 0}
+.world-map-stage svg{display:block;width:100%;height:auto;max-height:620px;overflow:visible}
+.map-dot-field circle{fill:#7e947f;opacity:.46}
+.map-routes path{fill:none;stroke:var(--green);stroke-width:1.45;stroke-linecap:round;opacity:.82;stroke-dasharray:5 6;animation:route-draw 1.3s cubic-bezier(.22,.7,.25,1) both,route-flow 7s linear infinite}
+.map-route:nth-child(even) path{stroke:#718b65}.route-traveller{fill:#f5f2e7;stroke:var(--green);stroke-width:1.8;filter:url(#route-glow)}
+.destination-ring{fill:rgba(243,242,232,.78);stroke:var(--green);stroke-width:1.4}.destination-core{fill:var(--green-deep)}
+.origin-pulse{fill:rgba(145,168,94,.1);stroke:rgba(53,92,66,.23);animation:origin-pulse 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.origin-ring{fill:#f3f2e8;stroke:var(--green);stroke-width:2}.origin-core{fill:var(--green-deep)}
+.origin-label{position:absolute;right:11.8%;top:41%;display:grid;gap:5px;padding:11px 14px;background:rgba(243,242,232,.84);border:1px solid rgba(53,92,66,.16);border-radius:9px;box-shadow:0 10px 24px rgba(30,55,37,.09);backdrop-filter:blur(8px);pointer-events:none}
+.origin-label span{font-size:11px;font-weight:600;letter-spacing:.04em}.origin-label small{font-size:8px;letter-spacing:.13em;color:#6d796e}
+.world-map-card__footer{position:relative;z-index:2;padding:0 28px 26px}.delivery-regions{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(20,36,26,.13);border-bottom:1px solid rgba(20,36,26,.13)}
+.delivery-regions span{min-height:70px;padding:16px 12px;border-right:1px solid rgba(20,36,26,.13);display:flex;flex-direction:column;justify-content:center;gap:7px;font-size:11px;font-weight:500}.delivery-regions span:last-child{border-right:0}.delivery-regions b{font-size:8px;font-weight:500;letter-spacing:.16em;color:var(--green)}
+.world-map-card__footer>p{max-width:720px;margin:18px 0 0;color:#687468;font-size:11px;line-height:1.65}
+@keyframes route-draw{from{stroke-dashoffset:180;opacity:0}to{stroke-dashoffset:0;opacity:.82}}
+@keyframes route-flow{to{stroke-dashoffset:-110}}
+@keyframes origin-pulse{0%{transform:scale(.55);opacity:.8}75%,100%{transform:scale(1.45);opacity:0}}
+@keyframes route-status{50%{opacity:.45;transform:scale(.76)}}
+
+@media(max-width:1000px){
+  .global-delivery__head{grid-template-columns:1fr;gap:30px}.global-delivery__head>p{max-width:680px}.world-map-stage{min-height:430px}
+  .delivery-regions{grid-template-columns:repeat(3,1fr)}.delivery-regions span:nth-child(3){border-right:0}.delivery-regions span:nth-child(-n+3){border-bottom:1px solid rgba(20,36,26,.13)}
+}
+@media(max-width:680px){
+  .global-delivery__head{padding:54px 0 38px}.global-delivery__head>p{font-size:14px}.world-map-card{border-radius:15px}.world-map-card__top{padding:17px 18px}.world-map-card__top span:last-child{display:none}
+  .world-map-stage{min-height:270px;padding:20px 0 0}.world-map-stage svg{width:100%;max-width:none}.map-dot-field circle{opacity:.4}
+  .map-route:nth-child(n+5) path,.map-route:nth-child(n+5) .route-traveller{display:none}.map-routes path{stroke-width:2}.origin-label{right:3%;top:37%;padding:8px 10px}.origin-label span{font-size:9px}.origin-label small{font-size:7px}
+  .world-map-card__footer{padding:0 18px 21px}.delivery-regions{grid-template-columns:repeat(2,1fr)}.delivery-regions span{min-height:60px;padding:13px 9px}.delivery-regions span:nth-child(n){border-right:1px solid rgba(20,36,26,.13);border-bottom:1px solid rgba(20,36,26,.13)}.delivery-regions span:nth-child(even){border-right:0}.delivery-regions span:nth-last-child(-n+2){border-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .route-status,.origin-pulse,.map-routes path{animation:none}.route-traveller{display:none}
+}
