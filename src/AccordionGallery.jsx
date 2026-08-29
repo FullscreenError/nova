@@ -76,7 +76,7 @@ export default function AccordionGallery({
         onKeyDown={event => handleKey(index, event)}
         aria-expanded={open}
       >
-        <BorderGlow className="advantage-glow" edgeSensitivity={24} glowColor="198 16 62" backgroundColor="transparent" borderRadius={0} glowRadius={12} glowIntensity={0.28} coneSpread={16} fillOpacity={0} colors={['#7f9ba4','#a8bbc0','#d3dddc']}>
+        <BorderGlow className="advantage-glow" edgeSensitivity={18} glowColor="194 24 72" backgroundColor="transparent" borderRadius={0} glowRadius={16} glowIntensity={0.42} coneSpread={18} fillOpacity={0} colors={['#7f9ba4','#a8bbc0','#d3dddc']}>
           <div className="aa-panel-content"><div className="aa-visual" ref={element => visualRefs.current[index] = element} aria-hidden="true">
             <div className="aa-orbit aa-orbit-a"/><div className="aa-orbit aa-orbit-b"/><div className="aa-scan"/><Icon size={52}/>
           </div>
