@@ -12,6 +12,7 @@ import BusinessServices from './BusinessServices'
 import InquiryForm from './InquiryForm'
 import PrivacyPolicy from './PrivacyPolicy'
 import GlobalDeliveryMap from './GlobalDeliveryMap'
+import EntranceMotion from './EntranceMotion'
 import { localizedProductCopy } from './i18n'
 
 const Prism = React.lazy(() => import('./Prism'))
@@ -175,4 +176,4 @@ const isProductCatalog = pagePath.endsWith('/products') || pagePath.endsWith('/p
 const isBusinessServices = pagePath.endsWith('/services') || pagePath.endsWith('/services.html')
 const isPrivacyPolicy = pagePath.endsWith('/privacy') || pagePath.endsWith('/privacy.html')
 const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : isPrivacyPolicy ? <PrivacyPolicy/> : <App/>
-ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><AccessibilityBoundary>{rootPage}</AccessibilityBoundary></React.StrictMode>)
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>)
