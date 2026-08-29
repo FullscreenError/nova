@@ -11,7 +11,8 @@
 @media(max-width:768px){.card-nav-actions{display:none}}
 
 /* Warm glass and forest accents for the photographic hero */
-.card-nav{background:rgba(248,247,237,.88);box-shadow:0 14px 48px rgba(31,51,34,.14)}.card-nav-cta{background:#14241a}.card-nav-cta:hover{background:#355c42}.card-nav-container.is-scrolled .card-nav{background:rgba(243,242,232,.68);box-shadow:0 14px 50px rgba(27,48,31,.15),inset 0 1px 0 rgba(255,255,255,.62)}.language-switch{border-color:rgba(31,49,34,.14);background:rgba(248,247,239,.42)}.language-switch button.active{background:#f8f7ef;color:#172019}
+.card-nav{background:rgba(250,250,247,.88);box-shadow:0 14px 48px rgba(24,33,38,.14)}.card-nav-cta{background:#182126}.card-nav-cta:hover{background:#526a73}.card-nav-container.is-scrolled .card-nav{background:rgba(242,243,240,.72);box-shadow:0 14px 50px rgba(24,33,38,.15),inset 0 1px 0 rgba(255,255,255,.66)}.language-switch{border-color:rgba(23,30,33,.14);background:rgba(250,250,247,.46)}.language-switch button.active{background:#fafaf7;color:#171a1c}
+.nav-card:nth-child(1){background:#dde3e2!important;color:#26343a!important}.nav-card:nth-child(2){background:#cbd2d1!important;color:#182126!important}.nav-card:nth-child(3){background:#e4e7e4!important;color:#283236!important}
 .card-nav-container{top:max(28px,env(safe-area-inset-top));width:min(calc(100% - max(96px,env(safe-area-inset-left) + env(safe-area-inset-right))),1180px)}
 
 /* Readability pass */

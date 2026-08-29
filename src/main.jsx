@@ -17,16 +17,16 @@ import { localizedProductCopy } from './i18n'
 const Prism = React.lazy(() => import('./Prism'))
 
 const products = [
-  ['01','固体饮料','POWDER FORMULA','powder','linear-gradient(135deg,#c4d8ce,#e7ede7)','独立袋装、罐装及条包粉剂方案，覆盖蛋白肽、益生菌与综合营养配方。',['速溶粉','独立条包','罐装']],
-  ['02','压片糖果','TABLET CANDY','tablet','linear-gradient(135deg,#cdd9da,#edf0eb)','适用于维生素、矿物质与植物提取物的便携片剂产品开发。',['咀嚼片','含片','泡腾片']],
-  ['03','饮品','ORAL LIQUID','drink','linear-gradient(135deg,#d8e0d3,#eef1e7)','口服液、玻璃瓶及便携液体袋装方案，兼顾风味、稳定性与饮用体验。',['口服液','液体袋','玻璃瓶']],
-  ['04','软糖','FUNCTIONAL GUMMY','gummy','linear-gradient(135deg,#e2d4c2,#f1e9dd)','高接受度的功能营养零食化载体，提供多种造型、口感及果味选择。',['果胶软糖','低糖','定制造型']],
-  ['05','软胶囊','SOFTGEL','softgel','linear-gradient(135deg,#dfd2b8,#f1eadb)','适用于油脂、脂溶性维生素与复合营养油的密封胶囊剂型。',['植物胶','明胶','油脂配方']],
-  ['06','硬胶囊','HARD CAPSULE','capsule','linear-gradient(135deg,#bdcec8,#e8ede9)','成熟稳定的粉末与颗粒灌装方案，支持植物胶囊和多规格选择。',['植物胶囊','粉末灌装','颗粒灌装']],
-  ['07','膏方','NUTRITION PASTE','paste','linear-gradient(135deg,#d6c8b8,#eee7dd)','面向滋补营养场景的浓缩膏滋产品。',['膏滋','浓缩配方','袋装']],
-  ['08','能量棒','ENERGY BAR','bar','linear-gradient(135deg,#c9cdbb,#ebeadd)','面向运动、代餐和户外场景的固体营养方案。',['蛋白棒','谷物棒','代餐']],
-  ['09','果冻','FUNCTIONAL JELLY','jelly','linear-gradient(135deg,#c8dbd4,#e8efea)','适配美容、能量及日常营养场景的即食剂型。',['吸吸冻','杯装','条包']],
-  ['10','茶包','FUNCTIONAL TEA','tea','linear-gradient(135deg,#becdbd,#e5ebe2)','支持草本复配与独立包装的袋泡茶产品。',['袋泡茶','草本复配','独立包装']],
+  ['01','固体饮料','POWDER FORMULA','powder','linear-gradient(135deg,#c4d1d2,#e7ebea)','独立袋装、罐装及条包粉剂方案，覆盖蛋白肽、益生菌与综合营养配方。',['速溶粉','独立条包','罐装']],
+  ['02','压片糖果','TABLET CANDY','tablet','linear-gradient(135deg,#c8d2d5,#edf0ef)','适用于维生素、矿物质与植物提取物的便携片剂产品开发。',['咀嚼片','含片','泡腾片']],
+  ['03','饮品','ORAL LIQUID','drink','linear-gradient(135deg,#d3dbd9,#eceeeb)','口服液、玻璃瓶及便携液体袋装方案，兼顾风味、稳定性与饮用体验。',['口服液','液体袋','玻璃瓶']],
+  ['04','软糖','FUNCTIONAL GUMMY','gummy','linear-gradient(135deg,#d5dcdd,#eef0ed)','高接受度的功能营养零食化载体，提供多种造型、口感及果味选择。',['果胶软糖','低糖','定制造型']],
+  ['05','软胶囊','SOFTGEL','softgel','linear-gradient(135deg,#d7dcd9,#eeefea)','适用于油脂、脂溶性维生素与复合营养油的密封胶囊剂型。',['植物胶','明胶','油脂配方']],
+  ['06','硬胶囊','HARD CAPSULE','capsule','linear-gradient(135deg,#bccbce,#e5eae9)','成熟稳定的粉末与颗粒灌装方案，支持植物胶囊和多规格选择。',['植物胶囊','粉末灌装','颗粒灌装']],
+  ['07','膏方','NUTRITION PASTE','paste','linear-gradient(135deg,#cbd3d4,#e8ebea)','面向滋补营养场景的浓缩膏滋产品。',['膏滋','浓缩配方','袋装']],
+  ['08','能量棒','ENERGY BAR','bar','linear-gradient(135deg,#c7d0d2,#e6eae9)','面向运动、代餐和户外场景的固体营养方案。',['蛋白棒','谷物棒','代餐']],
+  ['09','果冻','FUNCTIONAL JELLY','jelly','linear-gradient(135deg,#c6d5d8,#e7edec)','适配美容、能量及日常营养场景的即食剂型。',['吸吸冻','杯装','条包']],
+  ['10','茶包','FUNCTIONAL TEA','tea','linear-gradient(135deg,#bdcccf,#e3e9e8)','支持草本复配与独立包装的袋泡茶产品。',['袋泡茶','草本复配','独立包装']],
 ].map(([id,title,en,shape,bg,desc,tags])=>({id,title,en,shape,bg,desc,tags}))
 
 const productPhotos={
@@ -90,9 +90,9 @@ function App(){
       : null
   const displayServices = serviceTranslations ? serviceData.map((item,index)=>({...item,title:serviceTranslations[index][0],text:serviceTranslations[index][1]})) : serviceData
   const navItems=[
-    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dce5d6',textColor:'#1c2d21',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
-    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#c8d5c0',textColor:'#16271b',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
-    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e7e1d4',textColor:'#302d22',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
+    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
+    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
+    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
   ]
 
   return <main id="main-content">
@@ -119,7 +119,7 @@ function App(){
     <section className="about section shell" id="about">
       <div className="section-index">01 / COMPANY & FACTORY</div>
       <div className="about-grid company-grid">
-        <div className="portrait-card factory-card"><BorderGlow className="portrait-glow" edgeSensitivity={22} glowColor="94 128 77" backgroundColor="#d8dfd1" borderRadius={18} glowRadius={28} glowIntensity={0.55} coneSpread={22} fillOpacity={0.12} colors={['#789269','#b7c49d','#d7c9aa']}><div className="portrait-visual factory-visual"><img src="/factory-production-line.jpg" alt={t('现代化营养健康产品生产车间与自动化设备','Modern nutrition manufacturing workshop and automated production equipment','Современный производственный цех и автоматизированное оборудование')} width="2000" height="2500" loading="lazy" decoding="async"/><span>RESEARCH · PRODUCTION<br/>QUALITY · DELIVERY</span></div></BorderGlow><div className="status"><i/>INTEGRATED HEALTH MANUFACTURING</div></div>
+        <div className="portrait-card factory-card"><BorderGlow className="portrait-glow" edgeSensitivity={22} glowColor="82 106 115" backgroundColor="#dde3e2" borderRadius={18} glowRadius={28} glowIntensity={0.48} coneSpread={22} fillOpacity={0.1} colors={['#6f8b95','#9cc4cc','#d4dcda']}><div className="portrait-visual factory-visual"><img src="/factory-production-line.jpg" alt={t('现代化营养健康产品生产车间与自动化设备','Modern nutrition manufacturing workshop and automated production equipment','Современный производственный цех и автоматизированное оборудование')} width="2000" height="2500" loading="lazy" decoding="async"/><span>RESEARCH · PRODUCTION<br/>QUALITY · DELIVERY</span></div></BorderGlow><div className="status"><i/>INTEGRATED HEALTH MANUFACTURING</div></div>
         <div className="about-copy"><p className="kicker">{t('公司定位','Who we are','Кто мы')} / WHO WE ARE</p><h2>{t('不只生产产品，','More than manufacturing,','Больше, чем производство —')}<br/><span>{t('更理解产品如何走向市场。','we understand how products reach markets.','мы понимаем путь продукта на рынок.')}</span></h2><p className="lead">{t('我们既是营养健康产品制造商，也是自有品牌运营者与贸易服务伙伴。把研发、生产、包装、品牌和交付放在同一条链路上，为不同阶段的客户提供更清晰、更稳定的合作方式。','We manufacture nutrition products, operate our own brands and support international trade, connecting development, production, packaging, branding and delivery.','Мы производим продукты для здоровья, развиваем собственные бренды и обеспечиваем международные поставки в единой цепочке.')}</p></div>
         <div className="company-principles">{principleData.map((item,i)=><div key={item[1]}><strong>0{i+1}</strong><span>{item[language==='zh'?0:language==='en'?1:2]}</span></div>)}</div>
       </div>
@@ -134,7 +134,7 @@ function App(){
     <section className="products section" id="products"><div className="shell">
       <div className="section-index">03 / PRODUCT FORMATS</div>
       <div className="section-head"><div><p className="kicker">{t('产品剂型','Product formats','Формы продуктов')} / PRODUCT FORMATS</p><h2>{t('成熟剂型能力，','Proven formats,','Проверенные формы,')}<br/><span>{t('支持灵活定制。','built for customization.','готовые к адаптации.')}</span></h2></div><p>{t('从配方、口感与规格，到包装形式和市场定位，围绕真实销售场景推进产品落地。','Formula, taste, specification and packaging developed around real market needs.','Рецептура, вкус, спецификация и упаковка под реальные потребности рынка.')}</p></div>
-      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={320} particleCount={10} glowColor="71, 117, 103">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)} width="1200" height="1200" loading="lazy" decoding="async"/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>MINGRI</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
+      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={280} particleCount={7} glowColor="143, 198, 209">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)} width="1200" height="1200" loading="lazy" decoding="async"/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>MINGRI</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
       <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
     </div></section>
 

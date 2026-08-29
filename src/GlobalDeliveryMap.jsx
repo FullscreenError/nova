@@ -59,7 +59,7 @@ export default function HeroWorldMap({language='en'}){
       <defs>
         <clipPath id="hero-map-clip"><rect x="1" y="1" width="198" height="98" rx="1"/></clipPath>
         <filter id="hero-route-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation=".65" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <linearGradient id="hero-route-gradient" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#244d34"/><stop offset=".58" stopColor="#789b6f"/><stop offset="1" stopColor="#355c42"/></linearGradient>
+        <linearGradient id="hero-route-gradient" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#344b55"/><stop offset=".58" stopColor="#718a92"/><stop offset="1" stopColor="#8fc6d1"/></linearGradient>
       </defs>
       <g clipPath="url(#hero-map-clip)" aria-hidden="true">{routes.map((key,index)=>{
         const destination=locations[key];const path=routePath(locations.guangzhou,destination)
