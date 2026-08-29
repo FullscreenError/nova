@@ -40,16 +40,34 @@ function routePath(start,end){
 
 export default function HeroWorldMap({language='en'}){
   const labels=copy[language]||copy.en
-  const [routeState,setRouteState]=React.useState(()=>({cycle:0,routes:buildRouteSet()}))
+  const [routeState,setRouteState]=React.useState(()=>({cycle:0,current:buildRouteSet(),previous:null}))
+  const nextRoutesRef=React.useRef(null)
+  const cycleRef=React.useRef(0)
 
   React.useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return undefined
-    const timer=window.setInterval(()=>setRouteState(current=>({cycle:current.cycle+1,routes:buildRouteSet()})),5600)
-    return()=>window.clearInterval(timer)
+    nextRoutesRef.current=buildRouteSet()
+    const cleanupTimers=[]
+    const timer=window.setInterval(()=>{
+      const nextCycle=cycleRef.current+1
+      cycleRef.current=nextCycle
+      const nextRoutes=nextRoutesRef.current||buildRouteSet()
+      nextRoutesRef.current=buildRouteSet()
+      setRouteState(current=>({cycle:nextCycle,current:nextRoutes,previous:{cycle:current.cycle,routes:current.current}}))
+      cleanupTimers.push(window.setTimeout(()=>setRouteState(current=>current.cycle===nextCycle?{...current,previous:null}:current),1250))
+    },5600)
+    return()=>{
+      window.clearInterval(timer)
+      cleanupTimers.forEach(window.clearTimeout)
+    }
   },[])
 
-  const {cycle,routes}=routeState
+  const {cycle,current,previous}=routeState
   const origin=locations.guangzhou
+  const renderRouteLayer=(routes,layerCycle,className)=><g className={`hero-map-route-layer ${className}`} key={`route-layer-${layerCycle}`}>{routes.map((key,index)=>{
+    const destination=locations[key];const path=routePath(locations.guangzhou,destination)
+    return <g className={`hero-map-route hero-map-route--${index+1}`} key={`${layerCycle}-${key}`}><path d={path}/><circle className="hero-map-traveller" r=".62"><animateMotion dur={`${3.9+index*.28}s`} begin={`${index*.14}s`} repeatCount="indefinite" path={path}/></circle><circle className="hero-map-destination-pulse" cx={destination.x} cy={destination.y} r="1.25"/><circle className="hero-map-destination" cx={destination.x} cy={destination.y} r=".52"/></g>
+  })}</g>
 
   return <div className="hero-world-map" aria-label={labels.network}>
     <div className="hero-world-map__halo"/>
@@ -61,10 +79,7 @@ export default function HeroWorldMap({language='en'}){
         <filter id="hero-route-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation=".65" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <linearGradient id="hero-route-gradient" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#344b55"/><stop offset=".58" stopColor="#718a92"/><stop offset="1" stopColor="#8fc6d1"/></linearGradient>
       </defs>
-      <g clipPath="url(#hero-map-clip)" aria-hidden="true">{routes.map((key,index)=>{
-        const destination=locations[key];const path=routePath(locations.guangzhou,destination)
-        return <g className={`hero-map-route hero-map-route--${index+1}`} key={`${cycle}-${key}`}><path d={path}/><circle className="hero-map-traveller" r=".62"><animateMotion dur={`${3.9+index*.28}s`} begin={`${index*.14}s`} repeatCount="indefinite" path={path}/></circle><circle className="hero-map-destination-pulse" cx={destination.x} cy={destination.y} r="1.25"/><circle className="hero-map-destination" cx={destination.x} cy={destination.y} r=".52"/></g>
-      })}</g>
+      <g clipPath="url(#hero-map-clip)" aria-hidden="true">{previous&&renderRouteLayer(previous.routes,previous.cycle,'hero-map-route-layer--outgoing')}{renderRouteLayer(current,cycle,'hero-map-route-layer--incoming')}</g>
       <g className="hero-map-origin" transform={`translate(${origin.x} ${origin.y})`} aria-hidden="true"><circle className="hero-map-origin-pulse" r="3.1"/><circle className="hero-map-origin-ring" r="1.45"/><circle className="hero-map-origin-core" r=".62"/></g>
     </svg>
     <div className="hero-world-map__origin"><i/><span>{labels.origin}</span><small>23.1291° N · 113.2644° E</small></div>
