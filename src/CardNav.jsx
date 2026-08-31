@@ -53,12 +53,14 @@ export default function CardNav({ items, language = 'en', onLanguageChange, onCo
   const menuLabel = open
     ? language === 'zh' ? '关闭导航' : language === 'ru' ? 'Закрыть меню' : 'Close navigation'
     : language === 'zh' ? '打开导航' : language === 'ru' ? 'Открыть меню' : 'Open navigation'
+  const mobileCtaLabel = language === 'zh' ? '咨询' : language === 'ru' ? 'Запрос' : 'Inquiry'
 
   return <div className={`card-nav-container${scrolled ? ' is-scrolled' : ''}`}>
     <nav ref={navRef} className={`card-nav${open ? ' open' : ''}`} aria-label={navLabel}>
       <div className="card-nav-top">
         <button className={`hamburger-menu${open ? ' open' : ''}`} onClick={toggle} aria-label={menuLabel} aria-expanded={open}><span/><span/></button>
         <a className="card-nav-brand" href="#home" onClick={close} translate="no"><span className="card-nav-mark">M</span><span>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></span></a>
+        <a className="card-nav-mobile-cta" href="#contact" onClick={event=>{close();onContactClick?.(event)}}>{mobileCtaLabel}<ArrowUpRight size={14} aria-hidden="true"/></a>
         <div className="card-nav-actions"><div className="language-switch" role="group" aria-label="Language">{['zh','en','ru'].map(code => <button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language === code ? 'active' : ''} onClick={() => onLanguageChange?.(code)}>{code === 'zh' ? '中' : code.toUpperCase()}</button>)}</div><a className="card-nav-cta" href="#contact" onClick={event=>{close();onContactClick?.(event)}}>{ctaLabel} <ArrowUpRight size={16} aria-hidden="true"/></a></div>
       </div>
       <div className="card-nav-content" aria-hidden={!open}>
