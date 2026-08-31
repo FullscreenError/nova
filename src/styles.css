@@ -237,3 +237,33 @@ html[lang="en"] .card-nav-cta,html[lang="ru"] .card-nav-cta{font-size:11px}
   .contact-button{width:100%;justify-content:space-between;gap:18px;margin-top:34px;padding:18px}
   .footer-row{min-height:0;grid-template-columns:1fr;gap:22px;padding:28px 0 calc(28px + env(safe-area-inset-bottom))}
 }
+
+/* Mobile refinement after real-device review. */
+@media(max-width:680px){
+  .section{padding:60px 0}
+  .section-head{padding:32px 0 26px}
+  .about-grid.company-grid,.quality-layout{padding-top:34px}
+  .product-grid{gap:12px}
+  .product-tile:first-child{grid-template-columns:1fr}
+  .product-tile:first-child .product-tile__visual{aspect-ratio:4/3}
+  .product-tile:first-child .product-tile__copy{padding:22px}
+  .product-tile:nth-child(n+2){grid-template-columns:minmax(126px,40%) minmax(0,1fr);min-height:210px}
+  .product-tile:nth-child(n+2) .product-tile__visual{height:100%;min-height:210px;aspect-ratio:auto}
+  .product-tile:nth-child(n+2) .product-format-photo{object-position:center}
+  .product-tile:nth-child(n+2) .product-tile__copy{min-width:0;padding:17px 16px}
+  .product-tile:nth-child(n+2) .product-tile__copy>span{font-size:9px}
+  .product-tile:nth-child(n+2) .product-tile__copy h3{margin:8px 0 9px;font-size:clamp(21px,6.2vw,25px);line-height:1.02}
+  .product-tile:nth-child(n+2) .product-tile__copy p{display:-webkit-box;overflow:hidden;margin:0 0 12px;font-size:12px;line-height:1.5;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+  .product-tile:nth-child(n+2) .product-tile__copy>div{gap:6px}
+  .product-tile:nth-child(n+2) .product-tile__copy>div small{padding:6px 8px;font-size:9px}
+  .product-tile:nth-child(n+2) .product-tile__copy>div small:nth-child(n+3){display:none}
+  .more-formats{margin-top:30px}
+  .process-list li{padding:18px 0}
+  .quality-list{margin-top:28px}
+  .quality-list article{padding:18px 0}
+  .certificate-wall{margin-top:38px}
+  .certificate-wall figure{overflow:visible;padding-bottom:0}
+  .certificate-wall figure img{width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;scroll-snap-align:none}
+  .dual-story{padding-top:34px}
+  .dual-story h2{margin:56px 0 22px}
+}
