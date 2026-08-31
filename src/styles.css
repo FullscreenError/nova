@@ -56,8 +56,6 @@ html[lang="en"] .about-copy .contact-lines{gap:12px}
 .portrait-glow .portrait-visual{width:100%;border-radius:17px}
 .portrait-glow .border-glow-inner{border-radius:inherit}
 
-/* OGL prism background for the full-screen contact outro. */
-.contact-prism{position:absolute;inset:0;z-index:1;opacity:.42;mix-blend-mode:screen;pointer-events:none;mask-image:linear-gradient(90deg,transparent 6%,rgba(0,0,0,.35) 36%,#000 100%)}
 .contact .contact-bg{z-index:0}.contact .contact-inner{z-index:2}
 
 /* Company-site information architecture */
@@ -159,8 +157,8 @@ body{background:var(--paper)}
 .strength-grid article:hover{background:#e2e7e5}.status i{background:var(--moss);box-shadow:0 0 0 5px rgba(143,198,209,.16)}
 
 /* Factory exterior contact backdrop */
-.contact .contact-bg{opacity:1;overflow:hidden}.contact-bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;filter:saturate(.72) contrast(1.06) brightness(.76);transform:scale(1.01)}.contact-photo-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,25,30,.95) 0%,rgba(23,36,42,.9) 34%,rgba(27,43,49,.54) 61%,rgba(14,23,28,.28) 100%),linear-gradient(180deg,rgba(16,25,30,.16),rgba(13,22,27,.68))}.contact-ambient{position:absolute;inset:0;background:radial-gradient(circle at 22% 48%,rgba(143,198,209,.16),transparent 36%);mix-blend-mode:screen}.contact-prism{opacity:.16;mix-blend-mode:soft-light}.contact-main{max-width:980px}.contact-note{color:rgba(239,242,240,.78)}.contact-button{background:rgba(245,247,244,.08);backdrop-filter:blur(12px);transition:background .25s,border-color .25s,transform .25s}.contact-button:hover{background:rgba(245,247,244,.16);border-color:rgba(255,255,255,.62);transform:translateY(-2px)}
-@media(max-width:680px){.contact-bg>img{object-position:62% center}.contact-photo-overlay{background:linear-gradient(90deg,rgba(12,27,17,.94),rgba(15,31,20,.79) 72%,rgba(13,28,18,.58)),linear-gradient(180deg,rgba(10,23,14,.18),rgba(10,22,14,.72))}.contact-prism{opacity:.1}}
+.contact .contact-bg{opacity:1;overflow:hidden}.contact-bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;filter:saturate(.72) contrast(1.06) brightness(.76);transform:scale(1.01)}.contact-photo-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,25,30,.95) 0%,rgba(23,36,42,.9) 34%,rgba(27,43,49,.54) 61%,rgba(14,23,28,.28) 100%),linear-gradient(180deg,rgba(16,25,30,.16),rgba(13,22,27,.68))}.contact-ambient{position:absolute;inset:0;background:radial-gradient(circle at 22% 48%,rgba(143,198,209,.16),transparent 36%);mix-blend-mode:screen}.contact-main{max-width:980px}.contact-note{color:rgba(239,242,240,.78)}.contact-button{background:rgba(245,247,244,.08);backdrop-filter:blur(12px);transition:background .25s,border-color .25s,transform .25s}.contact-button:hover{background:rgba(245,247,244,.16);border-color:rgba(255,255,255,.62);transform:translateY(-2px)}
+@media(max-width:680px){.contact-bg>img{object-position:62% center}.contact-photo-overlay{background:linear-gradient(90deg,rgba(12,27,17,.94),rgba(15,31,20,.79) 72%,rgba(13,28,18,.58)),linear-gradient(180deg,rgba(10,23,14,.18),rgba(10,22,14,.72))}}
 .contact-bg .contact-ambient{inset:0;width:auto;height:auto;border-radius:0;left:0;bottom:0}
 .privacy-actions,.privacy-actions>div{display:flex;align-items:center;gap:8px}.privacy-actions{gap:22px}.privacy-actions button{border:0;background:transparent;padding:8px;color:#65716b;cursor:pointer}.privacy-actions button.active{background:#fff;color:#172019;border-radius:7px}@media(max-width:680px){.privacy-actions{gap:10px}.privacy-actions>a{font-size:0}.privacy-actions>a svg{width:20px;height:20px}.privacy-content h1{overflow-wrap:anywhere}}
 .skip-link{position:fixed;left:16px;top:12px;z-index:1000;transform:translateY(-160%);padding:12px 16px;background:#17201d;color:#fff;border-radius:8px}.skip-link:focus{transform:none}
