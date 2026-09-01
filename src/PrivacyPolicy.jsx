@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import './PrivacyPolicy.css'
 
 const englishSections=[
-  ['Information we collect','When you submit a project inquiry, we may receive your name, email address, phone number, company, role, sales channel, target market, product direction, estimated order volume and any additional information you choose to provide.'],
+  ['Information we collect','When you submit a project inquiry, we may receive your name, email address, phone number, company, target market, product direction, estimated order volume and any additional information you choose to provide.'],
   ['How we use information','We use inquiry information to understand your request, respond to you, evaluate potential cooperation and maintain relevant business communications. We do not use inquiry information for unrelated automated decision-making.'],
   ['Service providers','Our website is hosted through Cloudflare, and inquiry emails may be delivered through Resend. These providers may process limited technical or inquiry data to provide their services under their own security and privacy terms.'],
   ['Retention and security','We retain inquiry information only for as long as reasonably needed for communication, cooperation records and applicable business or legal requirements. We use reasonable safeguards, but no internet transmission or storage method is completely secure.'],

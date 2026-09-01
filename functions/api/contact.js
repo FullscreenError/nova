@@ -18,8 +18,6 @@ const fields = [
   ['Phone', 'phone', 40],
   ['Email', 'email', 100],
   ['Company', 'company', 100],
-  ['Role', 'role', 60],
-  ['Primary channel', 'channel', 100],
   ['Target market', 'market', 100],
   ['Product direction', 'product', 160],
   ['Estimated first order', 'volume', 100],
