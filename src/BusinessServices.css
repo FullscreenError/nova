@@ -17,3 +17,4 @@
 .business-page{background:var(--paper)}.business-language{background:#e3e7e6}.business-language button{color:#697579}.business-language button.active{background:var(--surface);box-shadow:0 3px 12px rgba(24,33,38,.09)}
 .business-body>aside>a:hover{background:var(--green-deep)}.business-service{background:var(--surface)}.business-service:nth-child(even){background:var(--sage)}
 .business-inquiry,.business-footer{background:var(--green-deep)}.business-footer p{color:#a7b4b7}.business-footer h2 span{color:var(--moss)}
+.business-inquiry{border:0;font-family:inherit;cursor:pointer}
