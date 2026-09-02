@@ -1,6 +1,7 @@
 import React from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, Check, X } from 'lucide-react'
+import SocialLinks from './SocialLinks'
 import './InquiryForm.css'
 
 const copy={
@@ -82,7 +83,7 @@ export default function InquiryForm({open,onClose,language='en',initialProduct='
         <label><span>{labels.company}</span><input name="company" maxLength="100" autoComplete="organization"/></label><label><span>{labels.phone}</span><input name="phone" type="tel" inputMode="tel" maxLength="40" autoComplete="tel"/></label>
         <label><span>{labels.volume}</span><input name="volume" maxLength="100"/></label><label className="inquiry-wide"><span>{labels.message}</span><textarea name="message" rows="2" maxLength="1200"/></label>
         <label className="inquiry-consent inquiry-wide"><input name="consent" type="checkbox" value="accepted" required aria-invalid={!!errors.consent} aria-describedby={errors.consent?'error-consent':undefined}/><span><Check size={13} aria-hidden="true"/>{labels.consent}</span>{errors.consent&&<small id="error-consent" className="field-error">{errors.consent}</small>}</label></div>
-        <div className="inquiry-submit inquiry-wide"><p className={status==='error'?'is-error':status==='success'?'is-success':''} role="status">{message}</p><button type="submit" disabled={status==='sending'} aria-busy={status==='sending'}>{status==='sending'&&<span className="submit-spinner" aria-hidden="true"/>}{status==='sending'?labels.sending:labels.submit}<ArrowUpRight size={17} aria-hidden="true"/></button></div>
+        <div className="inquiry-submit inquiry-wide"><div className="inquiry-submit__aside"><p className={status==='error'?'is-error':status==='success'?'is-success':''} role="status">{message}</p><SocialLinks location="inquiry" language={language}/></div><button type="submit" disabled={status==='sending'} aria-busy={status==='sending'}>{status==='sending'&&<span className="submit-spinner" aria-hidden="true"/>}{status==='sending'?labels.sending:labels.submit}<ArrowUpRight size={17} aria-hidden="true"/></button></div>
       </form>
     </section>
   </div>,document.body)
