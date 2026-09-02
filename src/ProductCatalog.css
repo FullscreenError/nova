@@ -46,3 +46,11 @@
 .catalog-support{color:#5f6c71}.catalog-format-copy>a{background:var(--green-deep)}.catalog-format-copy>a:hover{background:#344b55}
 .real-products{background:#e1e7e6}.real-product-copy>div span{border-color:rgba(82,106,115,.25);color:#465f68}
 .catalog-footer{background:var(--green-deep);color:#f3f5f3}.catalog-footer p{color:#a7b4b7}.catalog-footer h2 span{color:var(--moss)}
+
+/* In-page inquiry triggers use buttons so product context is preserved. */
+.catalog-format-copy>button{margin-top:30px;width:max-content;border:0;display:flex;align-items:center;gap:36px;background:var(--green-deep);color:#fff;padding:16px 18px;font-size:13px;letter-spacing:.08em;cursor:pointer;transition:background-color .25s,transform .25s}
+.catalog-format-copy>button:hover{background:#344b55;transform:translateY(-1px)}
+.real-product-copy>button{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding:18px 0 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--green);font-size:13px;cursor:pointer}
+.catalog-footer button{display:flex;width:max-content;align-items:center;gap:46px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;padding:19px 22px;font-size:14px;cursor:pointer;transition:background-color .25s,border-color .25s}
+.catalog-footer button:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55)}
+.catalog-format-copy>button:focus-visible,.real-product-copy>button:focus-visible,.catalog-footer button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
