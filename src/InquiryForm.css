@@ -13,6 +13,8 @@
 .inquiry-overlay{overscroll-behavior:contain;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 .field-error{color:#9a3f32;font-size:10px;line-height:1.4}.inquiry-form [aria-invalid="true"]{border-color:#9a3f32}.submit-spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:inquiry-spin .7s linear infinite}@keyframes inquiry-spin{to{transform:rotate(360deg)}}
 .inquiry-submit__aside{display:flex;align-items:center;gap:22px;min-width:0}.inquiry-submit__aside>p:empty{display:none}
+.inquiry-submit .social-link button{min-width:0;width:40px;height:40px;padding:0;display:grid;place-items:center;gap:0;background:transparent;color:#626867;transform:none}
+.inquiry-submit .social-link button:hover,.inquiry-submit .social-link button:focus-visible{background:transparent;color:#172126;transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.inquiry-overlay,.inquiry-dialog{animation:none}.submit-spinner{animation-duration:1.4s}}
 
 /* Readability pass */
@@ -35,3 +37,4 @@
 @media(min-width:681px){.inquiry-form input,.inquiry-form textarea{border-color:rgba(82,106,115,.2)}}
 @media(max-width:680px){.inquiry-overlay{padding:0}.inquiry-dialog{width:100%;height:100dvh;max-height:none;border-radius:0;overflow:hidden}.inquiry-form{min-height:0;overflow:hidden}.inquiry-fields{min-height:0;overflow-y:auto}.inquiry-submit{background:var(--surface)}}
 @media(max-width:680px){.inquiry-submit__aside{justify-content:center;flex-direction:column;align-items:stretch;gap:6px}.inquiry-submit__aside .social-links{justify-content:center}}
+@media(max-width:680px){.inquiry-submit .social-link button{width:38px;height:38px;min-height:0}}
