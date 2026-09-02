@@ -32,7 +32,7 @@ export default function SocialLinks({ location = 'footer', language = 'en' }) {
         const label = labels[language === 'zh' ? 0 : language === 'ru' ? 2 : 1]
         return <div className="social-link" key={id}>
         <button type="button" aria-label={`${label}, ${comingSoon}`} onClick={() => showNotice(label)}>
-          <Icon size={location === 'hero' ? 24 : 26} weight="fill" aria-hidden="true"/>
+          <Icon size={location === 'hero' ? 34 : 38} weight="fill" aria-hidden="true"/>
         </button>
         <span className="social-link__tooltip" role="tooltip">{label}<small>{comingSoon}</small></span>
       </div>})}
