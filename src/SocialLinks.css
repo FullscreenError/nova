@@ -1,8 +1,8 @@
 .social-links { position: relative; display: flex; align-items: center; }
 .social-links__icons { display: flex; align-items: center; gap: 22px; }
 .social-link { position: relative; }
-.social-link button { width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #626867; cursor: pointer; transition: color .2s ease, transform .2s ease; }
-.social-link button:hover, .social-link button:focus-visible { color: #172126; transform: translateY(-2px); outline: none; }
+.social-link button, .social-link a { width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #626867; cursor: pointer; transition: color .2s ease, transform .2s ease; }
+.social-link button:hover, .social-link button:focus-visible, .social-link a:hover, .social-link a:focus-visible { color: #172126; transform: translateY(-2px); outline: none; }
 .social-link__tooltip { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 4; min-width: 130px; padding: 9px 11px; border: 1px solid rgba(39, 55, 61, .12); border-radius: 8px; background: rgba(248, 249, 246, .96); box-shadow: 0 10px 30px rgba(22, 31, 35, .12); color: #172126; font-size: 10px; letter-spacing: .08em; line-height: 1.3; text-align: left; opacity: 0; visibility: hidden; transform: translateY(5px); transition: opacity .18s ease, visibility .18s ease, transform .18s ease; pointer-events: none; }
 .social-link__tooltip small { display: block; margin-top: 3px; color: #718086; font-size: 8px; letter-spacing: .04em; white-space: nowrap; }
 .social-link:hover .social-link__tooltip, .social-link:focus-within .social-link__tooltip:not(.social-link__tooltip--qr) { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -10,22 +10,18 @@
 .social-link__tooltip--qr { width: 184px; padding: 10px; text-align: center; }
 .social-link__tooltip--qr img { display: block; width: 164px; height: 164px; object-fit: contain; }
 .social-link__tooltip--qr small { margin-top: 8px; white-space: normal; }
-.social-links__notice { position: absolute; right: 0; top: calc(100% + 9px); font-size: 9px; letter-spacing: .06em; white-space: nowrap; opacity: 0; transform: translateY(-3px); transition: opacity .18s ease, transform .18s ease; pointer-events: none; }
-.social-links__notice.is-visible { opacity: 1; transform: translateY(0); }
 .social-links--footer { justify-content: flex-end; }
-.social-links--footer .social-link button { color: rgba(237, 242, 239, .68); }
-.social-links--footer .social-link button:hover, .social-links--footer .social-link button:focus-visible { color: #fff; }
-.social-links--footer .social-links__notice { color: rgba(237, 242, 239, .7); }
+.social-links--footer .social-link button, .social-links--footer .social-link a { color: rgba(237, 242, 239, .68); }
+.social-links--footer .social-link button:hover, .social-links--footer .social-link button:focus-visible, .social-links--footer .social-link a:hover, .social-links--footer .social-link a:focus-visible { color: #fff; }
 
 @media (max-width: 680px) {
   .social-links--footer { justify-content: flex-start; }
   .social-links__icons { flex-wrap: wrap; gap: 18px; }
-  .social-link button { width: 46px; height: 46px; }
+  .social-link button, .social-link a { width: 46px; height: 46px; }
   .social-link__tooltip:not(.social-link__tooltip--qr) { display: none; }
   .social-link__tooltip--qr { right: auto; left: 0; }
-  .social-links__notice { right: auto; left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-link button, .social-link__tooltip, .social-links__notice { transition: none; }
+  .social-link button, .social-link a, .social-link__tooltip { transition: none; }
 }
