@@ -13,6 +13,7 @@
 .social-links--footer { justify-content: flex-end; }
 .social-links--inquiry .social-links__icons { gap: 14px; }
 .social-links--inquiry .social-link button, .social-links--inquiry .social-link a { width: 40px; height: 40px; }
+.social-links--inquiry .social-link__tooltip--qr { right: auto; left: 0; }
 .social-links--footer .social-link button, .social-links--footer .social-link a { color: rgba(237, 242, 239, .68); }
 .social-links--footer .social-link button:hover, .social-links--footer .social-link button:focus-visible, .social-links--footer .social-link a:hover, .social-links--footer .social-link a:focus-visible { color: #fff; }
 
