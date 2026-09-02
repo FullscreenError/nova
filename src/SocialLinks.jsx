@@ -3,12 +3,12 @@ import { FacebookLogo, InstagramLogo, LinkedinLogo, WechatLogo, WhatsappLogo, Yo
 import './SocialLinks.css'
 
 const socialChannels = [
-  { id: 'wechat', label: 'WeChat', icon: WechatLogo, locations: ['hero', 'footer'] },
-  { id: 'whatsapp', label: 'WhatsApp', icon: WhatsappLogo, locations: ['hero', 'footer'] },
-  { id: 'linkedin', label: 'LinkedIn', icon: LinkedinLogo, locations: ['hero', 'footer'] },
-  { id: 'instagram', label: 'Instagram', icon: InstagramLogo, locations: ['hero', 'footer'] },
-  { id: 'facebook', label: 'Facebook', icon: FacebookLogo, locations: ['footer'] },
-  { id: 'youtube', label: 'YouTube', icon: YoutubeLogo, locations: ['footer'] },
+  { id: 'wechat', labels: ['微信', 'WeChat', 'WeChat'], icon: WechatLogo, locations: ['hero', 'footer'] },
+  { id: 'whatsapp', labels: ['WhatsApp', 'WhatsApp', 'WhatsApp'], icon: WhatsappLogo, locations: ['hero', 'footer'] },
+  { id: 'linkedin', labels: ['领英', 'LinkedIn', 'LinkedIn'], icon: LinkedinLogo, locations: ['hero', 'footer'] },
+  { id: 'instagram', labels: ['Instagram', 'Instagram', 'Instagram'], icon: InstagramLogo, locations: ['hero', 'footer'] },
+  { id: 'facebook', labels: ['Facebook', 'Facebook', 'Facebook'], icon: FacebookLogo, locations: ['footer'] },
+  { id: 'youtube', labels: ['YouTube', 'YouTube', 'YouTube'], icon: YoutubeLogo, locations: ['footer'] },
 ]
 
 export default function SocialLinks({ location = 'footer', language = 'en' }) {
@@ -27,14 +27,15 @@ export default function SocialLinks({ location = 'footer', language = 'en' }) {
   React.useEffect(() => () => window.clearTimeout(timerRef.current), [])
 
   return <div className={`social-links social-links--${location}`} aria-label={groupLabel}>
-    {location === 'footer' && <span className="social-links__label">{groupLabel}</span>}
     <div className="social-links__icons">
-      {channels.map(({ id, label, icon: Icon }) => <div className="social-link" key={id}>
-        <button type="button" aria-label={`${label} — ${comingSoon}`} onClick={() => showNotice(label)}>
-          <Icon size={location === 'hero' ? 17 : 19} weight="regular" aria-hidden="true"/>
+      {channels.map(({ id, labels, icon: Icon }) => {
+        const label = labels[language === 'zh' ? 0 : language === 'ru' ? 2 : 1]
+        return <div className="social-link" key={id}>
+        <button type="button" aria-label={`${label}, ${comingSoon}`} onClick={() => showNotice(label)}>
+          <Icon size={location === 'hero' ? 24 : 26} weight="fill" aria-hidden="true"/>
         </button>
         <span className="social-link__tooltip" role="tooltip">{label}<small>{comingSoon}</small></span>
-      </div>)}
+      </div>})}
     </div>
     <span className={`social-links__notice${notice ? ' is-visible' : ''}`} aria-live="polite">{notice}</span>
   </div>
