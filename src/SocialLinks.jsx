@@ -38,7 +38,7 @@ export default function SocialLinks({ location = 'footer', language = 'en' }) {
           ? <a href={href} target="_blank" rel="noreferrer" aria-label={visitLabel}><Icon size={iconSize} weight="fill" aria-hidden="true"/></a>
           : <button type="button" aria-label={`${label}, ${qrLabel}`} aria-expanded={activeQr === id} onClick={() => setActiveQr(current => current === id ? '' : id)}><Icon size={iconSize} weight="fill" aria-hidden="true"/></button>}
         {qr
-          ? <span className="social-link__tooltip social-link__tooltip--qr" role="tooltip"><img src={qr} alt={qrLabel} width={id === 'wechat' ? 890 : 600} height={id === 'wechat' ? 890 : 600} loading="lazy" decoding="async"/><small>{qrLabel}</small></span>
+          ? <span className="social-link__tooltip social-link__tooltip--qr" role="tooltip"><img src={qr} alt={qrLabel} width={id === 'wechat' ? 770 : 600} height={id === 'wechat' ? 770 : 600} loading="lazy" decoding="async"/><small>{qrLabel}</small></span>
           : <span className="social-link__tooltip" role="tooltip">{visitLabel}</span>}
       </div>})}
     </div>
