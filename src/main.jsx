@@ -11,6 +11,7 @@ import ProductCatalog from './ProductCatalog'
 import BusinessServices from './BusinessServices'
 import InquiryForm from './InquiryForm'
 import PrivacyPolicy from './PrivacyPolicy'
+import AboutPage from './AboutPage'
 import GlobalDeliveryMap from './GlobalDeliveryMap'
 import EntranceMotion from './EntranceMotion'
 import SocialLinks from './SocialLinks'
@@ -91,7 +92,7 @@ export function App(){
       : null
   const displayServices = serviceTranslations ? serviceData.map((item,index)=>({...item,title:serviceTranslations[index][0],text:serviceTranslations[index][1]})) : serviceData
   const navItems=[
-    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
+    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:'/about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
     {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
     {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
   ]
@@ -108,7 +109,7 @@ export function App(){
         <div className="eyebrow"><span/>FORMULA · MANUFACTURING · GLOBAL DELIVERY</div>
         <h1>{t('从配方研发到','From formula to','От рецептуры до')}<br/><span>{t('规模制造。','trusted manufacturing.','надежного производства.')}</span></h1>
         <p>{t('集营养健康产品研发、生产、品牌运营与国际贸易于一体，为合作伙伴提供自有配方、OEM、ODM、贴牌及供应链服务。','An integrated partner for nutrition product development, manufacturing, own-brand operations and international trade.','Единый партнер по разработке, производству, брендингу и международной торговле продуктами для здоровья.')}</p>
-        <div className="hero-actions"><a className="primary" href="#services">{t('了解合作能力','Explore capabilities','Наши возможности')} <MoveRight size={18}/></a><a className="text-link" href="#about">{t('认识我们','About us','О компании')} <ArrowDownRight size={18}/></a></div>
+        <div className="hero-actions"><a className="primary" href="#services">{t('了解合作能力','Explore capabilities','Наши возможности')} <MoveRight size={18}/></a><a className="text-link" href="/about">{t('认识我们','About us','О компании')} <ArrowDownRight size={18}/></a></div>
       </div>
       <div className="hero-bottom shell"><span>HEALTH PRODUCTS, BUILT WITH EVIDENCE</span><SocialLinks location="hero" language={language}/></div>
     </section>
@@ -176,7 +177,8 @@ export function SiteRoot({pathname='/'}){
   const isProductCatalog=pagePath.endsWith('/products')||pagePath.endsWith('/products.html')
   const isBusinessServices=pagePath.endsWith('/services')||pagePath.endsWith('/services.html')
   const isPrivacyPolicy=pagePath.endsWith('/privacy')||pagePath.endsWith('/privacy.html')
-  const rootPage=isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:<App/>
+  const isAboutPage=pagePath.endsWith('/about')||pagePath.endsWith('/about.html')
+  const rootPage=isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:<App/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 
