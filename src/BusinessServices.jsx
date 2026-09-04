@@ -26,12 +26,13 @@ const detailTranslations={
 }
 
 export default function BusinessServices(){
-  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'en')
+  const [language,setLanguage]=React.useState('en')
   const [inquiryOpen,setInquiryOpen]=React.useState(false)
   const [selectedService,setSelectedService]=React.useState('')
   const index=language==='zh'?0:language==='en'?1:2
   const t=values=>values[index]
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
+  React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved)},[])
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t(['核心业务 — MINGRI HEALTH','Capabilities — MINGRI HEALTH','Услуги — MINGRI HEALTH'])},[language])
   React.useEffect(()=>{
     const scrollToHash=()=>{

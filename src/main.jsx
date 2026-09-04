@@ -1,5 +1,5 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { ArrowDownRight, ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
 import './styles.css'
 import './ScrollStack.css'
@@ -75,12 +75,13 @@ const principleData = [
   ['交付完成合作','Delivery completes the partnership','Поставка завершает сотрудничество'],
 ]
 
-function App(){
-  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'en')
+export function App(){
+  const [language,setLanguage]=React.useState('en')
   const [inquiryOpen,setInquiryOpen]=React.useState(false)
   const t=(zh,en,ru)=>language==='zh'?zh:language==='en'?en:ru
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
   const openInquiry=event=>{event?.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'});setInquiryOpen(true)}
+  React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved)},[])
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('MINGRI HEALTH — 营养健康产品研发与制造','MINGRI HEALTH — Nutraceutical manufacturing and OEM/ODM','MINGRI HEALTH — Производство нутрицевтиков и OEM/ODM');const copyright=document.querySelector('.copyright');if(copyright)copyright.textContent=t(`© ${new Date().getFullYear()} 广州明日健康科技有限公司`,`© ${new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.`,`© ${new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.`);document.querySelector('.footer-row .brand')?.setAttribute('translate','no')},[language])
   const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
   const serviceTranslations = language === 'en'
@@ -170,9 +171,17 @@ function AccessibilityBoundary({children}){
   return children
 }
 
-const pagePath = window.location.pathname.replace(/\/+$/, '') || '/'
-const isProductCatalog = pagePath.endsWith('/products') || pagePath.endsWith('/products.html')
-const isBusinessServices = pagePath.endsWith('/services') || pagePath.endsWith('/services.html')
-const isPrivacyPolicy = pagePath.endsWith('/privacy') || pagePath.endsWith('/privacy.html')
-const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : isPrivacyPolicy ? <PrivacyPolicy/> : <App/>
-ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>)
+export function SiteRoot({pathname='/'}){
+  const pagePath=pathname.replace(/\/+$/,'')||'/'
+  const isProductCatalog=pagePath.endsWith('/products')||pagePath.endsWith('/products.html')
+  const isBusinessServices=pagePath.endsWith('/services')||pagePath.endsWith('/services.html')
+  const isPrivacyPolicy=pagePath.endsWith('/privacy')||pagePath.endsWith('/privacy.html')
+  const rootPage=isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:<App/>
+  return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
+}
+
+if(typeof document!=='undefined'){
+  const rootElement=document.getElementById('root')
+  const app=<SiteRoot pathname={window.location.pathname}/>
+  rootElement.hasChildNodes()?hydrateRoot(rootElement,app):createRoot(rootElement).render(app)
+}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mingrijiankang.com/sitemap.xml
+Sitemap: https://mingrihealth.com/sitemap.xml
