@@ -1,3 +1,4 @@
+import Breadcrumbs from './Breadcrumbs'
 import React from 'react'
 import { ArrowLeft, ArrowUpRight, Check, FlaskConical, PackageCheck } from 'lucide-react'
 import { localizedProductCopy } from './i18n'
@@ -173,6 +174,7 @@ export default function ProductCatalog({products}){
       <div className="catalog-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div>
       <a className="catalog-back" href="/"><ArrowLeft size={17}/>{t(['返回首页','Back home','На главную'])}</a>
     </header>
+    <Breadcrumbs page="products" language={language}/>
 
     <section className="catalog-hero shell">
       <div className="section-index">PRODUCT CATALOG / 2024</div>
