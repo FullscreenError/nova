@@ -1,0 +1,27 @@
+import React from 'react'
+import './Breadcrumbs.css'
+
+const labels = {
+  en: { home: 'Home', about: 'About us', services: 'Services', products: 'Products', navigation: 'Breadcrumb' },
+  zh: { home: '首页', about: '关于我们', services: '核心业务', products: '产品目录', navigation: '面包屑导航' },
+  ru: { home: 'Главная', about: 'О компании', services: 'Услуги', products: 'Продукты', navigation: 'Навигационная цепочка' },
+}
+
+export default function Breadcrumbs({ page, language = 'en' }) {
+  const text = labels[language] || labels.en
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: text.home, item: 'https://mingrihealth.com/' },
+      { '@type': 'ListItem', position: 2, name: text[page], item: `https://mingrihealth.com/${page}` },
+    ],
+  }
+
+  return <>
+    <nav className="breadcrumbs shell" aria-label={text.navigation}>
+      <ol><li><a href="/">{text.home}</a></li><li><span className="breadcrumbs__separator" aria-hidden="true">›</span><span aria-current="page">{text[page]}</span></li></ol>
+    </nav>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
+  </>
+}

@@ -1,3 +1,4 @@
+import Breadcrumbs from './Breadcrumbs'
 import React from 'react'
 import { ArrowLeft, ArrowUpRight, Check, Factory, FlaskConical, Globe2, PackageCheck } from 'lucide-react'
 import InquiryForm from './InquiryForm'
@@ -51,6 +52,7 @@ export default function AboutPage(){
   return <main className="about-page" id="main-content">
     <InquiryForm open={inquiryOpen} onClose={()=>setInquiryOpen(false)} language={language}/>
     <header className="business-nav shell"><a className="business-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a><div className="business-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} key={code} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><a className="business-back" href="/"><ArrowLeft size={17}/>{text.back}</a></header>
+    <Breadcrumbs page="about" language={language}/>
 
     <section className="about-page-hero shell"><div className="section-index">ABOUT / MINGRI HEALTH</div><div className="about-page-hero__grid"><div><p className="kicker">{text.eyebrow}</p><h1>{text.title}</h1></div><p>{text.intro}</p></div></section>
 
