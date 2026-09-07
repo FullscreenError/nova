@@ -1,5 +1,5 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { ArrowDownRight, ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
 import './styles.css'
 import './ScrollStack.css'
@@ -11,6 +11,7 @@ import ProductCatalog from './ProductCatalog'
 import BusinessServices from './BusinessServices'
 import InquiryForm from './InquiryForm'
 import PrivacyPolicy from './PrivacyPolicy'
+import AboutPage from './AboutPage'
 import GlobalDeliveryMap from './GlobalDeliveryMap'
 import EntranceMotion from './EntranceMotion'
 import SocialLinks from './SocialLinks'
@@ -75,12 +76,13 @@ const principleData = [
   ['交付完成合作','Delivery completes the partnership','Поставка завершает сотрудничество'],
 ]
 
-function App(){
-  const [language,setLanguage]=React.useState(()=>localStorage.getItem('nova-language')||'en')
+export function App(){
+  const [language,setLanguage]=React.useState('en')
   const [inquiryOpen,setInquiryOpen]=React.useState(false)
   const t=(zh,en,ru)=>language==='zh'?zh:language==='en'?en:ru
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
   const openInquiry=event=>{event?.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'});setInquiryOpen(true)}
+  React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved)},[])
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('MINGRI HEALTH — 营养健康产品研发与制造','MINGRI HEALTH — Nutraceutical manufacturing and OEM/ODM','MINGRI HEALTH — Производство нутрицевтиков и OEM/ODM');const copyright=document.querySelector('.copyright');if(copyright)copyright.textContent=t(`© ${new Date().getFullYear()} 广州明日健康科技有限公司`,`© ${new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.`,`© ${new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.`);document.querySelector('.footer-row .brand')?.setAttribute('translate','no')},[language])
   const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
   const serviceTranslations = language === 'en'
@@ -90,7 +92,7 @@ function App(){
       : null
   const displayServices = serviceTranslations ? serviceData.map((item,index)=>({...item,title:serviceTranslations[index][0],text:serviceTranslations[index][1]})) : serviceData
   const navItems=[
-    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司定位','Company','О компании'),href:'#about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
+    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:'/about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
     {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
     {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
   ]
@@ -107,7 +109,7 @@ function App(){
         <div className="eyebrow"><span/>FORMULA · MANUFACTURING · GLOBAL DELIVERY</div>
         <h1>{t('从配方研发到','From formula to','От рецептуры до')}<br/><span>{t('规模制造。','trusted manufacturing.','надежного производства.')}</span></h1>
         <p>{t('集营养健康产品研发、生产、品牌运营与国际贸易于一体，为合作伙伴提供自有配方、OEM、ODM、贴牌及供应链服务。','An integrated partner for nutrition product development, manufacturing, own-brand operations and international trade.','Единый партнер по разработке, производству, брендингу и международной торговле продуктами для здоровья.')}</p>
-        <div className="hero-actions"><a className="primary" href="#services">{t('了解合作能力','Explore capabilities','Наши возможности')} <MoveRight size={18}/></a><a className="text-link" href="#about">{t('认识我们','About us','О компании')} <ArrowDownRight size={18}/></a></div>
+        <div className="hero-actions"><a className="primary" href="#services">{t('了解合作能力','Explore capabilities','Наши возможности')} <MoveRight size={18}/></a><a className="text-link" href="/about">{t('认识我们','About us','О компании')} <ArrowDownRight size={18}/></a></div>
       </div>
       <div className="hero-bottom shell"><span>HEALTH PRODUCTS, BUILT WITH EVIDENCE</span><SocialLinks location="hero" language={language}/></div>
     </section>
@@ -170,9 +172,18 @@ function AccessibilityBoundary({children}){
   return children
 }
 
-const pagePath = window.location.pathname.replace(/\/+$/, '') || '/'
-const isProductCatalog = pagePath.endsWith('/products') || pagePath.endsWith('/products.html')
-const isBusinessServices = pagePath.endsWith('/services') || pagePath.endsWith('/services.html')
-const isPrivacyPolicy = pagePath.endsWith('/privacy') || pagePath.endsWith('/privacy.html')
-const rootPage = isProductCatalog ? <ProductCatalog products={products}/> : isBusinessServices ? <BusinessServices/> : isPrivacyPolicy ? <PrivacyPolicy/> : <App/>
-ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>)
+export function SiteRoot({pathname='/'}){
+  const pagePath=pathname.replace(/\/+$/,'')||'/'
+  const isProductCatalog=pagePath.endsWith('/products')||pagePath.endsWith('/products.html')
+  const isBusinessServices=pagePath.endsWith('/services')||pagePath.endsWith('/services.html')
+  const isPrivacyPolicy=pagePath.endsWith('/privacy')||pagePath.endsWith('/privacy.html')
+  const isAboutPage=pagePath.endsWith('/about')||pagePath.endsWith('/about.html')
+  const rootPage=isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:<App/>
+  return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
+}
+
+if(typeof document!=='undefined'){
+  const rootElement=document.getElementById('root')
+  const app=<SiteRoot pathname={window.location.pathname}/>
+  rootElement.hasChildNodes()?hydrateRoot(rootElement,app):createRoot(rootElement).render(app)
+}

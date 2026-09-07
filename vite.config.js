@@ -10,6 +10,7 @@ export default defineConfig({
         products: 'products.html',
         services: 'services.html',
         privacy: 'privacy.html',
+        about: 'about.html',
       },
     },
   },
