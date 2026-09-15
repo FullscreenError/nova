@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'luc
 import Breadcrumbs from './Breadcrumbs'
 import InquiryForm from './InquiryForm'
 import SocialLinks from './SocialLinks'
+import SiteHeader from './SiteHeader'
 import './BusinessServices.css'
 import './ContactPage.css'
 
@@ -24,7 +25,7 @@ export default function ContactPage(){
   }
 
   return <main className="contact-page" id="main-content">
-    <header className="business-nav shell"><a className="business-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a><div className="business-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button type="button" aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} aria-pressed={language===code} className={language===code?'active':''} key={code} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><a className="business-back" href="/"><ArrowLeft size={17}/>{text.back}</a></header>
+    <SiteHeader language={language} onLanguageChange={changeLanguage} active="contact"/>
     <Breadcrumbs page="contact" language={language}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization).replace(/</g,'\\u003c')}}/>
 

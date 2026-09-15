@@ -1,6 +1,7 @@
 import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import InquiryForm from './InquiryForm'
+import SiteHeader from './SiteHeader'
 import { catalogPhotos, productCollections } from './ProductCatalog'
 import { productFormats, productLanguages, productPath } from './productRoutes'
 import { productFormatContent, productCommonQuestions } from './productFormatContent'
@@ -44,11 +45,7 @@ export default function ProductFormatPage({ index, language }) {
   return <main className="catalog-page format-page" id="main-content">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>
     <InquiryForm open={inquiryOpen} onClose={() => setInquiryOpen(false)} language={language} initialProduct={inquiryProduct}/>
-    <header className="catalog-nav shell">
-      <a className="catalog-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a>
-      <nav className="format-locales" aria-label={t(['语言', 'Language', 'Язык'])}>{productLanguages.map(code => <a key={code} href={productPath(index, code)} hrefLang={code === 'zh' ? 'zh-CN' : code} lang={code === 'zh' ? 'zh-CN' : code} aria-current={code === language ? 'page' : undefined}>{code === 'zh' ? '中文' : code.toUpperCase()}</a>)}</nav>
-      <a className="catalog-back" href="/products">{labels.products}</a>
-    </header>
+    <SiteHeader language={language} languageLinks={Object.fromEntries(productLanguages.map(code=>[code,productPath(index,code)]))} active="products"/>
     <nav className="breadcrumbs shell" aria-label={t(['面包屑导航', 'Breadcrumb', 'Навигационная цепочка'])}><ol><li><a href="/">{labels.home}</a></li><li><span aria-hidden="true">›</span><a href="/products">{labels.products}</a></li><li><span aria-hidden="true">›</span><span aria-current="page">{title}</span></li></ol></nav>
 
     <section className="format-hero shell">

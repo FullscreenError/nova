@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ArrowUpRight } from 'lucide-react'
 import './CardNav.css'
 
-export default function CardNav({ items, language = 'en', onLanguageChange, onContactClick, ctaLabel = 'Work with us', ease = 'power3.out' }) {
+export default function CardNav({ items, language = 'en', onLanguageChange, ctaLabel = 'Work with us', ease = 'power3.out' }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const navRef = useRef(null)
@@ -60,8 +60,8 @@ export default function CardNav({ items, language = 'en', onLanguageChange, onCo
       <div className="card-nav-top">
         <button className={`hamburger-menu${open ? ' open' : ''}`} onClick={toggle} aria-label={menuLabel} aria-expanded={open}><span/><span/></button>
         <a className="card-nav-brand" href="#home" onClick={close} translate="no"><span className="card-nav-mark">M</span><span>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></span></a>
-        <a className="card-nav-mobile-cta" href="#contact" onClick={event=>{close();onContactClick?.(event)}}>{mobileCtaLabel}<ArrowUpRight size={14} aria-hidden="true"/></a>
-        <div className="card-nav-actions"><div className="language-switch" role="group" aria-label="Language">{['zh','en','ru'].map(code => <button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language === code ? 'active' : ''} onClick={() => onLanguageChange?.(code)}>{code === 'zh' ? '中' : code.toUpperCase()}</button>)}</div><a className="card-nav-cta" href="#contact" onClick={event=>{close();onContactClick?.(event)}}>{ctaLabel} <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+        <a className="card-nav-mobile-cta" href="/contact" onClick={close}>{mobileCtaLabel}<ArrowUpRight size={14} aria-hidden="true"/></a>
+        <div className="card-nav-actions"><div className="language-switch" role="group" aria-label="Language">{['zh','en','ru'].map(code => <button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language === code ? 'active' : ''} onClick={() => onLanguageChange?.(code)}>{code === 'zh' ? '中' : code.toUpperCase()}</button>)}</div><a className="card-nav-cta" href="/contact" onClick={close}>{ctaLabel} <ArrowUpRight size={16} aria-hidden="true"/></a></div>
       </div>
       <div className="card-nav-content" aria-hidden={!open}>
         {items.map((item, index) => <section key={index} ref={element => cardsRef.current[index] = element} className="nav-card" style={{ background:item.bgColor, color:item.textColor }}>
