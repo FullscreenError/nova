@@ -9,6 +9,7 @@ const moduleSelector = [
   '.privacy-nav', '.privacy-content', '.inquiry-dialog',
   '.contact-page-hero', '.contact-page-details', '.contact-page-form', '.contact-page-footer', '.inquiry-embedded',
   '.format-hero', '.format-planning', '.format-directions', '.format-faq', '.format-related',
+  '.not-found-content', '.not-found-links',
 ].join(',')
 
 const itemSelector = [
