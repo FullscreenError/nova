@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
 import { serviceSlugs, serviceLanguages, servicePath } from '../src/serviceRoutes.js'
 import { productFormats, productLanguages, productPath } from '../src/productRoutes.js'
+import { coreLanguages, corePath } from '../src/coreRoutes.js'
 
 const pages = [
   { pathname: '/', file: 'index.html' },
@@ -14,6 +15,15 @@ const pages = [
   { pathname: '/about', file: 'about.html' },
   { pathname: '/contact', file: 'contact.html' },
 ]
+
+const coreMeta={
+  home:{file:'index.html',titles:{en:'MINGRI HEALTH | Nutraceutical manufacturing and OEM/ODM',zh:'明日健康 | 营养健康产品研发与制造',ru:'MINGRI HEALTH | Производство нутрицевтиков и OEM/ODM'},descriptions:{en:'Nutraceutical formulation, OEM/ODM manufacturing, private label production and global delivery services.',zh:'明日健康提供营养健康产品配方研发、OEM/ODM生产、品牌贴牌与全球交付服务。',ru:'Разработка нутрицевтиков, OEM/ODM производство, private label и международная поставка.'}},
+  about:{file:'about.html',titles:{en:'About us | MINGRI HEALTH',zh:'关于我们 | MINGRI HEALTH',ru:'О компании | MINGRI HEALTH'},descriptions:{en:'Company profile, operating model, quality evidence and global service capabilities.',zh:'了解广州明日健康科技有限公司的业务体系、制造能力、质量依据与全球服务。',ru:'Профиль MINGRI HEALTH, производственные возможности, система качества и международный сервис.'}},
+  contact:{file:'contact.html',titles:{en:'Contact | MINGRI HEALTH',zh:'联系我们 | MINGRI HEALTH',ru:'Контакты | MINGRI HEALTH'},descriptions:{en:'Send a project inquiry or contact the MINGRI HEALTH team directly.',zh:'联系明日健康，提交营养健康产品研发、OEM/ODM生产或品牌贴牌项目咨询。',ru:'Свяжитесь с MINGRI HEALTH по вопросам разработки, OEM/ODM производства и private label.'}},
+  privacy:{file:'privacy.html',titles:{en:'Privacy policy | MINGRI HEALTH',zh:'隐私政策 | MINGRI HEALTH',ru:'Политика конфиденциальности | MINGRI HEALTH'},descriptions:{en:'How MINGRI HEALTH handles information submitted through this website.',zh:'了解明日健康如何处理通过本网站提交的项目咨询与联系信息。',ru:'Как MINGRI HEALTH обрабатывает данные, отправленные через этот сайт.'}},
+  services:{file:'services.html',titles:{en:'Capabilities | MINGRI HEALTH',zh:'核心业务 | MINGRI HEALTH',ru:'Услуги | MINGRI HEALTH'},descriptions:{en:'Formula development, OEM/ODM manufacturing, ready solutions and global delivery capabilities.',zh:'明日健康提供配方研发、OEM/ODM生产、成熟方案、品牌贴牌与全球交付服务。',ru:'Разработка рецептур, OEM/ODM производство, готовые решения, private label и международная поставка.'}},
+  products:{file:'products.html',titles:{en:'Product catalog | MINGRI HEALTH',zh:'产品目录 | MINGRI HEALTH',ru:'Каталог продуктов | MINGRI HEALTH'},descriptions:{en:'Explore nutraceutical formats available for development, manufacturing and private label projects.',zh:'浏览可用于研发、生产和品牌贴牌项目的营养健康产品剂型。',ru:'Формы нутрицевтиков для разработки, производства и проектов private label.'}},
+}
 
 const vite = await createServer({
   appType: 'custom',
@@ -26,6 +36,7 @@ try {
   const { entries } = await vite.ssrLoadModule('/src/serviceData.js')
   const serviceTemplate = await fs.readFile(path.resolve('dist/services.html'), 'utf8')
   const productTemplate = await fs.readFile(path.resolve('dist/products.html'), 'utf8')
+  const coreTemplates=Object.fromEntries(await Promise.all(Object.entries(coreMeta).map(async([name,meta])=>[name,await fs.readFile(path.resolve('dist',meta.file),'utf8')])))
   const escape = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const servicePages = serviceSlugs.flatMap((_, index) => serviceLanguages.map(language => ({ index, language, pathname: servicePath(index, language) })))
   const productPages = productFormats.flatMap((_, index) => productLanguages.map(language => ({ index, language, pathname: productPath(index, language) })))
@@ -34,13 +45,41 @@ try {
     const outputPath = path.resolve('dist', page.file)
     const html = await fs.readFile(outputPath, 'utf8')
     const content = renderToString(React.createElement(SiteRoot, { pathname: page.pathname }))
-    const rendered = html.replace(/<div id="root"><\/div>/, `<div id="root">${content}</div>`)
+    const coreName=page.pathname==='/'?'home':page.pathname.slice(1)
+    const alternatives=coreMeta[coreName]?[...coreLanguages,'x-default'].map(code=>`<link rel="alternate" hreflang="${code==='zh'?'zh-CN':code}" href="https://mingrihealth.com${corePath(coreName,code==='x-default'?'en':code)}" />`).join('\n'):''
+    const rendered = html.replace(/<div id="root"><\/div>/, `<div id="root">${content}</div>`).replace('</head>',`${alternatives}\n</head>`)
 
     if (rendered === html) {
       throw new Error(`Unable to locate the root element in ${page.file}`)
     }
 
     await fs.writeFile(outputPath, rendered)
+  }
+
+  const localizedCorePages=[]
+  for(const [name,meta] of Object.entries(coreMeta)){
+    for(const language of coreLanguages.filter(code=>code!=='en')){
+      const pathname=corePath(name,language)
+      const url=`https://mingrihealth.com${pathname}`
+      const alternatives=[...coreLanguages,'x-default'].map(code=>`<link rel="alternate" hreflang="${code==='zh'?'zh-CN':code}" href="https://mingrihealth.com${corePath(name,code==='x-default'?'en':code)}" />`).join('\n')
+      const schema={ '@context':'https://schema.org','@type':name==='about'?'AboutPage':name==='contact'?'ContactPage':name==='privacy'?'WebPage':'WebSite',url,name:meta.titles[language],description:meta.descriptions[language],inLanguage:language==='zh'?'zh-CN':language,isPartOf:{'@id':'https://mingrihealth.com/#website'} }
+      const content=renderToString(React.createElement(SiteRoot,{pathname}))
+      const html=coreTemplates[name]
+        .replace(/<html lang="en">/,`<html lang="${language==='zh'?'zh-CN':language}">`)
+        .replace(/<title>.*?<\/title>/,`<title>${escape(meta.titles[language])}</title>`)
+        .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*("\s*\/>)/g,(_,before,after)=>before+escape(meta.descriptions[language])+after)
+        .replace(/(<meta property="og:title" content=")[^"]*("\s*\/>)/,(_,before,after)=>before+escape(meta.titles[language])+after)
+        .replace(/(<link rel="canonical" href=")[^"]*("\s*\/>)/,`$1${url}$2`)
+        .replace(/(<meta property="og:url" content=")[^"]*("\s*\/>)/,`$1${url}$2`)
+        .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'')
+        .replace('</head>',`<script type="application/ld+json">${JSON.stringify(schema)}</script>\n${alternatives}\n</head>`)
+        .replace('Skip to main content',language==='zh'?'跳至正文':'Перейти к содержимому')
+        .replace('<div id="root"></div>',`<div id="root">${content}</div>`)
+      const outputPath=path.resolve('dist',language,name==='home'?'index.html':`${name}.html`)
+      await fs.mkdir(path.dirname(outputPath),{recursive:true})
+      await fs.writeFile(outputPath,html)
+      localizedCorePages.push({pathname})
+    }
   }
 
   for (const page of servicePages) {
@@ -88,7 +127,7 @@ try {
   }
   const sitemapPath = path.resolve('dist/sitemap.xml')
   const sitemap = await fs.readFile(sitemapPath, 'utf8')
-  await fs.writeFile(sitemapPath, sitemap.replace('</urlset>', `${[...servicePages, ...productPages].map(page => `  <url><loc>https://mingrihealth.com${page.pathname}</loc></url>`).join('\n')}\n</urlset>`))
+  await fs.writeFile(sitemapPath, sitemap.replace('</urlset>', `${[...localizedCorePages,...servicePages, ...productPages].map(page => `  <url><loc>https://mingrihealth.com${page.pathname}</loc></url>`).join('\n')}\n</urlset>`))
   await fs.appendFile(path.resolve('dist/llms.txt'), '\n## Service details (English / 中文 / Русский)\n\n' + servicePages.map(page => {
     const n = page.language === 'zh' ? 0 : page.language === 'ru' ? 2 : 1
     return `- [${entries[page.index].title[n]}](https://mingrihealth.com${page.pathname}): ${entries[page.index].intro[n]}`

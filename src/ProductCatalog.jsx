@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Check, FlaskConical, PackageCheck } from 'luci
 import { localizedProductCopy } from './i18n'
 import InquiryForm from './InquiryForm'
 import SiteHeader from './SiteHeader'
+import { coreLanguageLinks } from './coreRoutes'
 import { productFormats, productPath } from './productRoutes'
 import './ProductCatalog.css'
 
@@ -162,24 +163,23 @@ export const productCollections = {
   capsule: hardCapsuleProducts,
 }
 
-export default function ProductCatalog({products}){
-  const [language,setLanguage]=React.useState('en')
+export default function ProductCatalog({products,initialLanguage='en'}){
+  const [language]=React.useState(initialLanguage)
   const [inquiryOpen,setInquiryOpen]=React.useState(false)
   const [inquiryProduct,setInquiryProduct]=React.useState('')
   const t=values=>values[language==='zh'?0:language==='en'?1:2]
   const [active,setActive]=React.useState('all')
   const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
   const visible=active==='all'?displayProducts:displayProducts.filter(item=>item.shape===active)
-  const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code);document.documentElement.lang=code==='zh'?'zh-CN':code}
   const selectFormat=shape=>{setActive(shape);const url=new URL(window.location.href);shape==='all'?url.searchParams.delete('format'):url.searchParams.set('format',shape);window.history.replaceState({},'',url)}
   const openInquiry=product=>{setInquiryProduct(product||'');setInquiryOpen(true)}
   const productDirectionTitle=shape=>({softgel:['软胶囊产品方向','Softgel product directions','Продукты в мягких капсулах'],tablet:['压片糖果产品方向','Tablet candy product directions','Продукты в форме таблеток'],capsule:['硬胶囊产品方向','Hard capsule product directions','Продукты в твёрдых капсулах'],drink:['饮品与滴剂产品方向','Oral liquid & drop directions','Жидкие продукты и капли'],gummy:['软糖产品方向','Gummy product directions','Продукты в форме мармелада'],powder:['固体饮料产品方向','Powder drink product directions','Порошковые продукты'],paste:['膏方产品方向','Nutrition paste product directions','Концентрированные пасты'],jelly:['功能果冻产品方向','Functional jelly product directions','Функциональное желе'],bar:['能量棒产品方向','Energy bar product directions','Продукты в форме батончиков'],tea:['茶包产品方向','Tea product directions','Чайные продукты']})[shape]
 
-  React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved);const requested=new URLSearchParams(window.location.search).get('format')||'all';if(formatLabels[requested])setActive(requested)},[])
+  React.useEffect(()=>{localStorage.setItem('nova-language',language);const requested=new URLSearchParams(window.location.search).get('format')||'all';if(formatLabels[requested])setActive(requested)},[language])
   React.useEffect(()=>{document.title=t(['产品目录 — MINGRI HEALTH','Product catalog — MINGRI HEALTH','Каталог продуктов — MINGRI HEALTH']);document.documentElement.lang=language==='zh'?'zh-CN':language},[language])
 
   return <main className="catalog-page" id="main-content">
-    <SiteHeader language={language} onLanguageChange={changeLanguage} active="products"/>
+    <SiteHeader language={language} languageLinks={coreLanguageLinks('products')} active="products"/>
     <Breadcrumbs page="products" language={language}/>
 
     <section className="catalog-hero shell">

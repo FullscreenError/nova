@@ -1,5 +1,6 @@
 import React from 'react'
 import SiteHeader from './SiteHeader'
+import { coreLanguageLinks } from './coreRoutes'
 import { ArrowLeft } from 'lucide-react'
 import './PrivacyPolicy.css'
 
@@ -17,14 +18,13 @@ const translations={
   ru:{title:'Политика конфиденциальности',updated:'Обновлено: 28 августа 2026 г.',intro:'Эта политика объясняет, как обрабатываются данные, отправленные через mingrihealth.com.',back:'На главную',sections:[['Какие данные мы получаем','Мы можем получить имя, контакты, данные компании, целевой рынок, направление продукта, объём и другую предоставленную информацию.'],['Как используются данные','Данные используются для ответа, оценки сотрудничества и деловой коммуникации.'],['Поставщики услуг','Сайт размещён на Cloudflare, а письма могут отправляться через Resend.'],['Хранение и безопасность','Данные хранятся только в течение разумного срока для коммуникации и применимых требований.'],['Ваши права','Вы можете запросить доступ, исправление или удаление данных с учётом применимых требований.'],['Контакты','Вопросы о конфиденциальности: mrjk168@outlook.com.']]},
 }
 
-export default function PrivacyPolicy(){
-  const [language,setLanguage]=React.useState('en')
+export default function PrivacyPolicy({initialLanguage='en'}){
+  const [language]=React.useState(initialLanguage)
   const text=translations[language]||translations.en
-  const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
-  React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved)},[])
+  React.useEffect(()=>{localStorage.setItem('nova-language',language)},[language])
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=`${text.title} — MINGRI HEALTH`},[language,text.title])
   return <main className="privacy-page" id="main-content">
-    <SiteHeader language={language} onLanguageChange={changeLanguage}/>
+    <SiteHeader language={language} languageLinks={coreLanguageLinks('privacy')}/>
     <article className="privacy-content shell">
       <p className="kicker">PRIVACY / MINGRI HEALTH</p>
       <h1>{text.title}</h1>

@@ -21,6 +21,7 @@ import GlobalDeliveryMap from './GlobalDeliveryMap'
 import EntranceMotion from './EntranceMotion'
 import SocialLinks from './SocialLinks'
 import { localizedProductCopy } from './i18n'
+import { corePath, matchCorePage } from './coreRoutes'
 
 const products = [
   ['01','固体饮料','POWDER FORMULA','powder','linear-gradient(135deg,#c4d1d2,#e7ebea)','独立袋装、罐装及条包粉剂方案，覆盖蛋白肽、益生菌与综合营养配方。',['速溶粉','独立条包','罐装']],
@@ -81,13 +82,13 @@ const principleData = [
   ['交付完成合作','Delivery completes the partnership','Поставка завершает сотрудничество'],
 ]
 
-export function App(){
-  const [language,setLanguage]=React.useState('en')
+export function App({initialLanguage='en'}){
+  const [language,setLanguage]=React.useState(initialLanguage)
   const [inquiryOpen,setInquiryOpen]=React.useState(false)
   const t=(zh,en,ru)=>language==='zh'?zh:language==='en'?en:ru
-  const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
+  const changeLanguage=code=>{localStorage.setItem('nova-language',code);window.location.assign(corePath('home',code))}
   const openInquiry=event=>{event?.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth',block:'start'});setInquiryOpen(true)}
-  React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved)},[])
+  React.useEffect(()=>{localStorage.setItem('nova-language',language)},[language])
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t('MINGRI HEALTH — 营养健康产品研发与制造','MINGRI HEALTH — Nutraceutical manufacturing and OEM/ODM','MINGRI HEALTH — Производство нутрицевтиков и OEM/ODM');const copyright=document.querySelector('.copyright');if(copyright)copyright.textContent=t(`© ${new Date().getFullYear()} 广州明日健康科技有限公司`,`© ${new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.`,`© ${new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.`);document.querySelector('.footer-row .brand')?.setAttribute('translate','no')},[language])
   const displayProducts=language==='zh'?products:products.map((p,i)=>({...p,title:localizedProductCopy[language][i][0],desc:localizedProductCopy[language][i][1],tags:localizedProductCopy[language][i][2]}))
   const serviceTranslations = language === 'en'
@@ -97,9 +98,9 @@ export function App(){
       : null
   const displayServices = serviceData.map((item,index)=>({...item,href:servicePath(index,language),...(serviceTranslations?{title:serviceTranslations[index][0],text:serviceTranslations[index][1]}:{})}))
   const navItems=[
-    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:'/about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
-    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'/services'},{label:t('产品剂型','Product formats','Формы'),href:'/products'}]},
-    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('联系我们','Contact','Контакты'),href:'/contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
+    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:corePath('about',language)},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
+    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:corePath('services',language)},{label:t('产品剂型','Product formats','Формы'),href:corePath('products',language)}]},
+    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('联系我们','Contact','Контакты'),href:corePath('contact',language)},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:corePath('privacy',language)}]},
   ]
 
   return <main id="main-content">
@@ -108,13 +109,13 @@ export function App(){
         <GlobalDeliveryMap language={language}/>
         <div className="hero-map-shade"/>
       </div>
-      <CardNav items={navItems} language={language} onLanguageChange={changeLanguage} ctaLabel={t('联系合作','Work with us','Сотрудничество')}/>
+      <CardNav items={navItems} language={language} onLanguageChange={changeLanguage} contactHref={corePath('contact',language)} ctaLabel={t('联系合作','Work with us','Сотрудничество')}/>
       <InquiryForm open={inquiryOpen} onClose={()=>setInquiryOpen(false)} language={language}/>
       <div className="hero-content shell">
         <div className="eyebrow"><span/>FORMULA · MANUFACTURING · GLOBAL DELIVERY</div>
         <h1>{t('从配方研发到','From formula to','От рецептуры до')}<br/><span>{t('规模制造。','trusted manufacturing.','надежного производства.')}</span></h1>
         <p>{t('集营养健康产品研发、生产、品牌运营与国际贸易于一体，为合作伙伴提供自有配方、OEM、ODM、贴牌及供应链服务。','An integrated partner for nutrition product development, manufacturing, own-brand operations and international trade.','Единый партнер по разработке, производству, брендингу и международной торговле продуктами для здоровья.')}</p>
-        <div className="hero-actions"><a className="primary" href="/contact">{t('发起项目','Start a project','Начать проект')} <MoveRight size={18}/></a><a className="text-link" href="/products">{t('查看产品剂型','Explore product formats','Формы продуктов')} <ArrowUpRight size={18}/></a></div>
+        <div className="hero-actions"><a className="primary" href={corePath('contact',language)}>{t('发起项目','Start a project','Начать проект')} <MoveRight size={18}/></a><a className="text-link" href={corePath('products',language)}>{t('查看产品剂型','Explore product formats','Формы продуктов')} <ArrowUpRight size={18}/></a></div>
       </div>
       <div className="hero-bottom shell"><span>HEALTH PRODUCTS, BUILT WITH EVIDENCE</span><SocialLinks location="hero" language={language}/></div>
     </section>
@@ -127,7 +128,7 @@ export function App(){
       <div className="section-index">01 / COMPANY & FACTORY</div>
       <div className="about-grid company-grid">
         <div className="portrait-card factory-card"><BorderGlow className="portrait-glow" edgeSensitivity={22} glowColor="82 106 115" backgroundColor="#dde3e2" borderRadius={18} glowRadius={28} glowIntensity={0.48} coneSpread={22} fillOpacity={0.1} colors={['#6f8b95','#9cc4cc','#d4dcda']}><div className="portrait-visual factory-visual"><img src="/factory-production-line.jpg" alt={t('现代化营养健康产品生产车间与自动化设备','Modern nutrition manufacturing workshop and automated production equipment','Современный производственный цех и автоматизированное оборудование')} width="2000" height="2500" loading="lazy" decoding="async"/><span>RESEARCH · PRODUCTION<br/>QUALITY · DELIVERY</span></div></BorderGlow><div className="status"><i/>INTEGRATED HEALTH MANUFACTURING</div></div>
-        <div className="about-copy"><p className="kicker">{t('公司定位','Who we are','Кто мы')} / WHO WE ARE</p><h2>{t('不只生产产品，','More than manufacturing,','Больше, чем производство —')}<br/><span>{t('更理解产品如何走向市场。','we understand how products reach markets.','мы понимаем путь продукта на рынок.')}</span></h2><p className="lead">{t('我们既是营养健康产品制造商，也是自有品牌运营者与贸易服务伙伴。把研发、生产、包装、品牌和交付放在同一条链路上，为不同阶段的客户提供更清晰、更稳定的合作方式。','We manufacture nutrition products, operate our own brands and support international trade, connecting development, production, packaging, branding and delivery.','Мы производим продукты для здоровья, развиваем собственные бренды и обеспечиваем международные поставки в единой цепочке.')}</p><a className="section-link" href="/about">{t('了解明日健康','Learn about MINGRI HEALTH','Узнать о MINGRI HEALTH')}<ArrowUpRight size={17}/></a></div>
+        <div className="about-copy"><p className="kicker">{t('公司定位','Who we are','Кто мы')} / WHO WE ARE</p><h2>{t('不只生产产品，','More than manufacturing,','Больше, чем производство —')}<br/><span>{t('更理解产品如何走向市场。','we understand how products reach markets.','мы понимаем путь продукта на рынок.')}</span></h2><p className="lead">{t('我们既是营养健康产品制造商，也是自有品牌运营者与贸易服务伙伴。把研发、生产、包装、品牌和交付放在同一条链路上，为不同阶段的客户提供更清晰、更稳定的合作方式。','We manufacture nutrition products, operate our own brands and support international trade, connecting development, production, packaging, branding and delivery.','Мы производим продукты для здоровья, развиваем собственные бренды и обеспечиваем международные поставки в единой цепочке.')}</p><a className="section-link" href={corePath('about',language)}>{t('了解明日健康','Learn about MINGRI HEALTH','Узнать о MINGRI HEALTH')}<ArrowUpRight size={17}/></a></div>
         <div className="company-principles">{principleData.map((item,i)=><div key={item[1]}><strong>0{i+1}</strong><span>{item[language==='zh'?0:language==='en'?1:2]}</span></div>)}</div>
       </div>
     </section>
@@ -136,14 +137,14 @@ export function App(){
       <div className="section-index">02 / CAPABILITIES</div>
       <div className="section-head"><div><p className="kicker">{t('核心业务','What we do','Что мы делаем')} / WHAT WE DO</p><h2>{t('从一个产品想法，','From one product idea,','От идеи продукта')}<br/><span>{t('到稳定规模交付。','to reliable scale.','до стабильного производства.')}</span></h2></div><p>{t('根据客户所处阶段，提供成熟方案、定制开发、品牌贴牌或完整供应链合作。','Ready formulas, custom development, private label or an integrated supply chain.','Готовые рецептуры, разработка под заказ, private label или полная цепочка поставок.')}</p></div>
       <div className="service-accordion"><AccordionGallery items={displayServices} defaultIndex={1} height={520} gap={12} expandRatio={0.56} duration={0.68} ease="power3.out" tilt={6} trigger="hover" ariaLabel={t('核心能力','Core capabilities','Ключевые возможности')}/></div>
-      <div className="section-action"><a className="section-link" href="/services">{t('查看全部核心业务','View all services','Все услуги')}<ArrowUpRight size={17}/></a></div>
+      <div className="section-action"><a className="section-link" href={corePath('services',language)}>{t('查看全部核心业务','View all services','Все услуги')}<ArrowUpRight size={17}/></a></div>
     </div></section>
 
     <section className="products section" id="products"><div className="shell">
       <div className="section-index">03 / PRODUCT FORMATS</div>
       <div className="section-head"><div><p className="kicker">{t('产品剂型','Product formats','Формы продуктов')} / PRODUCT FORMATS</p><h2>{t('成熟剂型能力，','Proven formats,','Проверенные формы,')}<br/><span>{t('支持灵活定制。','built for customization.','готовые к адаптации.')}</span></h2></div><p>{t('从配方、口感与规格，到包装形式和市场定位，围绕真实销售场景推进产品落地。','Formula, taste, specification and packaging developed around real market needs.','Рецептура, вкус, спецификация и упаковка под реальные потребности рынка.')}</p></div>
       <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={280} particleCount={7} glowColor="143, 198, 209">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];const formatIndex=productFormats.findIndex(item=>item.shape===p.shape);const href=formatIndex>=0?productPath(formatIndex,language):'/products?format='+p.shape;return <a href={href} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)} width="1200" height="1200" loading="lazy" decoding="async"/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>MINGRI</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div><span className="product-tile__action">{formatIndex>=0?t('查看剂型详情','View format','Подробнее'):t('浏览产品目录','Browse catalog','Смотреть каталог')}<ArrowUpRight size={15}/></span></div></a>})}</MagicBento>
-      <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
+      <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={corePath('products',language)+'?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
     </div></section>
 
     <section className="process section shell" id="process">
@@ -163,7 +164,7 @@ export function App(){
       <div className="dual-story"><article><span>OWN BRAND</span><h2>{t('做自己的品牌，','Building our own brand,','Развивая собственный бренд,')}<br/><em>{t('更理解品牌客户。','helps us understand yours.','мы лучше понимаем ваш.')}</em></h2><p>{t('从配方选择、包装表达，到市场反馈和产品迭代，自有品牌让我们的制造建议更接近真实商业环境。','From formula selection and packaging to market feedback and iteration, our own-brand experience keeps manufacturing advice grounded in commercial reality.','Опыт собственного бренда — от рецептуры и упаковки до обратной связи и развития — делает наши производственные рекомендации практичными.')}</p></article><article><span>GLOBAL TRADE</span><h2>{t('让产品稳定生产，','Reliable manufacturing,','Стабильное производство,')}<br/><em>{t('也稳定抵达。','and reliable arrival.','и надежная поставка.')}</em></h2><p>{t('围绕目标市场协同产品资料、标签、包材与交付节点，让跨境合作从样品顺利进入批量。','We coordinate documents, labels, packaging and delivery milestones so cross-border projects move smoothly from samples to volume.','Мы согласуем документы, маркировку, упаковку и этапы поставки, чтобы проект уверенно перешел от образцов к серии.')}</p></article></div>
     </section>
 
-    <footer className="contact" id="contact"><div className="contact-bg" aria-hidden="true"><img src="/factory-exterior-contact.webp" alt=""/><div className="contact-photo-overlay"/><div className="contact-ambient"/></div><div className="shell contact-inner"><div className="section-index">07 / START A PROJECT</div><div className="contact-main"><p className="kicker">{t('发起合作','Start a project','Начать проект')} / START A PROJECT</p><h2>{t('告诉我们你的市场、','Tell us your market,','Расскажите о рынке,')}<br/><span>{t('产品方向与预计数量。','product direction and expected volume.','продукте и планируемом объеме.')}</span></h2><p className="contact-note">{t('我们将根据需求梳理适合的配方、剂型与合作路径。欢迎通过项目表单或邮箱联系我们。','We will map the right formula, dosage form and cooperation route for your project. Contact us through the project form or by email.','Мы предложим подходящую рецептуру, форму продукта и модель сотрудничества. Отправьте запрос через форму или по электронной почте.')}</p><div className="contact-actions"><a className="contact-button contact-button--primary" href="/contact">{t('发起项目','Start a project','Начать проект')}<ArrowUpRight size={22}/></a><a className="contact-button" href="mailto:mrjk168@outlook.com">{t('发送邮件','Email us','Написать письмо')}<ArrowUpRight size={22}/></a></div></div><div className="contact-social"><SocialLinks location="footer" language={language}/></div><div className="footer-row"><div className="brand light"><span className="brand-mark">M</span><span>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></span></div><div><p>{t('微信 / 电话','WECHAT / PHONE','WECHAT / ТЕЛЕФОН')}</p><a href="tel:+8618024502228">+86 180 2450 2228</a></div><div><p>{t('所在地','LOCATION','РАСПОЛОЖЕНИЕ')}</p><span>{t('中国 · 全球服务','CHINA · GLOBAL SERVICE','КИТАЙ · ГЛОБАЛЬНЫЙ СЕРВИС')}</span></div><div className="copyright">© {new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.</div></div></div></footer>
+    <footer className="contact" id="contact"><div className="contact-bg" aria-hidden="true"><img src="/factory-exterior-contact.webp" alt=""/><div className="contact-photo-overlay"/><div className="contact-ambient"/></div><div className="shell contact-inner"><div className="section-index">07 / START A PROJECT</div><div className="contact-main"><p className="kicker">{t('发起合作','Start a project','Начать проект')} / START A PROJECT</p><h2>{t('告诉我们你的市场、','Tell us your market,','Расскажите о рынке,')}<br/><span>{t('产品方向与预计数量。','product direction and expected volume.','продукте и планируемом объеме.')}</span></h2><p className="contact-note">{t('我们将根据需求梳理适合的配方、剂型与合作路径。欢迎通过项目表单或邮箱联系我们。','We will map the right formula, dosage form and cooperation route for your project. Contact us through the project form or by email.','Мы предложим подходящую рецептуру, форму продукта и модель сотрудничества. Отправьте запрос через форму или по электронной почте.')}</p><div className="contact-actions"><a className="contact-button contact-button--primary" href={corePath('contact',language)}>{t('发起项目','Start a project','Начать проект')}<ArrowUpRight size={22}/></a><a className="contact-button" href="mailto:mrjk168@outlook.com">{t('发送邮件','Email us','Написать письмо')}<ArrowUpRight size={22}/></a></div></div><div className="contact-social"><SocialLinks location="footer" language={language}/></div><div className="footer-row"><div className="brand light"><span className="brand-mark">M</span><span>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></span></div><div><p>{t('微信 / 电话','WECHAT / PHONE','WECHAT / ТЕЛЕФОН')}</p><a href="tel:+8618024502228">+86 180 2450 2228</a></div><div><p>{t('所在地','LOCATION','РАСПОЛОЖЕНИЕ')}</p><span>{t('中国 · 全球服务','CHINA · GLOBAL SERVICE','КИТАЙ · ГЛОБАЛЬНЫЙ СЕРВИС')}</span></div><div className="copyright">© {new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.</div></div></div></footer>
   </main>
 }
 
@@ -180,6 +181,7 @@ function AccessibilityBoundary({children}){
 
 export function SiteRoot({pathname='/'}){
   const pagePath=pathname.replace(/\/+$/,'')||'/'
+  const coreRoute=matchCorePage(pathname)
   const isProductCatalog=pagePath.endsWith('/products')||pagePath.endsWith('/products.html')
   const isBusinessServices=pagePath.endsWith('/services')||pagePath.endsWith('/services.html')
   const isPrivacyPolicy=pagePath.endsWith('/privacy')||pagePath.endsWith('/privacy.html')
@@ -187,7 +189,8 @@ export function SiteRoot({pathname='/'}){
   const isContactPage=pagePath.endsWith('/contact')||pagePath.endsWith('/contact.html')
   const serviceRoute=matchService(pagePath)
   const productFormatRoute=matchProductFormat(pagePath)
-  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<App/>
+  const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
+  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<App/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 

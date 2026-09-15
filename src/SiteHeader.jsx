@@ -1,6 +1,7 @@
 import React from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import './SiteHeader.css'
+import { corePath } from './coreRoutes'
 
 const copy={
   en:{about:'About',services:'Services',products:'Products',contact:'Contact',menu:'Open menu',close:'Close menu',language:'Language'},
@@ -11,7 +12,7 @@ const copy={
 export default function SiteHeader({language='en',onLanguageChange,languageLinks,active=''}){
   const [open,setOpen]=React.useState(false)
   const text=copy[language]||copy.en
-  const links=[['about','/about'],['services','/services'],['products','/products'],['contact','/contact']]
+  const links=[['about',corePath('about',language)],['services',corePath('services',language)],['products',corePath('products',language)],['contact',corePath('contact',language)]]
   const locales=['zh','en','ru']
   React.useEffect(()=>{
     if(!open)return
@@ -25,9 +26,9 @@ export default function SiteHeader({language='en',onLanguageChange,languageLinks
 
   return <header className={`site-header${open?' is-open':''}`}>
     <div className="site-header__bar shell">
-      <a className="site-header__brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a>
+      <a className="site-header__brand" href={corePath('home',language)} translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a>
       <nav className="site-header__desktop-links" aria-label={language==='zh'?'主导航':language==='ru'?'Основная навигация':'Main navigation'}>{links.map(([key,href])=><a key={key} href={href} aria-current={active===key?'page':undefined}>{text[key]}</a>)}</nav>
-      <div className="site-header__actions"><div className="site-header__languages" role="group" aria-label={text.language}>{locales.map(localeControl)}</div><a className="site-header__contact" href="/contact" aria-current={active==='contact'?'page':undefined}>{text.contact}<ArrowUpRight size={15}/></a><button className="site-header__menu" type="button" onClick={()=>setOpen(value=>!value)} aria-expanded={open} aria-controls="site-mobile-menu" aria-label={open?text.close:text.menu}>{open?<X size={22}/>:<Menu size={22}/>}</button></div>
+      <div className="site-header__actions"><div className="site-header__languages" role="group" aria-label={text.language}>{locales.map(localeControl)}</div><a className="site-header__contact" href={corePath('contact',language)} aria-current={active==='contact'?'page':undefined}>{text.contact}<ArrowUpRight size={15}/></a><button className="site-header__menu" type="button" onClick={()=>setOpen(value=>!value)} aria-expanded={open} aria-controls="site-mobile-menu" aria-label={open?text.close:text.menu}>{open?<X size={22}/>:<Menu size={22}/>}</button></div>
     </div>
     <div className="site-header__mobile" id="site-mobile-menu" hidden={!open}><nav aria-label={language==='zh'?'移动导航':language==='ru'?'Мобильная навигация':'Mobile navigation'}>{links.map(([key,href],index)=><a key={key} href={href} aria-current={active===key?'page':undefined} onClick={()=>setOpen(false)}><span>0{index+1}</span>{text[key]}<ArrowUpRight size={17}/></a>)}</nav><div className="site-header__mobile-languages" role="group" aria-label={text.language}>{locales.map(localeControl)}</div></div>
   </header>
