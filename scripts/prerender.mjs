@@ -12,6 +12,7 @@ const pages = [
   { pathname: '/services', file: 'services.html' },
   { pathname: '/privacy', file: 'privacy.html' },
   { pathname: '/about', file: 'about.html' },
+  { pathname: '/contact', file: 'contact.html' },
 ]
 
 const vite = await createServer({

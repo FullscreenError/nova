@@ -17,6 +17,9 @@
 .inquiry-submit .social-link button:hover,.inquiry-submit .social-link button:focus-visible{background:transparent;color:#172126;transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.inquiry-overlay,.inquiry-dialog{animation:none}.submit-spinner{animation-duration:1.4s}}
 
+.inquiry-embedded{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;overflow:hidden}.inquiry-embedded .inquiry-form{grid-template-columns:repeat(2,minmax(0,1fr));padding:34px}.inquiry-embedded .inquiry-submit{padding-top:12px}.inquiry-embedded .inquiry-submit button{border-radius:0}
+@media(max-width:680px){.inquiry-embedded{border-radius:16px}.inquiry-embedded .inquiry-form{display:grid;grid-template-columns:1fr;padding:24px 20px;gap:18px;overflow:visible}.inquiry-embedded .inquiry-fields{display:contents}.inquiry-embedded .inquiry-wide{grid-column:1}.inquiry-embedded .inquiry-submit{padding:8px 0 0;background:transparent;border:0;box-shadow:none}.inquiry-embedded .inquiry-submit__aside{align-items:flex-start;flex-direction:column}.inquiry-embedded .inquiry-submit button{width:100%}}
+
 /* Readability pass */
 .inquiry-head>div>span{font-size:11px}.field-error{font-size:12px}
 @media(min-width:901px){.inquiry-head p{font-size:13px}.inquiry-form label>span{font-size:12px}.inquiry-form input,.inquiry-form textarea{font-size:14px}.inquiry-consent>span{font-size:12px}}

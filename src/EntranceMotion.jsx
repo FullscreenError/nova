@@ -7,6 +7,7 @@ const moduleSelector = [
   '.catalog-nav', '.catalog-hero', '.catalog-browser', '.catalog-footer',
   '.business-nav', '.business-hero', '.business-body', '.business-footer',
   '.privacy-nav', '.privacy-content', '.inquiry-dialog',
+  '.contact-page-hero', '.contact-page-details', '.contact-page-form', '.contact-page-footer', '.inquiry-embedded',
   '.format-hero', '.format-planning', '.format-directions', '.format-faq', '.format-related',
 ].join(',')
 
