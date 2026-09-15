@@ -2,6 +2,7 @@ import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import InquiryForm from './InquiryForm'
 import SiteHeader from './SiteHeader'
+import { corePath } from './coreRoutes'
 import { catalogPhotos, productCollections } from './ProductCatalog'
 import { productFormats, productLanguages, productPath } from './productRoutes'
 import { productFormatContent, productCommonQuestions } from './productFormatContent'
@@ -36,8 +37,8 @@ export default function ProductFormatPage({ index, language }) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: language === 'zh' ? 'zh-CN' : language, isPartOf: { '@id': 'https://mingrihealth.com/products#catalog' } },
-      { '@type': 'BreadcrumbList', itemListElement: [labels.home, labels.products, title].map((name, position) => ({ '@type': 'ListItem', position: position + 1, name, item: ['https://mingrihealth.com/', 'https://mingrihealth.com/products', url][position] })) },
+      { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: title, description, inLanguage: language === 'zh' ? 'zh-CN' : language, isPartOf: { '@id': `https://mingrihealth.com${corePath('products',language)}#catalog` } },
+      { '@type': 'BreadcrumbList', itemListElement: [labels.home, labels.products, title].map((name, position) => ({ '@type': 'ListItem', position: position + 1, name, item: [`https://mingrihealth.com${corePath('home',language)}`, `https://mingrihealth.com${corePath('products',language)}`, url][position] })) },
       { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: productCommonQuestions.map(([question, answer]) => ({ '@type': 'Question', name: t(question), acceptedAnswer: { '@type': 'Answer', text: t(answer) } })) },
     ],
   }
@@ -46,7 +47,7 @@ export default function ProductFormatPage({ index, language }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>
     <InquiryForm open={inquiryOpen} onClose={() => setInquiryOpen(false)} language={language} initialProduct={inquiryProduct}/>
     <SiteHeader language={language} languageLinks={Object.fromEntries(productLanguages.map(code=>[code,productPath(index,code)]))} active="products"/>
-    <nav className="breadcrumbs shell" aria-label={t(['面包屑导航', 'Breadcrumb', 'Навигационная цепочка'])}><ol><li><a href="/">{labels.home}</a></li><li><span aria-hidden="true">›</span><a href="/products">{labels.products}</a></li><li><span aria-hidden="true">›</span><span aria-current="page">{title}</span></li></ol></nav>
+    <nav className="breadcrumbs shell" aria-label={t(['面包屑导航', 'Breadcrumb', 'Навигационная цепочка'])}><ol><li><a href={corePath('home',language)}>{labels.home}</a></li><li><span aria-hidden="true">›</span><a href={corePath('products',language)}>{labels.products}</a></li><li><span aria-hidden="true">›</span><span aria-current="page">{title}</span></li></ol></nav>
 
     <section className="format-hero shell">
       <div className="format-hero-copy"><p className="kicker">{t(['产品剂型', 'Product Format', 'Форма продукта'])}</p><h1>{title}</h1><p>{description}</p><button type="button" onClick={() => openInquiry(title)}>{labels.inquiry}<ArrowUpRight size={18} aria-hidden="true"/></button></div>

@@ -1,6 +1,6 @@
 import React from 'react'
 import './Breadcrumbs.css'
-import { corePath } from './coreRoutes'
+import { corePageSlugs, corePath } from './coreRoutes'
 
 const labels = {
   en: { home: 'Home', about: 'About us', contact: 'Contact', services: 'Services', products: 'Products', navigation: 'Breadcrumb' },
@@ -15,7 +15,7 @@ export default function Breadcrumbs({ page, language = 'en' }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: text.home, item: `https://mingrihealth.com${corePath('home',language)}` },
-      { '@type': 'ListItem', position: 2, name: text[page], item: `https://mingrihealth.com${['about','contact','privacy'].includes(page)?corePath(page,language):`/${page}`}` },
+      { '@type': 'ListItem', position: 2, name: text[page], item: `https://mingrihealth.com${Object.hasOwn(corePageSlugs,page)?corePath(page,language):`/${page}`}` },
     ],
   }
 

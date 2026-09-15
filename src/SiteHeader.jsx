@@ -12,7 +12,7 @@ const copy={
 export default function SiteHeader({language='en',onLanguageChange,languageLinks,active=''}){
   const [open,setOpen]=React.useState(false)
   const text=copy[language]||copy.en
-  const links=[['about',corePath('about',language)],['services','/services'],['products','/products'],['contact',corePath('contact',language)]]
+  const links=[['about',corePath('about',language)],['services',corePath('services',language)],['products',corePath('products',language)],['contact',corePath('contact',language)]]
   const locales=['zh','en','ru']
   React.useEffect(()=>{
     if(!open)return

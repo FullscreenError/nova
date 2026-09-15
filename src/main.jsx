@@ -99,7 +99,7 @@ export function App({initialLanguage='en'}){
   const displayServices = serviceData.map((item,index)=>({...item,href:servicePath(index,language),...(serviceTranslations?{title:serviceTranslations[index][0],text:serviceTranslations[index][1]}:{})}))
   const navItems=[
     {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:corePath('about',language)},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
-    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'/services'},{label:t('产品剂型','Product formats','Формы'),href:'/products'}]},
+    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:corePath('services',language)},{label:t('产品剂型','Product formats','Формы'),href:corePath('products',language)}]},
     {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('联系我们','Contact','Контакты'),href:corePath('contact',language)},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:corePath('privacy',language)}]},
   ]
 
@@ -115,7 +115,7 @@ export function App({initialLanguage='en'}){
         <div className="eyebrow"><span/>FORMULA · MANUFACTURING · GLOBAL DELIVERY</div>
         <h1>{t('从配方研发到','From formula to','От рецептуры до')}<br/><span>{t('规模制造。','trusted manufacturing.','надежного производства.')}</span></h1>
         <p>{t('集营养健康产品研发、生产、品牌运营与国际贸易于一体，为合作伙伴提供自有配方、OEM、ODM、贴牌及供应链服务。','An integrated partner for nutrition product development, manufacturing, own-brand operations and international trade.','Единый партнер по разработке, производству, брендингу и международной торговле продуктами для здоровья.')}</p>
-        <div className="hero-actions"><a className="primary" href={corePath('contact',language)}>{t('发起项目','Start a project','Начать проект')} <MoveRight size={18}/></a><a className="text-link" href="/products">{t('查看产品剂型','Explore product formats','Формы продуктов')} <ArrowUpRight size={18}/></a></div>
+        <div className="hero-actions"><a className="primary" href={corePath('contact',language)}>{t('发起项目','Start a project','Начать проект')} <MoveRight size={18}/></a><a className="text-link" href={corePath('products',language)}>{t('查看产品剂型','Explore product formats','Формы продуктов')} <ArrowUpRight size={18}/></a></div>
       </div>
       <div className="hero-bottom shell"><span>HEALTH PRODUCTS, BUILT WITH EVIDENCE</span><SocialLinks location="hero" language={language}/></div>
     </section>
@@ -137,14 +137,14 @@ export function App({initialLanguage='en'}){
       <div className="section-index">02 / CAPABILITIES</div>
       <div className="section-head"><div><p className="kicker">{t('核心业务','What we do','Что мы делаем')} / WHAT WE DO</p><h2>{t('从一个产品想法，','From one product idea,','От идеи продукта')}<br/><span>{t('到稳定规模交付。','to reliable scale.','до стабильного производства.')}</span></h2></div><p>{t('根据客户所处阶段，提供成熟方案、定制开发、品牌贴牌或完整供应链合作。','Ready formulas, custom development, private label or an integrated supply chain.','Готовые рецептуры, разработка под заказ, private label или полная цепочка поставок.')}</p></div>
       <div className="service-accordion"><AccordionGallery items={displayServices} defaultIndex={1} height={520} gap={12} expandRatio={0.56} duration={0.68} ease="power3.out" tilt={6} trigger="hover" ariaLabel={t('核心能力','Core capabilities','Ключевые возможности')}/></div>
-      <div className="section-action"><a className="section-link" href="/services">{t('查看全部核心业务','View all services','Все услуги')}<ArrowUpRight size={17}/></a></div>
+      <div className="section-action"><a className="section-link" href={corePath('services',language)}>{t('查看全部核心业务','View all services','Все услуги')}<ArrowUpRight size={17}/></a></div>
     </div></section>
 
     <section className="products section" id="products"><div className="shell">
       <div className="section-index">03 / PRODUCT FORMATS</div>
       <div className="section-head"><div><p className="kicker">{t('产品剂型','Product formats','Формы продуктов')} / PRODUCT FORMATS</p><h2>{t('成熟剂型能力，','Proven formats,','Проверенные формы,')}<br/><span>{t('支持灵活定制。','built for customization.','готовые к адаптации.')}</span></h2></div><p>{t('从配方、口感与规格，到包装形式和市场定位，围绕真实销售场景推进产品落地。','Formula, taste, specification and packaging developed around real market needs.','Рецептура, вкус, спецификация и упаковка под реальные потребности рынка.')}</p></div>
       <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={280} particleCount={7} glowColor="143, 198, 209">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];const formatIndex=productFormats.findIndex(item=>item.shape===p.shape);const href=formatIndex>=0?productPath(formatIndex,language):'/products?format='+p.shape;return <a href={href} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)} width="1200" height="1200" loading="lazy" decoding="async"/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>MINGRI</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div><span className="product-tile__action">{formatIndex>=0?t('查看剂型详情','View format','Подробнее'):t('浏览产品目录','Browse catalog','Смотреть каталог')}<ArrowUpRight size={15}/></span></div></a>})}</MagicBento>
-      <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
+      <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={corePath('products',language)+'?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
     </div></section>
 
     <section className="process section shell" id="process">
@@ -189,8 +189,8 @@ export function SiteRoot({pathname='/'}){
   const isContactPage=pagePath.endsWith('/contact')||pagePath.endsWith('/contact.html')
   const serviceRoute=matchService(pagePath)
   const productFormatRoute=matchProductFormat(pagePath)
-  const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
-  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:corePage?corePage:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<App/>
+  const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
+  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<App/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 
