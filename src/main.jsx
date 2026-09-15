@@ -20,6 +20,7 @@ import ContactPage from './ContactPage'
 import GlobalDeliveryMap from './GlobalDeliveryMap'
 import EntranceMotion from './EntranceMotion'
 import SocialLinks from './SocialLinks'
+import NotFoundPage from './NotFoundPage'
 import { localizedProductCopy } from './i18n'
 import { corePath, matchCorePage } from './coreRoutes'
 
@@ -190,7 +191,8 @@ export function SiteRoot({pathname='/'}){
   const serviceRoute=matchService(pagePath)
   const productFormatRoute=matchProductFormat(pagePath)
   const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
-  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<App/>
+  const notFoundLanguage=pagePath.startsWith('/zh/')?'zh':pagePath.startsWith('/ru/')?'ru':'en'
+  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<NotFoundPage language={notFoundLanguage}/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 

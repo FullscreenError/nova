@@ -14,6 +14,7 @@ const pages = [
   { pathname: '/privacy', file: 'privacy.html' },
   { pathname: '/about', file: 'about.html' },
   { pathname: '/contact', file: 'contact.html' },
+  { pathname: '/404', file: '404.html' },
 ]
 
 const coreMeta={

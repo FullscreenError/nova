@@ -12,6 +12,16 @@ export default defineConfig({
         privacy: 'privacy.html',
         about: 'about.html',
         contact: 'contact.html',
+        notFound: '404.html',
+      },
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('react') || id.includes('scheduler')) return 'vendor-react'
+          if (id.includes('gsap') || id.includes('lenis')) return 'vendor-motion'
+          if (id.includes('lucide-react') || id.includes('@phosphor-icons')) return 'vendor-icons'
+          return 'vendor'
+        },
       },
     },
   },
