@@ -1,4 +1,5 @@
 import React from 'react'
+import SiteHeader from './SiteHeader'
 import { ArrowLeft } from 'lucide-react'
 import './PrivacyPolicy.css'
 
@@ -23,7 +24,7 @@ export default function PrivacyPolicy(){
   React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved)},[])
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=`${text.title} — MINGRI HEALTH`},[language,text.title])
   return <main className="privacy-page" id="main-content">
-    <header className="privacy-nav shell"><a href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a><div className="privacy-actions"><div role="group" aria-label="Language">{['zh','en','ru'].map(code=><button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><a href="/"><ArrowLeft size={17} aria-hidden="true"/>{text.back}</a></div></header>
+    <SiteHeader language={language} onLanguageChange={changeLanguage}/>
     <article className="privacy-content shell">
       <p className="kicker">PRIVACY / MINGRI HEALTH</p>
       <h1>{text.title}</h1>

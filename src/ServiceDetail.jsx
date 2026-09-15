@@ -4,6 +4,7 @@ import { entries, detailTranslations } from './serviceData'
 import { servicePath, serviceLanguages } from './serviceRoutes'
 import { questions, commonQuestions } from './serviceQuestions'
 import InquiryForm from './InquiryForm'
+import SiteHeader from './SiteHeader'
 import './BusinessServices.css'
 import './Breadcrumbs.css'
 import './ServiceDetail.css'
@@ -29,11 +30,7 @@ export default function ServiceDetail({ index, language }) {
   return <main id="main-content" className="business-page service-detail">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>
     <InquiryForm open={open} onClose={() => setOpen(false)} language={language} initialProduct={title}/>
-    <header className="business-nav shell">
-      <a className="business-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a>
-      <nav className="service-locales" aria-label={t(['语言', 'Language', 'Язык'])}>{serviceLanguages.map(code => <a key={code} href={servicePath(index, code)} hrefLang={code === 'zh' ? 'zh-CN' : code} lang={code === 'zh' ? 'zh-CN' : code} aria-current={code === language ? 'page' : undefined}>{code === 'zh' ? '中文' : code.toUpperCase()}</a>)}</nav>
-      <a className="business-back" href="/services">{services}</a>
-    </header>
+    <SiteHeader language={language} languageLinks={Object.fromEntries(serviceLanguages.map(code=>[code,servicePath(index,code)]))} active="services"/>
     <nav className="breadcrumbs shell" aria-label={t(['面包屑导航', 'Breadcrumb', 'Навигационная цепочка'])}><ol><li><a href="/">{home}</a></li><li><span aria-hidden="true">›</span><a href="/services">{services}</a></li><li><span aria-hidden="true">›</span><span aria-current="page">{title}</span></li></ol></nav>
     <section className="service-detail-hero shell"><p className="kicker">{item.no} / {t(['核心业务', 'CORE CAPABILITIES', 'КЛЮЧЕВЫЕ УСЛУГИ'])}</p><h1>{title}</h1><p>{t(item.intro)}</p><button className="business-inquiry" onClick={() => setOpen(true)}>{t(['咨询这项服务', 'Discuss this service', 'Обсудить услугу'])}<ArrowUpRight size={18}/></button></section>
     <div className="service-detail-content shell">

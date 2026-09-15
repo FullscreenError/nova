@@ -1,5 +1,6 @@
 import { servicePath } from './serviceRoutes'
 import Breadcrumbs from './Breadcrumbs'
+import SiteHeader from './SiteHeader'
 import React from 'react'
 import { ArrowLeft, ArrowUpRight, Check, Factory, FlaskConical, Globe2, PackageCheck } from 'lucide-react'
 import './BusinessServices.css'
@@ -49,7 +50,7 @@ export default function AboutPage(){
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=language==='zh'?'关于我们 — MINGRI HEALTH':language==='ru'?'О компании — MINGRI HEALTH':'About us — MINGRI HEALTH'},[language])
 
   return <main className="about-page" id="main-content">
-    <header className="business-nav shell"><a className="business-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a><div className="business-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} key={code} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><div className="about-page-nav-actions"><a className="about-page-contact-link" href="/contact">{language==='zh'?'联系我们':language==='ru'?'Контакты':'Contact'}<ArrowUpRight size={16}/></a><a className="business-back" href="/"><ArrowLeft size={17}/>{text.back}</a></div></header>
+    <SiteHeader language={language} onLanguageChange={changeLanguage} active="about"/>
     <Breadcrumbs page="about" language={language}/>
 
     <section className="about-page-hero shell"><div className="section-index">ABOUT / MINGRI HEALTH</div><div className="about-page-hero__grid"><div><p className="kicker">{text.eyebrow}</p><h1>{text.title}</h1></div><p>{text.intro}</p></div></section>

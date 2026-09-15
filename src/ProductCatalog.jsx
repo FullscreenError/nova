@@ -3,6 +3,7 @@ import React from 'react'
 import { ArrowLeft, ArrowUpRight, Check, FlaskConical, PackageCheck } from 'lucide-react'
 import { localizedProductCopy } from './i18n'
 import InquiryForm from './InquiryForm'
+import SiteHeader from './SiteHeader'
 import { productFormats, productPath } from './productRoutes'
 import './ProductCatalog.css'
 
@@ -178,11 +179,7 @@ export default function ProductCatalog({products}){
   React.useEffect(()=>{document.title=t(['产品目录 — MINGRI HEALTH','Product catalog — MINGRI HEALTH','Каталог продуктов — MINGRI HEALTH']);document.documentElement.lang=language==='zh'?'zh-CN':language},[language])
 
   return <main className="catalog-page" id="main-content">
-    <header className="catalog-nav shell">
-      <a className="catalog-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a>
-      <div className="catalog-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button key={code} aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div>
-      <a className="catalog-back" href="/"><ArrowLeft size={17}/>{t(['返回首页','Back home','На главную'])}</a>
-    </header>
+    <SiteHeader language={language} onLanguageChange={changeLanguage} active="products"/>
     <Breadcrumbs page="products" language={language}/>
 
     <section className="catalog-hero shell">

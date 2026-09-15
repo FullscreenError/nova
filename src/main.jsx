@@ -98,8 +98,8 @@ export function App(){
   const displayServices = serviceData.map((item,index)=>({...item,href:servicePath(index,language),...(serviceTranslations?{title:serviceTranslations[index][0],text:serviceTranslations[index][1]}:{})}))
   const navItems=[
     {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:'/about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
-    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
-    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('发起合作','Start a project','Начать проект'),href:'#contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
+    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'/services'},{label:t('产品剂型','Product formats','Формы'),href:'/products'}]},
+    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('联系我们','Contact','Контакты'),href:'/contact'},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:'/privacy'}]},
   ]
 
   return <main id="main-content">
@@ -108,7 +108,7 @@ export function App(){
         <GlobalDeliveryMap language={language}/>
         <div className="hero-map-shade"/>
       </div>
-      <CardNav items={navItems} language={language} onLanguageChange={changeLanguage} onContactClick={openInquiry} ctaLabel={t('联系合作','Work with us','Сотрудничество')}/>
+      <CardNav items={navItems} language={language} onLanguageChange={changeLanguage} ctaLabel={t('联系合作','Work with us','Сотрудничество')}/>
       <InquiryForm open={inquiryOpen} onClose={()=>setInquiryOpen(false)} language={language}/>
       <div className="hero-content shell">
         <div className="eyebrow"><span/>FORMULA · MANUFACTURING · GLOBAL DELIVERY</div>
