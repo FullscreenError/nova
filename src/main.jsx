@@ -1,3 +1,5 @@
+import ServiceDetail from './ServiceDetail'
+import { matchService, servicePath } from './serviceRoutes'
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { ArrowDownRight, ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
@@ -40,10 +42,10 @@ const productPhotos={
 }
 
 const serviceData = [
-  {icon:FlaskConical,no:'01',title:'配方与产品研发',en:'FORMULA & PRODUCT',text:'围绕目标人群、渠道和价格带，完成配方方向、剂型选择、打样与产品落地。',href:'/services#formula'},
-  {icon:Factory,no:'02',title:'OEM / ODM 制造',en:'OWN MANUFACTURING',text:'以自有生产体系承接成熟配方生产、定制开发、贴牌与包装协同。',href:'/services#manufacturing'},
-  {icon:Sparkles,no:'03',title:'自有品牌与成熟方案',en:'OWN BRAND & SOLUTIONS',text:'以真实品牌运营经验沉淀产品、包装与市场方法，为合作伙伴提供成熟方案。',href:'/services#solutions'},
-  {icon:Globe2,no:'04',title:'贸易与全球交付',en:'TRADE & DELIVERY',text:'协同标签、产品资料、包材与交付，让合作从样品稳定走向批量。',href:'/services#delivery'},
+  {icon:FlaskConical,no:'01',title:'配方与产品研发',en:'FORMULA & PRODUCT',text:'围绕目标人群、渠道和价格带，完成配方方向、剂型选择、打样与产品落地。',href:'/services/custom-formula-supplements'},
+  {icon:Factory,no:'02',title:'OEM / ODM 制造',en:'OWN MANUFACTURING',text:'以自有生产体系承接成熟配方生产、定制开发、贴牌与包装协同。',href:'/services/health-supplement-manufacturer'},
+  {icon:Sparkles,no:'03',title:'自有品牌与成熟方案',en:'OWN BRAND & SOLUTIONS',text:'以真实品牌运营经验沉淀产品、包装与市场方法，为合作伙伴提供成熟方案。',href:'/services/private-label-supplements'},
+  {icon:Globe2,no:'04',title:'贸易与全球交付',en:'TRADE & DELIVERY',text:'协同标签、产品资料、包材与交付，让合作从样品稳定走向批量。',href:'/services/global-supplement-delivery'},
 ]
 
 const processData = [
@@ -90,7 +92,7 @@ export function App(){
     : language === 'ru'
       ? [['Разработка рецептур','Рецептура, форма продукта, образцы и запуск с учетом аудитории, канала и цены.'],['OEM / ODM производство','Собственное производство, разработка под заказ, private label и упаковка.'],['Собственный бренд','Опыт собственного бренда превращен в готовые продукты, упаковку и решения.'],['Торговля и поставки','Маркировка, документы, упаковка и надежная международная поставка.']]
       : null
-  const displayServices = serviceTranslations ? serviceData.map((item,index)=>({...item,title:serviceTranslations[index][0],text:serviceTranslations[index][1]})) : serviceData
+  const displayServices = serviceData.map((item,index)=>({...item,href:servicePath(index,language),...(serviceTranslations?{title:serviceTranslations[index][0],text:serviceTranslations[index][1]}:{})}))
   const navItems=[
     {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:'/about'},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
     {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:'#services'},{label:t('产品剂型','Product formats','Формы'),href:'#products'}]},
@@ -178,7 +180,8 @@ export function SiteRoot({pathname='/'}){
   const isBusinessServices=pagePath.endsWith('/services')||pagePath.endsWith('/services.html')
   const isPrivacyPolicy=pagePath.endsWith('/privacy')||pagePath.endsWith('/privacy.html')
   const isAboutPage=pagePath.endsWith('/about')||pagePath.endsWith('/about.html')
-  const rootPage=isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:<App/>
+  const serviceRoute=matchService(pagePath)
+  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:<App/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 
