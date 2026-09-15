@@ -3,9 +3,9 @@ import './Breadcrumbs.css'
 import { corePageSlugs, corePath } from './coreRoutes'
 
 const labels = {
-  en: { home: 'Home', about: 'About us', contact: 'Contact', services: 'Services', products: 'Products', navigation: 'Breadcrumb' },
-  zh: { home: '首页', about: '关于我们', contact: '联系我们', services: '核心业务', products: '产品目录', navigation: '面包屑导航' },
-  ru: { home: 'Главная', about: 'О компании', contact: 'Контакты', services: 'Услуги', products: 'Продукты', navigation: 'Навигационная цепочка' },
+  en: { home: 'Home', about: 'About us', contact: 'Contact', services: 'Services', products: 'Products', faq: 'FAQ', industries: 'Industries', quality: 'Quality', navigation: 'Breadcrumb' },
+  zh: { home: '首页', about: '关于我们', contact: '联系我们', services: '核心业务', products: '产品目录', faq: '常见问题', industries: '行业应用', quality: '质量与治理', navigation: '面包屑导航' },
+  ru: { home: 'Главная', about: 'О компании', contact: 'Контакты', services: 'Услуги', products: 'Продукты', faq: 'Вопросы', industries: 'Отрасли', quality: 'Качество', navigation: 'Навигационная цепочка' },
 }
 
 export default function Breadcrumbs({ page, language = 'en' }) {

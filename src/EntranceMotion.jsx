@@ -10,6 +10,7 @@ const moduleSelector = [
   '.contact-page-hero', '.contact-page-details', '.contact-page-form', '.contact-page-footer', '.inquiry-embedded',
   '.format-hero', '.format-planning', '.format-directions', '.format-faq', '.format-related',
   '.not-found-content', '.not-found-links',
+  '.knowledge-hero', '.knowledge-section', '.knowledge-cta',
 ].join(',')
 
 const itemSelector = [

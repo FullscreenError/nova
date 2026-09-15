@@ -21,6 +21,7 @@ import GlobalDeliveryMap from './GlobalDeliveryMap'
 import EntranceMotion from './EntranceMotion'
 import SocialLinks from './SocialLinks'
 import NotFoundPage from './NotFoundPage'
+import KnowledgePage from './KnowledgePage'
 import { localizedProductCopy } from './i18n'
 import { corePath, matchCorePage } from './coreRoutes'
 
@@ -99,9 +100,9 @@ export function App({initialLanguage='en'}){
       : null
   const displayServices = serviceData.map((item,index)=>({...item,href:servicePath(index,language),...(serviceTranslations?{title:serviceTranslations[index][0],text:serviceTranslations[index][1]}:{})}))
   const navItems=[
-    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:corePath('about',language)},{label:t('质量体系','Quality','Качество'),href:'#quality'}]},
-    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:corePath('services',language)},{label:t('产品剂型','Product formats','Формы'),href:corePath('products',language)}]},
-    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('联系我们','Contact','Контакты'),href:corePath('contact',language)},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:corePath('privacy',language)}]},
+    {label:t('公司与工厂','Company & factory','Компания'),bgColor:'#dde3e2',textColor:'#26343a',links:[{label:t('公司介绍','About us','О компании'),href:corePath('about',language)},{label:t('质量与治理','Quality','Качество'),href:corePath('quality',language)}]},
+    {label:t('产品与服务','Products & services','Продукты'),bgColor:'#cbd2d1',textColor:'#182126',links:[{label:t('合作能力','Capabilities','Возможности'),href:corePath('services',language)},{label:t('产品剂型','Product formats','Формы'),href:corePath('products',language)},{label:t('行业应用','Industries','Отрасли'),href:corePath('industries',language)}]},
+    {label:t('合作流程','Cooperation','Сотрудничество'),bgColor:'#e4e7e4',textColor:'#283236',links:[{label:'OEM / ODM',href:'#process'},{label:t('常见问题','FAQ','Вопросы'),href:corePath('faq',language)},{label:t('联系我们','Contact','Контакты'),href:corePath('contact',language)},{label:t('隐私政策','Privacy policy','Конфиденциальность'),href:corePath('privacy',language)}]},
   ]
 
   return <main id="main-content">
@@ -177,6 +178,20 @@ function AccessibilityBoundary({children}){
     observer.observe(document.body,{childList:true,subtree:true})
     return()=>observer.disconnect()
   },[])
+  React.useEffect(()=>{
+    const trackContact=event=>{
+      const link=event.target.closest?.('a[href]')
+      if(!link)return
+      const href=link.getAttribute('href')||''
+      const channel=href.startsWith('mailto:')?'email':href.startsWith('tel:')?'phone':href.includes('wa.me')?'whatsapp':null
+      if(!channel)return
+      const detail={event:'contact_click',channel,page:window.location.pathname}
+      window.dataLayer?.push(detail)
+      window.dispatchEvent(new CustomEvent('mingri:analytics',{detail}))
+    }
+    document.addEventListener('click',trackContact)
+    return()=>document.removeEventListener('click',trackContact)
+  },[])
   return children
 }
 
@@ -190,7 +205,7 @@ export function SiteRoot({pathname='/'}){
   const isContactPage=pagePath.endsWith('/contact')||pagePath.endsWith('/contact.html')
   const serviceRoute=matchService(pagePath)
   const productFormatRoute=matchProductFormat(pagePath)
-  const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
+  const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:['faq','industries','quality'].includes(coreRoute?.page)?<KnowledgePage page={coreRoute.page} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
   const notFoundLanguage=pagePath.startsWith('/zh/')?'zh':pagePath.startsWith('/ru/')?'ru':'en'
   const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<NotFoundPage language={notFoundLanguage}/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
