@@ -16,6 +16,7 @@ import BusinessServices from './BusinessServices'
 import InquiryForm from './InquiryForm'
 import PrivacyPolicy from './PrivacyPolicy'
 import AboutPage from './AboutPage'
+import ContactPage from './ContactPage'
 import GlobalDeliveryMap from './GlobalDeliveryMap'
 import EntranceMotion from './EntranceMotion'
 import SocialLinks from './SocialLinks'
@@ -182,9 +183,10 @@ export function SiteRoot({pathname='/'}){
   const isBusinessServices=pagePath.endsWith('/services')||pagePath.endsWith('/services.html')
   const isPrivacyPolicy=pagePath.endsWith('/privacy')||pagePath.endsWith('/privacy.html')
   const isAboutPage=pagePath.endsWith('/about')||pagePath.endsWith('/about.html')
+  const isContactPage=pagePath.endsWith('/contact')||pagePath.endsWith('/contact.html')
   const serviceRoute=matchService(pagePath)
   const productFormatRoute=matchProductFormat(pagePath)
-  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:<App/>
+  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<App/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 

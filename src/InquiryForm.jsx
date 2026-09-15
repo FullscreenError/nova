@@ -10,7 +10,7 @@ const copy={
   ru:{eyebrow:'PROJECT INQUIRY',title:'Расскажите о вашем продукте',intro:'Укажите основные данные, и мы предложим форму продукта и путь выхода на рынок.',name:'Имя *',email:'Email *',market:'Целевой рынок *',product:'Продукт и форма *',company:'Компания (необязательно)',phone:'Телефон (необязательно)',volume:'Первая партия (необязательно)',message:'Дополнительная информация (необязательно)',consent:'Я согласен передать эти данные для обсуждения проекта.',submit:'Отправить запрос',sending:'Отправка',close:'Закрыть форму',discard:'Форма ещё не отправлена. Всё равно закрыть?',required:'Заполните обязательные поля и подтвердите согласие.',invalidEmail:'Укажите корректный email.',success:'Запрос отправлен. Мы скоро свяжемся с вами.',unavailable:'Сервис временно недоступен. Напишите на mrjk168@outlook.com.',error:'Не удалось отправить форму. Повторите попытку или напишите на mrjk168@outlook.com.'},
 }
 
-export default function InquiryForm({open,onClose,language='en',initialProduct=''}){
+export default function InquiryForm({open,onClose=()=>{},language='en',initialProduct='',embedded=false}){
   const labels=copy[language]||copy.en
   const closeRef=React.useRef(null)
   const dialogRef=React.useRef(null)
@@ -27,7 +27,7 @@ export default function InquiryForm({open,onClose,language='en',initialProduct='
     onClose()
   },[isDirty,labels.discard,onClose])
   React.useEffect(()=>{
-    if(!open)return
+    if(!open||embedded)return
     const previous=document.activeElement
     const onKeyDown=event=>{
       if(event.key==='Escape'){requestClose();return}
@@ -44,7 +44,7 @@ export default function InquiryForm({open,onClose,language='en',initialProduct='
     window.addEventListener('beforeunload',beforeUnload)
     requestAnimationFrame(()=>closeRef.current?.focus())
     return()=>{document.body.classList.remove('inquiry-open');document.removeEventListener('keydown',onKeyDown);window.removeEventListener('beforeunload',beforeUnload);previous?.focus?.()}
-  },[isDirty,open,requestClose])
+  },[embedded,isDirty,open,requestClose])
   const submit=async event=>{
     event.preventDefault()
     const form=event.currentTarget
@@ -70,10 +70,9 @@ export default function InquiryForm({open,onClose,language='en',initialProduct='
       setMessage(error.code==='VALIDATION_ERROR'?labels.required:error.code==='INVALID_EMAIL'?labels.invalidEmail:error.code==='SERVICE_UNAVAILABLE'?labels.unavailable:labels.error)
     }
   }
-  if(!open)return null
-  return createPortal(<div className="inquiry-overlay" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)requestClose()}}>
-    <section ref={dialogRef} className="inquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
-      <header className="inquiry-head"><div><span>{labels.eyebrow}</span><h2 id="inquiry-title">{labels.title}</h2><p>{labels.intro}</p></div><button ref={closeRef} type="button" onClick={requestClose} aria-label={labels.close}><X size={23} aria-hidden="true"/></button></header>
+  if(!open&&!embedded)return null
+  const content=<section ref={dialogRef} className={embedded?'inquiry-embedded':'inquiry-dialog'} {...(!embedded?{role:'dialog','aria-modal':'true'}:{})} aria-labelledby={embedded?'contact-form-title':'inquiry-title'}>
+      {!embedded&&<header className="inquiry-head"><div><span>{labels.eyebrow}</span><h2 id="inquiry-title">{labels.title}</h2><p>{labels.intro}</p></div><button ref={closeRef} type="button" onClick={requestClose} aria-label={labels.close}><X size={23} aria-hidden="true"/></button></header>}
       <form ref={formRef} className="inquiry-form" onSubmit={submit} noValidate>
         <div className="inquiry-fields"><input className="inquiry-honeypot" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true"/>
         <label><span>{labels.name}</span><input name="name" maxLength="60" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={errors.name?'error-name':undefined}/>{errors.name&&<small id="error-name" className="field-error">{errors.name}</small>}</label>
@@ -86,5 +85,6 @@ export default function InquiryForm({open,onClose,language='en',initialProduct='
         <div className="inquiry-submit inquiry-wide"><div className="inquiry-submit__aside"><p className={status==='error'?'is-error':status==='success'?'is-success':''} role="status">{message}</p><SocialLinks location="inquiry" language={language}/></div><button type="submit" disabled={status==='sending'} aria-busy={status==='sending'}>{status==='sending'&&<span className="submit-spinner" aria-hidden="true"/>}{status==='sending'?labels.sending:labels.submit}<ArrowUpRight size={17} aria-hidden="true"/></button></div>
       </form>
     </section>
-  </div>,document.body)
+  if(embedded)return content
+  return createPortal(<div className="inquiry-overlay" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)requestClose()}}>{content}</div>,document.body)
 }

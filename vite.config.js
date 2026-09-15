@@ -11,6 +11,7 @@ export default defineConfig({
         services: 'services.html',
         privacy: 'privacy.html',
         about: 'about.html',
+        contact: 'contact.html',
       },
     },
   },
