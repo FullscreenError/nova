@@ -54,3 +54,4 @@
 .catalog-footer button{display:flex;width:max-content;align-items:center;gap:46px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;padding:19px 22px;font-size:14px;cursor:pointer;transition:background-color .25s,border-color .25s}
 .catalog-footer button:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.55)}
 .catalog-format-copy>button:focus-visible,.real-product-copy>button:focus-visible,.catalog-footer button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.catalog-format-copy>a{margin-top:30px}.catalog-format-copy>a+button{margin-top:10px;background:transparent;color:var(--green-deep);border:1px solid var(--line)}.catalog-format-copy>a+button:hover{background:var(--sage);transform:translateY(-1px)}
