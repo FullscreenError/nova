@@ -6,6 +6,7 @@ import SocialLinks from './SocialLinks'
 import SiteHeader from './SiteHeader'
 import './BusinessServices.css'
 import './ContactPage.css'
+import { coreLanguageLinks, corePath } from './coreRoutes'
 
 const copy={
   en:{back:'Back home',eyebrow:'CONTACT MINGRI HEALTH',title:<>Start with the<br/><span>project essentials.</span></>,intro:'Tell us your target market, product direction and expected volume. Our team will review the brief and respond with a practical next step.',details:'Direct contact',detailsTitle:'Choose the channel that works for you.',email:'Email',phone:'Phone',whatsapp:'WhatsApp',location:'Service base',locationValue:'China / Global service',company:'Legal company name',form:'Project inquiry',formTitle:<>Share your<br/><span>product plan.</span></>,formIntro:'Required fields help us route your inquiry to the right product and manufacturing discussion.',related:'Explore MINGRI HEALTH',about:'About us',services:'Capabilities',products:'Product formats',privacy:'Privacy policy'},
@@ -13,11 +14,10 @@ const copy={
   ru:{back:'На главную',eyebrow:'КОНТАКТЫ MINGRI HEALTH',title:<>Начните с главного<br/><span>о вашем проекте.</span></>,intro:'Расскажите о целевом рынке, направлении продукта и планируемом объеме. Наша команда изучит запрос и предложит следующий шаг.',details:'Прямая связь',detailsTitle:'Выберите удобный канал связи.',email:'Email',phone:'Телефон',whatsapp:'WhatsApp',location:'Регион обслуживания',locationValue:'Китай / глобальный сервис',company:'Юридическое название',form:'Запрос по проекту',formTitle:<>Расскажите о<br/><span>вашем продукте.</span></>,formIntro:'Основные данные помогут направить запрос к нужному специалисту по продукту и производству.',related:'Узнать больше',about:'О компании',services:'Услуги',products:'Формы продуктов',privacy:'Конфиденциальность'}
 }
 
-export default function ContactPage(){
-  const [language,setLanguage]=React.useState('en')
+export default function ContactPage({initialLanguage='en'}){
+  const [language]=React.useState(initialLanguage)
   const text=copy[language]||copy.en
-  const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
-  React.useEffect(()=>{const saved=localStorage.getItem('nova-language');if(saved&&saved!=='en')setLanguage(saved)},[])
+  React.useEffect(()=>{localStorage.setItem('nova-language',language)},[language])
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=language==='zh'?'联系我们 | MINGRI HEALTH':language==='ru'?'Контакты | MINGRI HEALTH':'Contact | MINGRI HEALTH'},[language])
 
   const organization={
@@ -25,7 +25,7 @@ export default function ContactPage(){
   }
 
   return <main className="contact-page" id="main-content">
-    <SiteHeader language={language} onLanguageChange={changeLanguage} active="contact"/>
+    <SiteHeader language={language} languageLinks={coreLanguageLinks('contact')} active="contact"/>
     <Breadcrumbs page="contact" language={language}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization).replace(/</g,'\\u003c')}}/>
 
@@ -35,6 +35,6 @@ export default function ContactPage(){
 
     <section className="contact-page-form"><div className="shell"><div className="section-index">02 / PROJECT INQUIRY</div><div className="contact-page-form__head"><div><p className="kicker">{text.form}</p><h2 id="contact-form-title">{text.formTitle}</h2></div><p>{text.formIntro}</p></div><InquiryForm embedded language={language}/></div></section>
 
-    <footer className="contact-page-footer"><div className="shell"><p>{text.related}</p><nav aria-label={text.related}><a href="/about">{text.about}<ArrowUpRight size={16}/></a><a href="/services">{text.services}<ArrowUpRight size={16}/></a><a href="/products">{text.products}<ArrowUpRight size={16}/></a><a href="/privacy">{text.privacy}<ArrowUpRight size={16}/></a></nav><div className="contact-page-footer__bottom"><span>© 2024 Guangzhou Mingri Health Technology Co., Ltd.</span><SocialLinks location="footer" language={language}/></div></div></footer>
+    <footer className="contact-page-footer"><div className="shell"><p>{text.related}</p><nav aria-label={text.related}><a href={corePath('about',language)}>{text.about}<ArrowUpRight size={16}/></a><a href="/services">{text.services}<ArrowUpRight size={16}/></a><a href="/products">{text.products}<ArrowUpRight size={16}/></a><a href={corePath('privacy',language)}>{text.privacy}<ArrowUpRight size={16}/></a></nav><div className="contact-page-footer__bottom"><span>© {new Date().getFullYear()} Guangzhou Mingri Health Technology Co., Ltd.</span><SocialLinks location="footer" language={language}/></div></div></footer>
   </main>
 }

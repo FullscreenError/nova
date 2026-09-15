@@ -1,5 +1,6 @@
 import React from 'react'
 import './Breadcrumbs.css'
+import { corePath } from './coreRoutes'
 
 const labels = {
   en: { home: 'Home', about: 'About us', contact: 'Contact', services: 'Services', products: 'Products', navigation: 'Breadcrumb' },
@@ -13,14 +14,14 @@ export default function Breadcrumbs({ page, language = 'en' }) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: text.home, item: 'https://mingrihealth.com/' },
-      { '@type': 'ListItem', position: 2, name: text[page], item: `https://mingrihealth.com/${page}` },
+      { '@type': 'ListItem', position: 1, name: text.home, item: `https://mingrihealth.com${corePath('home',language)}` },
+      { '@type': 'ListItem', position: 2, name: text[page], item: `https://mingrihealth.com${['about','contact','privacy'].includes(page)?corePath(page,language):`/${page}`}` },
     ],
   }
 
   return <>
     <nav className="breadcrumbs shell" aria-label={text.navigation}>
-      <ol><li><a href="/">{text.home}</a></li><li><span className="breadcrumbs__separator" aria-hidden="true">›</span><span aria-current="page">{text[page]}</span></li></ol>
+      <ol><li><a href={corePath('home',language)}>{text.home}</a></li><li><span className="breadcrumbs__separator" aria-hidden="true">›</span><span aria-current="page">{text[page]}</span></li></ol>
     </nav>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
   </>
