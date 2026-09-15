@@ -10,6 +10,13 @@ const copy={
   ru:{eyebrow:'PROJECT INQUIRY',title:'Расскажите о вашем продукте',intro:'Укажите основные данные, и мы предложим форму продукта и путь выхода на рынок.',name:'Имя *',email:'Email *',market:'Целевой рынок *',product:'Продукт и форма *',company:'Компания (необязательно)',phone:'Телефон (необязательно)',volume:'Первая партия (необязательно)',message:'Дополнительная информация (необязательно)',consent:'Я согласен передать эти данные для обсуждения проекта.',submit:'Отправить запрос',sending:'Отправка',close:'Закрыть форму',discard:'Форма ещё не отправлена. Всё равно закрыть?',required:'Заполните обязательные поля и подтвердите согласие.',invalidEmail:'Укажите корректный email.',success:'Запрос отправлен. Мы скоро свяжемся с вами.',unavailable:'Сервис временно недоступен. Напишите на mrjk168@outlook.com.',error:'Не удалось отправить форму. Повторите попытку или напишите на mrjk168@outlook.com.'},
 }
 
+const track=(event,detail={})=>{
+  if(typeof window==='undefined')return
+  const payload={event,...detail,page:window.location.pathname}
+  window.dataLayer?.push(payload)
+  window.dispatchEvent(new CustomEvent('mingri:analytics',{detail:payload}))
+}
+
 export default function InquiryForm({open,onClose=()=>{},language='en',initialProduct='',embedded=false}){
   const labels=copy[language]||copy.en
   const closeRef=React.useRef(null)
@@ -53,9 +60,9 @@ export default function InquiryForm({open,onClose=()=>{},language='en',initialPr
     ;['name','email','market','product'].forEach(name=>{if(!data[name])nextErrors[name]=labels.required})
     if(data.email&&!/^\S+@\S+\.\S+$/.test(data.email))nextErrors.email=labels.invalidEmail
     if(data.consent!=='accepted')nextErrors.consent=labels.required
-    if(Object.keys(nextErrors).length){setErrors(nextErrors);setStatus('error');setMessage(labels.required);requestAnimationFrame(()=>form.elements[Object.keys(nextErrors)[0]]?.focus());return}
+    if(Object.keys(nextErrors).length){track('inquiry_validation_error',{fields:Object.keys(nextErrors)});setErrors(nextErrors);setStatus('error');setMessage(labels.required);requestAnimationFrame(()=>form.elements[Object.keys(nextErrors)[0]]?.focus());return}
     setErrors({})
-    setStatus('sending');setMessage('')
+    setStatus('sending');setMessage('');track('inquiry_submit')
     try{
       const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       const result=await response.json().catch(()=>({}))
@@ -64,9 +71,9 @@ export default function InquiryForm({open,onClose=()=>{},language='en',initialPr
         error.code=result.code
         throw error
       }
-      setStatus('success');setMessage(labels.success);form.reset()
+      setStatus('success');setMessage(labels.success);track('inquiry_success');form.reset()
     }catch(error){
-      setStatus('error')
+      setStatus('error');track('inquiry_error',{code:error.code||'REQUEST_FAILED'})
       setMessage(error.code==='VALIDATION_ERROR'?labels.required:error.code==='INVALID_EMAIL'?labels.invalidEmail:error.code==='SERVICE_UNAVAILABLE'?labels.unavailable:labels.error)
     }
   }

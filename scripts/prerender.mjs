@@ -14,6 +14,9 @@ const pages = [
   { pathname: '/privacy', file: 'privacy.html' },
   { pathname: '/about', file: 'about.html' },
   { pathname: '/contact', file: 'contact.html' },
+  { pathname: '/faq', file: 'faq.html' },
+  { pathname: '/industries', file: 'industries.html' },
+  { pathname: '/quality', file: 'quality.html' },
   { pathname: '/404', file: '404.html' },
 ]
 
@@ -24,6 +27,9 @@ const coreMeta={
   privacy:{file:'privacy.html',titles:{en:'Privacy policy | MINGRI HEALTH',zh:'隐私政策 | MINGRI HEALTH',ru:'Политика конфиденциальности | MINGRI HEALTH'},descriptions:{en:'How MINGRI HEALTH handles information submitted through this website.',zh:'了解明日健康如何处理通过本网站提交的项目咨询与联系信息。',ru:'Как MINGRI HEALTH обрабатывает данные, отправленные через этот сайт.'}},
   services:{file:'services.html',titles:{en:'Capabilities | MINGRI HEALTH',zh:'核心业务 | MINGRI HEALTH',ru:'Услуги | MINGRI HEALTH'},descriptions:{en:'Formula development, OEM/ODM manufacturing, ready solutions and global delivery capabilities.',zh:'明日健康提供配方研发、OEM/ODM生产、成熟方案、品牌贴牌与全球交付服务。',ru:'Разработка рецептур, OEM/ODM производство, готовые решения, private label и международная поставка.'}},
   products:{file:'products.html',titles:{en:'Product catalog | MINGRI HEALTH',zh:'产品目录 | MINGRI HEALTH',ru:'Каталог продуктов | MINGRI HEALTH'},descriptions:{en:'Explore nutraceutical formats available for development, manufacturing and private label projects.',zh:'浏览可用于研发、生产和品牌贴牌项目的营养健康产品剂型。',ru:'Формы нутрицевтиков для разработки, производства и проектов private label.'}},
+  faq:{file:'faq.html',titles:{en:'Project FAQ | MINGRI HEALTH',zh:'项目常见问题 | MINGRI HEALTH',ru:'Вопросы о проекте | MINGRI HEALTH'},descriptions:{en:'Answers about formulation, OEM/ODM, minimum orders, timing, packaging, quality and quotations.',zh:'了解配方研发、OEM/ODM、起订量、周期、包装、质量与报价等项目常见问题。',ru:'Ответы о рецептурах, OEM/ODM, минимальном заказе, сроках, упаковке, качестве и расчете.'}},
+  industries:{file:'industries.html',titles:{en:'Industries and use cases | MINGRI HEALTH',zh:'行业与应用场景 | MINGRI HEALTH',ru:'Отрасли и сценарии | MINGRI HEALTH'},descriptions:{en:'Product development routes for sports nutrition, beauty, daily wellness, herbal products and private label.',zh:'面向运动营养、美容健康、日常营养、草本产品和品牌贴牌的产品开发路径。',ru:'Разработка продуктов для спортивного питания, красоты, wellness, травяных форматов и private label.'}},
+  quality:{file:'quality.html',titles:{en:'Quality and project governance | MINGRI HEALTH',zh:'质量与项目治理 | MINGRI HEALTH',ru:'Качество и управление проектом | MINGRI HEALTH'},descriptions:{en:'Ingredient controls, production records, testing, traceability and claim review for nutraceutical projects.',zh:'了解营养健康项目的原料管理、生产记录、检测、追溯与宣传审核原则。',ru:'Контроль сырья, производственные записи, испытания, прослеживаемость и проверка заявлений.'}},
 }
 
 const vite = await createServer({
@@ -63,7 +69,7 @@ try {
       const pathname=corePath(name,language)
       const url=`https://mingrihealth.com${pathname}`
       const alternatives=[...coreLanguages,'x-default'].map(code=>`<link rel="alternate" hreflang="${code==='zh'?'zh-CN':code}" href="https://mingrihealth.com${corePath(name,code==='x-default'?'en':code)}" />`).join('\n')
-      const schema={ '@context':'https://schema.org','@type':name==='about'?'AboutPage':name==='contact'?'ContactPage':name==='privacy'?'WebPage':'WebSite',url,name:meta.titles[language],description:meta.descriptions[language],inLanguage:language==='zh'?'zh-CN':language,isPartOf:{'@id':'https://mingrihealth.com/#website'} }
+      const schema={ '@context':'https://schema.org','@type':name==='home'?'WebSite':name==='about'?'AboutPage':name==='contact'?'ContactPage':'WebPage',url,name:meta.titles[language],description:meta.descriptions[language],inLanguage:language==='zh'?'zh-CN':language,isPartOf:{'@id':'https://mingrihealth.com/#website'} }
       const content=renderToString(React.createElement(SiteRoot,{pathname}))
       const html=coreTemplates[name]
         .replace(/<html lang="en">/,`<html lang="${language==='zh'?'zh-CN':language}">`)
@@ -137,6 +143,7 @@ try {
     const n = page.language === 'zh' ? 0 : page.language === 'ru' ? 2 : 1
     return `- [${productFormats[page.index].title[n]}](https://mingrihealth.com${page.pathname}): ${productFormats[page.index].description[n]}`
   }).join('\n') + '\n')
+  await fs.appendFile(path.resolve('dist/llms.txt'), '\n## Knowledge pages (English / 中文 / Русский)\n\n' + ['faq','industries','quality'].flatMap(name => coreLanguages.map(language => `- [${coreMeta[name].titles[language]}](https://mingrihealth.com${corePath(name,language)}): ${coreMeta[name].descriptions[language]}`)).join('\n') + '\n')
 } finally {
   await vite.close()
 }

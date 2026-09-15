@@ -12,6 +12,9 @@ export default defineConfig({
         privacy: 'privacy.html',
         about: 'about.html',
         contact: 'contact.html',
+        faq: 'faq.html',
+        industries: 'industries.html',
+        quality: 'quality.html',
         notFound: '404.html',
       },
       output: {

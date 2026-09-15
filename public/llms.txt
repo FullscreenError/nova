@@ -7,6 +7,9 @@
 - [MINGRI HEALTH](https://mingrihealth.com/): Company, manufacturing, quality and cooperation overview.
 - [About MINGRI HEALTH](https://mingrihealth.com/about): Company profile, operating model, quality evidence and contact details.
 - [Core capabilities](https://mingrihealth.com/services): Formula development, OEM/ODM manufacturing, ready solutions and global delivery.
+- [Project FAQ](https://mingrihealth.com/faq): Direct answers about project scope, MOQ, timing, packaging, quality and quotations.
+- [Industries and use cases](https://mingrihealth.com/industries): Product routes for sports nutrition, beauty, daily wellness, herbal formats and private label.
+- [Quality and project governance](https://mingrihealth.com/quality): Ingredient controls, production records, testing, traceability and claim-review principles.
 
 ## Product formats
 
@@ -18,3 +21,6 @@
 - [Privacy policy](https://mingrihealth.com/privacy): How website inquiry information is handled.
 - Email: mrjk168@outlook.com
 - Phone: +86 180 2450 2228
+- Contact: Ms. Zhong
+- Address: Building B, Lihua Innovation Industrial Park, Baiyun District, Guangzhou, Guangdong, China 510540
+- Business hours: 09:00-12:00 and 13:30-18:00, Beijing Time
