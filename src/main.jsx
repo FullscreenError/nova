@@ -1,5 +1,7 @@
 import ServiceDetail from './ServiceDetail'
 import { matchService, servicePath } from './serviceRoutes'
+import ProductFormatPage from './ProductFormatPage'
+import { matchProductFormat, productFormats, productPath } from './productRoutes'
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { ArrowDownRight, ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
@@ -138,7 +140,7 @@ export function App(){
     <section className="products section" id="products"><div className="shell">
       <div className="section-index">03 / PRODUCT FORMATS</div>
       <div className="section-head"><div><p className="kicker">{t('产品剂型','Product formats','Формы продуктов')} / PRODUCT FORMATS</p><h2>{t('成熟剂型能力，','Proven formats,','Проверенные формы,')}<br/><span>{t('支持灵活定制。','built for customization.','готовые к адаптации.')}</span></h2></div><p>{t('从配方、口感与规格，到包装形式和市场定位，围绕真实销售场景推进产品落地。','Formula, taste, specification and packaging developed around real market needs.','Рецептура, вкус, спецификация и упаковка под реальные потребности рынка.')}</p></div>
-      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={280} particleCount={7} glowColor="143, 198, 209">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];return <a href={'/products?format='+p.shape} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)} width="1200" height="1200" loading="lazy" decoding="async"/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>MINGRI</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
+      <MagicBento className="product-grid" enableStars enableSpotlight enableBorderGlow enableTilt enableMagnetism clickEffect spotlightRadius={280} particleCount={7} glowColor="143, 198, 209">{displayProducts.slice(0,6).map(p=>{const photo=productPhotos[p.shape];const formatIndex=productFormats.findIndex(item=>item.shape===p.shape);const href=formatIndex>=0?productPath(formatIndex,language):'/products?format='+p.shape;return <a href={href} key={p.id} className="product-tile" aria-label={t('查看','View','Смотреть')+' '+p.title}><div className="product-tile__visual" style={{'--dose-bg':p.bg}}>{photo?<img className="product-format-photo" src={photo.src} alt={t(...photo.alt)} width="1200" height="1200" loading="lazy" decoding="async"/>:<div className={'dose-object dose-'+p.shape} data-mark={'N°'+p.id}><b>MINGRI</b><small>{p.en}</small></div>}</div><div className="product-tile__copy"><span>N° {p.id} · {p.en}</span><h3>{p.title}</h3><p>{p.desc}</p><div>{p.tags.map(tag=><small key={tag}>{tag}</small>)}</div></div></a>})}</MagicBento>
       <div className="more-formats"><span>{t('更多可合作剂型','More available formats','Другие формы')}</span>{displayProducts.slice(6).map(p=><a key={p.id} href={'/products?format='+p.shape}><strong>{p.title}<small>{p.en}</small></strong></a>)}</div>
     </div></section>
 
@@ -181,7 +183,8 @@ export function SiteRoot({pathname='/'}){
   const isPrivacyPolicy=pagePath.endsWith('/privacy')||pagePath.endsWith('/privacy.html')
   const isAboutPage=pagePath.endsWith('/about')||pagePath.endsWith('/about.html')
   const serviceRoute=matchService(pagePath)
-  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:<App/>
+  const productFormatRoute=matchProductFormat(pagePath)
+  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:<App/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 

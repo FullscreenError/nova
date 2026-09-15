@@ -7,12 +7,14 @@ const moduleSelector = [
   '.catalog-nav', '.catalog-hero', '.catalog-browser', '.catalog-footer',
   '.business-nav', '.business-hero', '.business-body', '.business-footer',
   '.privacy-nav', '.privacy-content', '.inquiry-dialog',
+  '.format-hero', '.format-planning', '.format-directions', '.format-faq', '.format-related',
 ].join(',')
 
 const itemSelector = [
   '.proof-grid > *', '.company-principles > *', '.more-formats > *',
   '.process-list > *', '.quality-list > *', '.dual-story > *',
   '.business-service', '.privacy-content > section',
+  '.format-direction-grid > article',
 ].join(',')
 
 const cardMotionSelector = [
