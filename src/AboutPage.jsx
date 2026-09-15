@@ -2,7 +2,6 @@ import { servicePath } from './serviceRoutes'
 import Breadcrumbs from './Breadcrumbs'
 import React from 'react'
 import { ArrowLeft, ArrowUpRight, Check, Factory, FlaskConical, Globe2, PackageCheck } from 'lucide-react'
-import InquiryForm from './InquiryForm'
 import './BusinessServices.css'
 import './AboutPage.css'
 
@@ -43,7 +42,6 @@ const capabilityIcons=[FlaskConical,Factory,PackageCheck,Globe2]
 
 export default function AboutPage(){
   const [language,setLanguage]=React.useState('en')
-  const [inquiryOpen,setInquiryOpen]=React.useState(false)
   const text=copy[language]||copy.en
   const changeLanguage=code=>{setLanguage(code);localStorage.setItem('nova-language',code)}
 
@@ -51,8 +49,7 @@ export default function AboutPage(){
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=language==='zh'?'关于我们 — MINGRI HEALTH':language==='ru'?'О компании — MINGRI HEALTH':'About us — MINGRI HEALTH'},[language])
 
   return <main className="about-page" id="main-content">
-    <InquiryForm open={inquiryOpen} onClose={()=>setInquiryOpen(false)} language={language}/>
-    <header className="business-nav shell"><a className="business-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a><div className="business-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} key={code} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><a className="business-back" href="/"><ArrowLeft size={17}/>{text.back}</a></header>
+    <header className="business-nav shell"><a className="business-brand" href="/" translate="no"><span>M</span><b>MINGRI HEALTH<small>NUTRACEUTICAL MANUFACTURING</small></b></a><div className="business-language" role="group" aria-label="Language">{['zh','en','ru'].map(code=><button aria-label={{zh:'中文',en:'English',ru:'Русский'}[code]} className={language===code?'active':''} key={code} onClick={()=>changeLanguage(code)}>{code==='zh'?'中':code.toUpperCase()}</button>)}</div><div className="about-page-nav-actions"><a className="about-page-contact-link" href="/contact">{language==='zh'?'联系我们':language==='ru'?'Контакты':'Contact'}<ArrowUpRight size={16}/></a><a className="business-back" href="/"><ArrowLeft size={17}/>{text.back}</a></div></header>
     <Breadcrumbs page="about" language={language}/>
 
     <section className="about-page-hero shell"><div className="section-index">ABOUT / MINGRI HEALTH</div><div className="about-page-hero__grid"><div><p className="kicker">{text.eyebrow}</p><h1>{text.title}</h1></div><p>{text.intro}</p></div></section>
@@ -63,6 +60,6 @@ export default function AboutPage(){
 
     <section className="about-page-evidence shell"><div className="section-index">03 / QUALITY EVIDENCE</div><div className="about-page-evidence__grid"><div><p className="kicker">{text.evidence}</p><h2>{text.evidenceTitle}</h2><p>{text.evidenceBody}</p><ul>{text.evidencePoints.map(item=><li key={item}><Check size={16}/>{item}</li>)}</ul></div><figure><img src="/certificate-wall.webp" alt={language==='zh'?'公司资质认证与荣誉证书展示墙':language==='ru'?'Стена сертификатов и квалификационных документов компании':'Company certification and qualification wall'} width="1586" height="992" loading="lazy" decoding="async"/><figcaption>{language==='zh'?'具体认证范围与有效状态以证书原件为准。':language==='ru'?'Область и статус определяются оригиналами документов.':'Certification scope and status are subject to the original documents.'}</figcaption></figure></div></section>
 
-    <footer className="about-page-cta"><div className="shell"><p>{text.cta}</p><div><h2>{text.ctaTitle}</h2><div><p>{text.ctaBody}</p><button type="button" onClick={()=>setInquiryOpen(true)}>{text.ctaButton}<ArrowUpRight size={18}/></button></div></div><nav aria-label="Related pages"><a href="/contact">{language==='zh'?'联系我们':language==='ru'?'Контакты':'Contact'}</a><a href="/services">{language==='zh'?'核心业务':language==='ru'?'Услуги':'Capabilities'}</a><a href="/products">{language==='zh'?'产品剂型':language==='ru'?'Продукты':'Product formats'}</a><a href="/privacy">{language==='zh'?'隐私政策':language==='ru'?'Конфиденциальность':'Privacy policy'}</a></nav></div></footer>
+    <footer className="about-page-cta"><div className="shell"><p>{text.cta}</p><div><h2>{text.ctaTitle}</h2><div><p>{text.ctaBody}</p><a className="about-page-cta__link" href="/contact">{text.ctaButton}<ArrowUpRight size={18}/></a></div></div><nav aria-label="Related pages"><a href="/contact">{language==='zh'?'联系我们':language==='ru'?'Контакты':'Contact'}</a><a href="/services">{language==='zh'?'核心业务':language==='ru'?'Услуги':'Capabilities'}</a><a href="/products">{language==='zh'?'产品剂型':language==='ru'?'Продукты':'Product formats'}</a><a href="/privacy">{language==='zh'?'隐私政策':language==='ru'?'Конфиденциальность':'Privacy policy'}</a></nav></div></footer>
   </main>
 }
