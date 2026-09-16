@@ -6,6 +6,7 @@ import { createServer } from 'vite'
 import { serviceSlugs, serviceLanguages, servicePath } from '../src/serviceRoutes.js'
 import { productFormats, productLanguages, productPath } from '../src/productRoutes.js'
 import { coreLanguages, corePath } from '../src/coreRoutes.js'
+import { blogLanguages, blogPath, blogPosts } from '../src/blogData.js'
 
 const pages = [
   { pathname: '/', file: 'index.html' },
@@ -17,6 +18,7 @@ const pages = [
   { pathname: '/faq', file: 'faq.html' },
   { pathname: '/industries', file: 'industries.html' },
   { pathname: '/quality', file: 'quality.html' },
+  { pathname: '/blog', file: 'blog.html' },
   { pathname: '/404', file: '404.html' },
 ]
 
@@ -30,6 +32,7 @@ const coreMeta={
   faq:{file:'faq.html',titles:{en:'Project FAQ | MINGRI HEALTH',zh:'项目常见问题 | MINGRI HEALTH',ru:'Вопросы о проекте | MINGRI HEALTH'},descriptions:{en:'Answers about formulation, OEM/ODM, minimum orders, timing, packaging, quality and quotations.',zh:'了解配方研发、OEM/ODM、起订量、周期、包装、质量与报价等项目常见问题。',ru:'Ответы о рецептурах, OEM/ODM, минимальном заказе, сроках, упаковке, качестве и расчете.'}},
   industries:{file:'industries.html',titles:{en:'Industries and use cases | MINGRI HEALTH',zh:'行业与应用场景 | MINGRI HEALTH',ru:'Отрасли и сценарии | MINGRI HEALTH'},descriptions:{en:'Product development routes for sports nutrition, beauty, daily wellness, herbal products and private label.',zh:'面向运动营养、美容健康、日常营养、草本产品和品牌贴牌的产品开发路径。',ru:'Разработка продуктов для спортивного питания, красоты, wellness, травяных форматов и private label.'}},
   quality:{file:'quality.html',titles:{en:'Quality and project governance | MINGRI HEALTH',zh:'质量与项目治理 | MINGRI HEALTH',ru:'Качество и управление проектом | MINGRI HEALTH'},descriptions:{en:'Ingredient controls, production records, testing, traceability and claim review for nutraceutical projects.',zh:'了解营养健康项目的原料管理、生产记录、检测、追溯与宣传审核原则。',ru:'Контроль сырья, производственные записи, испытания, прослеживаемость и проверка заявлений.'}},
+  blog:{file:'blog.html',titles:{en:'Journal | MINGRI HEALTH',zh:'内容中心 | MINGRI HEALTH',ru:'Журнал | MINGRI HEALTH'},descriptions:{en:'Practical guidance for nutraceutical formulation, dosage form, manufacturing, packaging and market decisions.',zh:'围绕营养健康产品配方、剂型、生产、包装与市场决策的实用内容。',ru:'Практические материалы о рецептуре, форме, производстве, упаковке и рынке.'}},
 }
 
 const vite = await createServer({
@@ -47,6 +50,7 @@ try {
   const escape = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const servicePages = serviceSlugs.flatMap((_, index) => serviceLanguages.map(language => ({ index, language, pathname: servicePath(index, language) })))
   const productPages = productFormats.flatMap((_, index) => productLanguages.map(language => ({ index, language, pathname: productPath(index, language) })))
+  const blogPages = blogPosts.flatMap((post,index)=>blogLanguages.map(language=>({post,index,language,pathname:blogPath(post.slug,language)})))
 
   for (const page of pages) {
     const outputPath = path.resolve('dist', page.file)
@@ -132,9 +136,29 @@ try {
     await fs.mkdir(path.dirname(outputPath), { recursive: true })
     await fs.writeFile(outputPath, html)
   }
+  for(const page of blogPages){
+    const title=`${page.post.title[page.language]} | MINGRI HEALTH`
+    const description=page.post.description[page.language]
+    const url=`https://mingrihealth.com${page.pathname}`
+    const alternatives=[...blogLanguages,'x-default'].map(code=>`<link rel="alternate" hreflang="${code==='zh'?'zh-CN':code}" href="https://mingrihealth.com${blogPath(page.post.slug,code==='x-default'?'en':code)}" />`).join('\n')
+    const content=renderToString(React.createElement(SiteRoot,{pathname:page.pathname}))
+    const html=coreTemplates.blog
+      .replace(/<html lang="en">/,`<html lang="${page.language==='zh'?'zh-CN':page.language}">`)
+      .replace(/<title>.*?<\/title>/,`<title>${escape(title)}</title>`)
+      .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*("\s*\/>)/g,(_,before,after)=>before+escape(description)+after)
+      .replace(/(<meta property="og:title" content=")[^"]*("\s*\/>)/,(_,before,after)=>before+escape(title)+after)
+      .replace(/(<link rel="canonical" href=")[^"]*("\s*\/>)/,`$1${url}$2`)
+      .replace(/(<meta property="og:url" content=")[^"]*("\s*\/>)/,`$1${url}$2`)
+      .replace('</head>',`${alternatives}\n</head>`)
+      .replace('Skip to main content',page.language==='zh'?'跳至正文':page.language==='ru'?'Перейти к содержимому':'Skip to main content')
+      .replace('<div id="root"></div>',`<div id="root">${content}</div>`)
+    const outputPath=path.resolve('dist',`${page.pathname.slice(1)}.html`)
+    await fs.mkdir(path.dirname(outputPath),{recursive:true})
+    await fs.writeFile(outputPath,html)
+  }
   const sitemapPath = path.resolve('dist/sitemap.xml')
   const sitemap = await fs.readFile(sitemapPath, 'utf8')
-  await fs.writeFile(sitemapPath, sitemap.replace('</urlset>', `${[...localizedCorePages,...servicePages, ...productPages].map(page => `  <url><loc>https://mingrihealth.com${page.pathname}</loc></url>`).join('\n')}\n</urlset>`))
+  await fs.writeFile(sitemapPath, sitemap.replace('</urlset>', `${[...localizedCorePages,...servicePages, ...productPages,...blogPages].map(page => `  <url><loc>https://mingrihealth.com${page.pathname}</loc></url>`).join('\n')}\n</urlset>`))
   await fs.appendFile(path.resolve('dist/llms.txt'), '\n## Service details (English / 中文 / Русский)\n\n' + servicePages.map(page => {
     const n = page.language === 'zh' ? 0 : page.language === 'ru' ? 2 : 1
     return `- [${entries[page.index].title[n]}](https://mingrihealth.com${page.pathname}): ${entries[page.index].intro[n]}`
@@ -144,6 +168,7 @@ try {
     return `- [${productFormats[page.index].title[n]}](https://mingrihealth.com${page.pathname}): ${productFormats[page.index].description[n]}`
   }).join('\n') + '\n')
   await fs.appendFile(path.resolve('dist/llms.txt'), '\n## Knowledge pages (English / 中文 / Русский)\n\n' + ['faq','industries','quality'].flatMap(name => coreLanguages.map(language => `- [${coreMeta[name].titles[language]}](https://mingrihealth.com${corePath(name,language)}): ${coreMeta[name].descriptions[language]}`)).join('\n') + '\n')
+  await fs.appendFile(path.resolve('dist/llms.txt'),'\n## Journal articles (English / 中文 / Русский)\n\n'+blogPages.map(page=>`- [${page.post.title[page.language]}](https://mingrihealth.com${page.pathname}): ${page.post.description[page.language]}`).join('\n')+'\n')
 } finally {
   await vite.close()
 }

@@ -11,6 +11,7 @@ const moduleSelector = [
   '.format-hero', '.format-planning', '.format-directions', '.format-faq', '.format-related',
   '.not-found-content', '.not-found-links',
   '.knowledge-hero', '.knowledge-section', '.knowledge-cta',
+  '.blog-hero', '.blog-list', '.blog-article', '.blog-related',
 ].join(',')
 
 const itemSelector = [
