@@ -22,6 +22,8 @@ import EntranceMotion from './EntranceMotion'
 import SocialLinks from './SocialLinks'
 import NotFoundPage from './NotFoundPage'
 import KnowledgePage from './KnowledgePage'
+import { BlogArticle, BlogIndex } from './Blog'
+import { matchBlog } from './blogData'
 import { localizedProductCopy } from './i18n'
 import { corePath, matchCorePage } from './coreRoutes'
 
@@ -205,9 +207,10 @@ export function SiteRoot({pathname='/'}){
   const isContactPage=pagePath.endsWith('/contact')||pagePath.endsWith('/contact.html')
   const serviceRoute=matchService(pagePath)
   const productFormatRoute=matchProductFormat(pagePath)
-  const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:['faq','industries','quality'].includes(coreRoute?.page)?<KnowledgePage page={coreRoute.page} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
+  const blogRoute=matchBlog(pagePath)
+  const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:coreRoute?.page==='blog'?<BlogIndex initialLanguage={coreRoute.language}/>:['faq','industries','quality'].includes(coreRoute?.page)?<KnowledgePage page={coreRoute.page} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
   const notFoundLanguage=pagePath.startsWith('/zh/')?'zh':pagePath.startsWith('/ru/')?'ru':'en'
-  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<NotFoundPage language={notFoundLanguage}/>
+  const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:blogRoute?.slug?<BlogArticle index={blogRoute.index} language={blogRoute.language}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<NotFoundPage language={notFoundLanguage}/>
   return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
 }
 

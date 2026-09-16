@@ -15,6 +15,7 @@ export default defineConfig({
         faq: 'faq.html',
         industries: 'industries.html',
         quality: 'quality.html',
+        blog: 'blog.html',
         notFound: '404.html',
       },
       output: {

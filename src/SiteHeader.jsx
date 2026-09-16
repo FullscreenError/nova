@@ -4,15 +4,15 @@ import './SiteHeader.css'
 import { corePath } from './coreRoutes'
 
 const copy={
-  en:{about:'About',services:'Services',products:'Products',contact:'Contact',menu:'Open menu',close:'Close menu',language:'Language'},
-  zh:{about:'关于我们',services:'核心业务',products:'产品剂型',contact:'联系我们',menu:'打开菜单',close:'关闭菜单',language:'语言'},
-  ru:{about:'О компании',services:'Услуги',products:'Продукты',contact:'Контакты',menu:'Открыть меню',close:'Закрыть меню',language:'Язык'},
+  en:{about:'About',services:'Services',products:'Products',blog:'Journal',contact:'Contact',menu:'Open menu',close:'Close menu',language:'Language'},
+  zh:{about:'关于我们',services:'核心业务',products:'产品剂型',blog:'内容中心',contact:'联系我们',menu:'打开菜单',close:'关闭菜单',language:'语言'},
+  ru:{about:'О компании',services:'Услуги',products:'Продукты',blog:'Журнал',contact:'Контакты',menu:'Открыть меню',close:'Закрыть меню',language:'Язык'},
 }
 
 export default function SiteHeader({language='en',onLanguageChange,languageLinks,active=''}){
   const [open,setOpen]=React.useState(false)
   const text=copy[language]||copy.en
-  const links=[['about',corePath('about',language)],['services',corePath('services',language)],['products',corePath('products',language)],['contact',corePath('contact',language)]]
+  const links=[['about',corePath('about',language)],['services',corePath('services',language)],['products',corePath('products',language)],['blog',corePath('blog',language)],['contact',corePath('contact',language)]]
   const locales=['zh','en','ru']
   React.useEffect(()=>{
     if(!open)return
