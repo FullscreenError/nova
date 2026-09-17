@@ -11,7 +11,7 @@ for(const page of ['faq','industries','quality']){
     const file=route==='/'?'dist/index.html':`dist${route}.html`
     const html=await fs.readFile(file,'utf8')
     const url=`https://mingrihealth.com${route}`
-    assert.match(html,/<main class="knowledge-page(?: knowledge-page--faq)?"/)
+    assert.match(html,/<main class="knowledge-page knowledge-page--(?:faq|editorial)"/)
     assert.ok(html.includes(`href="${url}"`),`${route} canonical or language URL`)
     assert.ok(html.includes('hreflang="x-default"'),`${route} x-default`)
     assert.ok(sitemap.includes(`<loc>${url}</loc>`),`${route} sitemap`)
