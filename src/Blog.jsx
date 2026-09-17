@@ -2,7 +2,7 @@ import React from 'react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import SiteHeader from './SiteHeader'
 import { corePath } from './coreRoutes'
-import { blogLanguages, blogPath, blogPosts } from './blogData'
+import { blogLanguages, blogPath, blogPostLanguages, blogPostPath, blogPosts } from './blogData'
 import './Blog.css'
 
 const copy={
@@ -11,16 +11,34 @@ const copy={
   ru:{eyebrow:'ЖУРНАЛ MINGRI HEALTH',title:'Практические материалы о создании продуктов.',intro:'Рекомендации по рецептуре, форме, производству, упаковке и рыночным решениям.',latest:'Новые статьи',back:'Все статьи',by:'Редакция MINGRI HEALTH',updated:'Обновлено',related:'Читайте также',contact:'Обсудить проект'}
 }
 
+const englishLabel={en:'English article',zh:'英文文章',ru:'Статья на английском'}
+
+function renderArticleBlocks(blocks){
+  const groups=[]
+  for(const block of blocks){
+    const last=groups.at(-1)
+    if(block.type!=='paragraph'&&last?.type===block.type)last.items.push(block.text)
+    else groups.push(block.type==='paragraph'?{type:'paragraph',text:block.text}:{type:block.type,items:[block.text]})
+  }
+  return groups.map((group,index)=>group.type==='paragraph'?<p key={index}>{group.text}</p>:React.createElement(group.type==='ordered'?'ol':'ul',{key:index},group.items.map((item,itemIndex)=><li key={itemIndex}>{item}</li>)))
+}
+
+function renderArticleSection(section,index){
+  if(Array.isArray(section))return <section key={section[0]}><span>{String(index+1).padStart(2,'0')}</span><div><h2>{section[0]}</h2><p>{section[1]}</p></div></section>
+  const Heading=section.level===2?'h3':'h2'
+  return <section key={`${section.title}-${index}`} className={section.level===2?'blog-article__subsection':''}><span>{String(index+1).padStart(2,'0')}</span><div><Heading>{section.title}</Heading>{renderArticleBlocks(section.blocks)}</div></section>
+}
+
 const formatDate=(date,language)=>new Intl.DateTimeFormat(language==='zh'?'zh-CN':language==='ru'?'ru-RU':'en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
 const languageLinks=slug=>Object.fromEntries(blogLanguages.map(language=>[language,blogPath(slug,language)]))
 
 export function BlogIndex({initialLanguage='en'}){
   const language=initialLanguage,text=copy[language]
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=language==='zh'?'内容中心 | MINGRI HEALTH':language==='ru'?'Журнал | MINGRI HEALTH':'Journal | MINGRI HEALTH'},[language])
-  const schema={'@context':'https://schema.org','@type':'Blog',name:text.eyebrow,url:`https://mingrihealth.com${blogPath('',language)}`,inLanguage:language==='zh'?'zh-CN':language,publisher:{'@id':'https://mingrihealth.com/#organization'},blogPost:blogPosts.map(post=>({'@type':'BlogPosting',headline:post.title[language],url:`https://mingrihealth.com${blogPath(post.slug,language)}`,datePublished:post.date,dateModified:post.updated}))}
+  const schema={'@context':'https://schema.org','@type':'Blog',name:text.eyebrow,url:`https://mingrihealth.com${blogPath('',language)}`,inLanguage:language==='zh'?'zh-CN':language,publisher:{'@id':'https://mingrihealth.com/#organization'},blogPost:blogPosts.map(post=>({'@type':'BlogPosting',headline:post.title[language]||post.title.en,url:`https://mingrihealth.com${blogPostPath(post,language)}`,datePublished:post.date,dateModified:post.updated}))}
   return <main className="blog-page" id="main-content"><SiteHeader language={language} languageLinks={languageLinks('')} active="blog"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
     <header className="blog-hero shell"><p className="kicker">{text.eyebrow}</p><h1>{text.title}</h1><p>{text.intro}</p></header>
-    <section className="blog-list shell"><div className="section-index">{text.latest}</div>{blogPosts.map((post,index)=><article key={post.slug}><a href={blogPath(post.slug,language)}><span>0{index+1}</span><div><small>{formatDate(post.date,language)} · {post.reading[language]}</small><h2>{post.title[language]}</h2><p>{post.description[language]}</p></div><ArrowUpRight size={22}/></a></article>)}</section>
+    <section className="blog-list shell"><div className="section-index">{text.latest}</div>{blogPosts.map((post,index)=><article key={post.slug}><a href={blogPostPath(post,language)} hrefLang={blogPostLanguages(post).includes(language)?undefined:'en'}><span>{String(index+1).padStart(2,'0')}</span><div><small>{formatDate(post.date,language)} · {post.reading[language]||post.reading.en}{!blogPostLanguages(post).includes(language)&&` · ${englishLabel[language]}`}</small><h2>{post.title[language]||post.title.en}</h2><p>{post.description[language]||post.description.en}</p></div><ArrowUpRight size={22}/></a></article>)}</section>
   </main>
 }
 
@@ -29,11 +47,13 @@ export function BlogArticle({index,language='en'}){
   React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=`${post.title[language]} | MINGRI HEALTH`},[language,post])
   const related=blogPosts.filter((_,itemIndex)=>itemIndex!==index).slice(0,2)
   const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:post.title[language],description:post.description[language],datePublished:post.date,dateModified:post.updated,inLanguage:language==='zh'?'zh-CN':language,author:{'@type':'Organization','@id':'https://mingrihealth.com/#organization',name:'MINGRI HEALTH'},publisher:{'@id':'https://mingrihealth.com/#organization'},mainEntityOfPage:`https://mingrihealth.com${blogPath(post.slug,language)}`}
-  return <main className="blog-page" id="main-content"><SiteHeader language={language} languageLinks={languageLinks(post.slug)} active="blog"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-    <article className="blog-article shell"><a className="blog-back" href={blogPath('',language)}><ArrowLeft size={16}/>{text.back}</a><header><p className="kicker">{text.eyebrow}</p><h1>{post.title[language]}</h1><p>{post.description[language]}</p><div><span>{text.by}</span><time dateTime={post.updated}>{text.updated} {formatDate(post.updated,language)}</time><span>{post.reading[language]}</span></div></header>
-      <div className="blog-article__body">{post.sections[language].map(([title,body],sectionIndex)=><section key={title}><span>0{sectionIndex+1}</span><div><h2>{title}</h2><p>{body}</p></div></section>)}</div>
+  return <main className="blog-page" id="main-content"><SiteHeader language={language} languageLinks={languageLinks(post.slug)} availableLanguages={blogPostLanguages(post)} active="blog"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
+    <article className="blog-article shell"><a className="blog-back" href={blogPath('',language)}><ArrowLeft size={16}/>{text.back}</a><header><p className="kicker">{text.eyebrow}</p><h1>{post.title[language]}</h1><p>{post.description[language]}</p><div><span>{text.by}</span><time dateTime={post.date}>{formatDate(post.date,language)}</time>{post.updated!==post.date&&<time dateTime={post.updated}>{text.updated} {formatDate(post.updated,language)}</time>}<span>{post.reading[language]}</span></div></header>
+      {post.summary?.[language]&&<p className="blog-article__summary"><strong>TL;DR</strong>{post.summary[language]}</p>}
+      {post.editorNote?.[language]&&<p className="blog-article__editor-note">{post.editorNote[language]}</p>}
+      <div className="blog-article__body">{post.sections[language].map(renderArticleSection)}</div>
       <aside className="blog-article__note"><p>{language==='zh'?'本文用于项目规划参考，具体配方、规格、周期和合规要求需按项目确认。':language==='ru'?'Материал предназначен для планирования. Рецептура, спецификация, сроки и требования подтверждаются для проекта.':'This article supports project planning. Formula, specification, timing and compliance requirements are confirmed for each project.'}</p><a href={corePath('contact',language)}>{text.contact}<ArrowUpRight size={17}/></a></aside>
     </article>
-    <section className="blog-related"><div className="shell"><p>{text.related}</p>{related.map(item=><a key={item.slug} href={blogPath(item.slug,language)}>{item.title[language]}<ArrowUpRight size={17}/></a>)}</div></section>
+    <section className="blog-related"><div className="shell"><p>{text.related}</p>{related.map(item=><a key={item.slug} href={blogPostPath(item,language)} hrefLang={blogPostLanguages(item).includes(language)?undefined:'en'}>{item.title[language]||item.title.en}<ArrowUpRight size={17}/></a>)}</div></section>
   </main>
 }

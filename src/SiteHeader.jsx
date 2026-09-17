@@ -9,11 +9,11 @@ const copy={
   ru:{about:'О компании',services:'Услуги',products:'Продукты',blog:'Журнал',contact:'Контакты',menu:'Открыть меню',close:'Закрыть меню',language:'Язык'},
 }
 
-export default function SiteHeader({language='en',onLanguageChange,languageLinks,active=''}){
+export default function SiteHeader({language='en',onLanguageChange,languageLinks,availableLanguages,active=''}){
   const [open,setOpen]=React.useState(false)
   const text=copy[language]||copy.en
   const links=[['about',corePath('about',language)],['services',corePath('services',language)],['products',corePath('products',language)],['blog',corePath('blog',language)],['contact',corePath('contact',language)]]
-  const locales=['zh','en','ru']
+  const locales=availableLanguages||['zh','en','ru']
   React.useEffect(()=>{
     if(!open)return
     const close=event=>event.key==='Escape'&&setOpen(false)

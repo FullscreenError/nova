@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import { blogLanguages, blogPath, blogPosts } from '../src/blogData.js'
+import { blogLanguages, blogPath, blogPostLanguages, blogPosts } from '../src/blogData.js'
 
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8')
 const llms=await fs.readFile('dist/llms.txt','utf8')
@@ -10,6 +10,10 @@ for(const language of blogLanguages){
   assert.match(hubHtml,/<main class="blog-page"/)
   assert.ok(hubHtml.includes('"@type":"Blog"'))
   for(const post of blogPosts){
+    if(!blogPostLanguages(post).includes(language)){
+      assert.ok(hubHtml.includes(`href="${blogPath(post.slug,'en')}"`),`${language} hub links to English original`)
+      continue
+    }
     const route=blogPath(post.slug,language)
     const url=`https://mingrihealth.com${route}`
     const html=await fs.readFile(`dist${route}.html`,'utf8')
@@ -21,4 +25,4 @@ for(const language of blogLanguages){
     assert.ok(llms.includes(url),`${route} llms`)
   }
 }
-console.log('Validated 3 localized blog hubs and 9 localized article pages.')
+console.log(`Validated 3 localized blog hubs and ${blogPosts.reduce((count,post)=>count+blogPostLanguages(post).length,0)} article pages.`)
