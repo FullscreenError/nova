@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 import { serviceSlugs, serviceLanguages, servicePath } from '../src/serviceRoutes.js'
 import { productFormats, productLanguages, productPath } from '../src/productRoutes.js'
 import { coreLanguages, corePath } from '../src/coreRoutes.js'
-import { blogLanguages, blogPath, blogPosts } from '../src/blogData.js'
+import { blogLanguages, blogPath, blogPostLanguages, blogPosts } from '../src/blogData.js'
 
 const pages = [
   { pathname: '/', file: 'index.html' },
@@ -50,7 +50,7 @@ try {
   const escape = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const servicePages = serviceSlugs.flatMap((_, index) => serviceLanguages.map(language => ({ index, language, pathname: servicePath(index, language) })))
   const productPages = productFormats.flatMap((_, index) => productLanguages.map(language => ({ index, language, pathname: productPath(index, language) })))
-  const blogPages = blogPosts.flatMap((post,index)=>blogLanguages.map(language=>({post,index,language,pathname:blogPath(post.slug,language)})))
+  const blogPages = blogPosts.flatMap((post,index)=>blogPostLanguages(post).map(language=>({post,index,language,pathname:blogPath(post.slug,language)})))
 
   for (const page of pages) {
     const outputPath = path.resolve('dist', page.file)
@@ -140,7 +140,7 @@ try {
     const title=`${page.post.title[page.language]} | MINGRI HEALTH`
     const description=page.post.description[page.language]
     const url=`https://mingrihealth.com${page.pathname}`
-    const alternatives=[...blogLanguages,'x-default'].map(code=>`<link rel="alternate" hreflang="${code==='zh'?'zh-CN':code}" href="https://mingrihealth.com${blogPath(page.post.slug,code==='x-default'?'en':code)}" />`).join('\n')
+    const alternatives=[...blogPostLanguages(page.post),'x-default'].map(code=>`<link rel="alternate" hreflang="${code==='zh'?'zh-CN':code}" href="https://mingrihealth.com${blogPath(page.post.slug,code==='x-default'?'en':code)}" />`).join('\n')
     const content=renderToString(React.createElement(SiteRoot,{pathname:page.pathname}))
     const html=coreTemplates.blog
       .replace(/<html lang="en">/,`<html lang="${page.language==='zh'?'zh-CN':page.language}">`)
@@ -168,7 +168,7 @@ try {
     return `- [${productFormats[page.index].title[n]}](https://mingrihealth.com${page.pathname}): ${productFormats[page.index].description[n]}`
   }).join('\n') + '\n')
   await fs.appendFile(path.resolve('dist/llms.txt'), '\n## Knowledge pages (English / 中文 / Русский)\n\n' + ['faq','industries','quality'].flatMap(name => coreLanguages.map(language => `- [${coreMeta[name].titles[language]}](https://mingrihealth.com${corePath(name,language)}): ${coreMeta[name].descriptions[language]}`)).join('\n') + '\n')
-  await fs.appendFile(path.resolve('dist/llms.txt'),'\n## Journal articles (English / 中文 / Русский)\n\n'+blogPages.map(page=>`- [${page.post.title[page.language]}](https://mingrihealth.com${page.pathname}): ${page.post.description[page.language]}`).join('\n')+'\n')
+  await fs.appendFile(path.resolve('dist/llms.txt'),'\n## Journal articles\n\n'+blogPages.map(page=>`- [${page.post.title[page.language]}](https://mingrihealth.com${page.pathname}): ${page.post.description[page.language]}`).join('\n')+'\n')
 } finally {
   await vite.close()
 }

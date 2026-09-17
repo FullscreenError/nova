@@ -1,3 +1,5 @@
+import importedPosts from './blogArticles.json' with { type: 'json' }
+
 export const blogLanguages=['en','zh','ru']
 
 export const blogPosts=[
@@ -31,7 +33,15 @@ export const blogPosts=[
       ru:[['Начните со сценария использования','Для повседневного приема подходят капсулы, таблетки, мармелад или саше. Напитки, порошки и желе создают более заметный ритуал.'],['Проверьте ингредиенты и порцию','Свойства ингредиентов и размер порции влияют на вместимость формы. Техническую осуществимость проверяют до финального дизайна.'],['Учитывайте вкус и текстуру','Формы с заметным вкусом ингредиентов требуют работы со сладостью, кислотностью, маскировкой и текстурой.'],['Свяжите упаковку с каналом','Розница, электронная торговля, поездки и питание предъявляют разные требования к защите, весу и количеству единиц.'],['Сравните весь проект','Не выбирайте форму только по цене единицы. Учитывайте рецептуру, упаковку, испытания, логистику и опыт покупателя.']]
     }
   }
-]
+].concat(importedPosts).sort((a,b)=>b.date.localeCompare(a.date))
+
+export function blogPostLanguages(post){
+  return post.availableLanguages||blogLanguages
+}
+
+export function blogPostPath(post,language='en'){
+  return blogPath(post.slug,blogPostLanguages(post).includes(language)?language:'en')
+}
 
 export function blogPath(slug='',language='en'){
   const prefix=language==='en'?'':`/${language}`
@@ -44,5 +54,5 @@ export function matchBlog(pathname='/'){
   if(!match)return null
   const language=match[1]||'en'
   const index=match[2]?blogPosts.findIndex(post=>post.slug===match[2]):-1
-  return match[2]&&index<0?null:{language,index,slug:match[2]||''}
+  return match[2]&&(index<0||!blogPostLanguages(blogPosts[index]).includes(language))?null:{language,index,slug:match[2]||''}
 }
