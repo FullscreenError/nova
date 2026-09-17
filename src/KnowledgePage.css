@@ -12,3 +12,21 @@
 .knowledge-cta a{display:flex;align-items:center;gap:28px;padding:17px 20px;background:#f1f3ef;color:var(--ink);font-size:13px;white-space:nowrap}.knowledge-page a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 @media(max-width:760px){.knowledge-hero{grid-template-columns:1fr;padding:70px 0 82px}.knowledge-hero .kicker,.knowledge-hero h1,.knowledge-hero>p:last-of-type,.knowledge-hero>small{grid-column:1}.knowledge-hero h1{font-size:48px}.knowledge-section{margin-bottom:90px}.knowledge-section article{grid-template-columns:42px 1fr;gap:12px;padding:28px 0}.knowledge-section article>svg{display:none}.knowledge-related{grid-template-columns:1fr}.knowledge-cta>.shell{align-items:flex-start;flex-direction:column}.knowledge-cta a{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.knowledge-related a{transition:none}}
+
+/* The expanded FAQ is a reading page, with compact question headings. */
+.knowledge-page--faq .knowledge-hero{max-width:1120px;margin:0 auto;grid-template-columns:190px minmax(0,1fr);gap:0 48px;padding-top:72px;padding-bottom:72px}
+.knowledge-page--faq .knowledge-hero h1{max-width:750px;font-size:clamp(34px,2.5vw,46px);line-height:1.12;letter-spacing:-.04em}
+.knowledge-page--faq .knowledge-hero>p:last-of-type{margin-top:18px;font-size:14px;line-height:1.7}
+.knowledge-page--faq .knowledge-hero>small{margin-top:14px}
+.knowledge-page--faq .knowledge-section{max-width:1120px;margin-bottom:100px}
+.knowledge-page--faq .knowledge-section article{grid-template-columns:40px minmax(0,1fr);gap:20px;padding:28px 4px}
+.knowledge-page--faq .knowledge-section h2{max-width:900px;font-size:clamp(20px,1.5vw,26px);font-weight:500;line-height:1.25;letter-spacing:-.025em}
+.knowledge-page--faq .knowledge-section p{max-width:900px;font-size:15px;line-height:1.75;margin-top:12px}
+@media(max-width:760px){
+  .knowledge-page--faq .knowledge-hero{grid-template-columns:1fr;gap:0;padding-top:50px;padding-bottom:52px}
+  .knowledge-page--faq .knowledge-hero h1{font-size:clamp(30px,7vw,38px)}
+  .knowledge-page--faq .knowledge-section{margin-bottom:70px}
+  .knowledge-page--faq .knowledge-section article{grid-template-columns:25px minmax(0,1fr);gap:12px;padding:22px 0}
+  .knowledge-page--faq .knowledge-section h2{font-size:20px}
+  .knowledge-page--faq .knowledge-section p{font-size:14px}
+}
