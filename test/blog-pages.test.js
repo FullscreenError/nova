@@ -20,3 +20,22 @@ test('blog posts have stable localized routes and publish metadata',()=>{
     }
   }
 })
+
+test('new editorial articles preserve their comparison tables',()=>{
+  const slugs=[
+    'choose-right-dosage-form-custom-supplement',
+    'oem-vs-odm-vs-private-label-supplements',
+    'why-supplement-moq-varies',
+  ]
+  for(const slug of slugs){
+    const post=blogPosts.find(item=>item.slug===slug)
+    assert.ok(post,slug)
+    assert.deepEqual(blogPostLanguages(post),['en'])
+    assert.ok(post.summary.en)
+    assert.ok(post.editorNote.en)
+    const tables=post.sections.en.flatMap(section=>section.blocks.filter(block=>block.type==='table'))
+    assert.equal(tables.length,1,slug)
+    assert.ok(tables[0].headers.length>=2)
+    assert.ok(tables[0].rows.length>=3)
+  }
+})

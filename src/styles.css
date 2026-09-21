@@ -141,7 +141,8 @@ html[lang="en"] .about-copy .contact-lines{gap:12px}
 .hero-bg{z-index:0;isolation:isolate}.hero-content,.hero-bottom{z-index:2}
 .hero-map-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(243,242,232,.97) 0%,rgba(243,242,232,.88) 33%,rgba(243,242,232,.24) 58%,rgba(243,242,232,.02) 100%),radial-gradient(circle at 24% 38%,rgba(255,255,255,.64),transparent 38%)}
 .footer-row>div>a{font-size:10px;letter-spacing:.1em;transition:color .25s}.footer-row>div>a:hover{color:#9abdad}
-.contact-social{display:flex;justify-content:flex-end;padding-bottom:20px}
+.contact-lower{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-bottom:20px}.footer-certification-marks{display:flex;align-items:center;gap:12px;min-width:0}.footer-certification-marks img{display:block;width:clamp(54px,4.4vw,76px);height:auto;aspect-ratio:1;object-fit:contain;flex:none}.contact-social{display:flex;justify-content:flex-end}
+@media(max-width:900px){.contact-lower{align-items:flex-start;flex-direction:column;gap:18px}.footer-certification-marks img{width:64px}}
 
 /* Natural research palette — aligned with the photographic hero */
 :root{--green:#526a73;--green-deep:#182126;--moss:#8fc6d1;--sage:#dde3e2;--sage-strong:#cbd2d1;--sand:#e4e7e4;--paper:#f2f3f0;--surface:#fafaf7;--ink:#171a1c;--muted:#687276;--line:rgba(23,30,33,.14);color:var(--ink);background:var(--paper)}
@@ -242,7 +243,7 @@ html[lang="en"] .card-nav-cta,html[lang="ru"] .card-nav-cta{font-size:11px}
   .contact h2{font-size:clamp(38px,11vw,48px);line-height:1}
   .contact-note{margin-top:24px;font-size:14px;line-height:1.65}
   .contact-button{width:100%;justify-content:space-between;gap:18px;margin-top:34px;padding:18px}
-  .contact-social{justify-content:flex-start;padding-bottom:14px}
+  .contact-lower{gap:20px;padding-bottom:14px}.footer-certification-marks{display:grid;grid-template-columns:repeat(3,64px);gap:8px 14px}.contact-social{justify-content:flex-start}
   .footer-row{min-height:0;grid-template-columns:1fr;gap:22px;padding:28px 0 calc(28px + env(safe-area-inset-bottom))}
 }
 
