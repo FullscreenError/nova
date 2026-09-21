@@ -1,0 +1,14 @@
+.dose-object{width:230px;height:310px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-6deg);border-radius:12px;background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(222,229,229,.76));box-shadow:34px 42px 60px rgba(39,55,62,.18),inset -12px 0 24px rgba(82,106,115,.07)}
+.dose-object b{font-size:17px;letter-spacing:.16em;color:#526a73}
+.dose-object small{font-size:10px;letter-spacing:.18em;margin-top:9px}
+.dose-object:before{content:attr(data-mark);position:absolute;top:24px;font-size:10px;letter-spacing:.18em}
+.dose-tablet{height:190px;border-radius:50% 50% 15px 15px;transform:rotate(6deg)}
+.dose-drink{width:150px;height:340px;border-radius:20px 20px 36px 36px}
+.dose-gummy{width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(207,220,222,.76))}
+.dose-softgel{width:270px;height:155px;border-radius:50%;background:linear-gradient(120deg,rgba(221,229,229,.94),rgba(143,166,173,.68))}
+.dose-capsule{width:280px;height:125px;border-radius:80px;background:linear-gradient(90deg,rgba(255,255,255,.95) 0 50%,rgba(143,172,180,.8) 50%)}
+.dose-paste{width:260px;height:230px;border-radius:14px 14px 70px 70px}
+.dose-bar{width:330px;height:105px;border-radius:8px;transform:rotate(-8deg)}
+.dose-jelly{width:245px;height:220px;border-radius:18px 18px 90px 90px}
+.dose-tea{width:230px;height:275px;border-radius:4px;transform:rotate(5deg)}
+@media(max-width:800px){.dose-object{transform:scale(.8) rotate(-5deg)}}

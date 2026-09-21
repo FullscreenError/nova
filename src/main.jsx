@@ -6,7 +6,7 @@ import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { ArrowDownRight, ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
 import './styles.css'
-import './ScrollStack.css'
+import './DoseObjects.css'
 import CardNav from './CardNav'
 import BorderGlow from './BorderGlow'
 import AccordionGallery from './AccordionGallery'
@@ -70,6 +70,17 @@ const qualityData = [
   [['过程控制','Process control','Контроль процесса'],['围绕配方、工艺、环境与批次执行过程管理。','Control formulas, processes, production conditions and batches.','Контролируем рецептуру, процесс, условия производства и партии.']],
   [['检测与留样','Testing and retention','Испытания и образцы'],['按产品和市场要求安排检测、记录与留样。','Plan testing, records and retained samples for each product and market.','Проводим испытания, ведем записи и храним образцы по требованиям рынка.']],
   [['批次追溯','Batch traceability','Прослеживаемость партий'],['让原料、生产、检验与交付信息保持可追溯。','Keep ingredients, production, inspection and delivery records traceable.','Обеспечиваем прослеживаемость сырья, производства, контроля и поставки.']],
+]
+
+const certificationData = [
+  [['NSF/ANSI 455-2 GMP','NSF/ANSI 455-2 GMP','NSF/ANSI 455-2 GMP'],['生产质量管理体系及国际市场项目支持。','Quality-management framework and support for international-market projects.','Система управления качеством и поддержка проектов для международных рынков.']],
+  [['ISO 22000 / HACCP','ISO 22000 / HACCP','ISO 22000 / HACCP'],['食品安全管理与危害分析关键控制点体系。','Food-safety management and hazard-analysis critical control systems.','Управление безопасностью пищевой продукции и система HACCP.']],
+  [['BRCGS 食品安全','BRCGS Food Safety','BRCGS Food Safety'],['面向国际零售及供应链审核要求的食品安全体系。','Food-safety framework for international retail and supply-chain requirements.','Система безопасности пищевой продукции для международной розницы и цепочек поставок.']],
+  [['Halal（全列型）','Halal — full product range','Halal — полный ассортимент'],['面向中东、东南亚等市场的清真体系支持。','Halal-system support for markets including the Middle East and Southeast Asia.','Поддержка системы Halal для рынков Ближнего Востока и Юго-Восточной Азии.']],
+  [['FDA 注册','FDA registration','Регистрация FDA'],['面向美国市场项目的注册与合规资料支持。','Registration and compliance-document support for US-market projects.','Регистрация и документационное сопровождение проектов для рынка США.']],
+  [['欧盟食品安全标准','EU food-safety standards','Стандарты безопасности ЕС'],['围绕欧盟市场要求开展产品与出口合规协同。','Product and export-compliance coordination for EU-market requirements.','Сопровождение продукции и экспортного соответствия требованиям рынка ЕС.']],
+  [['FSSC 22000','FSSC 22000','FSSC 22000'],['国际食品安全管理体系与持续审核支持。','International food-safety management and ongoing audit support.','Международная система управления безопасностью пищевой продукции и регулярные аудиты.']],
+  [['全链路追溯体系','Full-chain traceability','Сквозная прослеживаемость'],['原料、批次、检测、供应链与项目资料协同追溯。','Coordinated traceability across ingredients, batches, testing, supply chain and project records.','Прослеживаемость сырья, партий, испытаний, цепочки поставок и проектной документации.']],
 ]
 
 const proofData = [
@@ -160,7 +171,7 @@ export function App({initialLanguage='en'}){
     <section className="quality section" id="quality"><div className="shell">
       <div className="section-index">05 / QUALITY SYSTEM</div>
       <div className="quality-layout"><div><p className="kicker">{t('质量体系','Quality system','Система качества')}</p><h2>{t('信赖不是一句口号，','Trust needs evidence,','Доверие требует доказательств,')}<br/><span>{t('而是可追溯的过程。','but a traceable process.','а процесс — прослеживаемости.')}</span></h2><p className="quality-intro">{t('质量信息建立在生产记录、检测结果与有效认证之上。具体认证范围和有效状态，以对应证书原件及最新审核结果为准。','Quality is supported by production records, testing and valid certifications. Certification scope and status are subject to the original documents and latest audits.','Качество подтверждается производственными записями, испытаниями и действующими сертификатами. Область и статус сертификации определяются оригиналами документов.')}</p></div><div className="quality-list">{qualityData.map(([title,text],i)=><article key={title[1]}><span>Q{i+1}</span><div><h3>{t(...title)}</h3><p>{t(...text)}</p></div><Check size={18}/></article>)}</div></div>
-      <div className="certificate-wall"><div className="certificate-wall-head"><div><span>QUALIFICATIONS / CERTIFICATIONS</span><h3>{t('资质与认证','Qualifications & certifications','Квалификация и сертификаты')}</h3></div><p>{t('以真实资质、检测资料与持续审核，为产品合作建立清晰的信任基础。','Real qualifications, testing records and ongoing audits form a clear foundation for cooperation.','Реальные документы, испытания и регулярные аудиты создают основу доверия.')}</p></div><figure><img src="/certificate-wall.webp" alt={t('公司资质认证与荣誉证书展示墙','Company qualification, certification and honor wall','Стена сертификатов, квалификаций и наград компании')} width="1586" height="992" loading="lazy" decoding="async"/><figcaption>{t('认证范围、证书编号及有效期限以证书原件为准。','Certification scope, certificate numbers and validity are subject to the original documents.','Область сертификации, номера и сроки действия определяются оригиналами документов.')}</figcaption></figure></div>
+      <div className="certificate-wall"><div className="certificate-wall-head"><div><span>QUALIFICATIONS / CERTIFICATIONS</span><h3>{t('资质与认证','Qualifications & certifications','Квалификация и сертификаты')}</h3></div><p>{t('以真实资质、检测资料与持续审核，为产品合作建立清晰的信任基础。','Real qualifications, testing records and ongoing audits form a clear foundation for cooperation.','Реальные документы, испытания и регулярные аудиты создают основу доверия.')}</p></div><figure><img src="/certificate-wall.webp" alt={t('公司资质认证与荣誉证书展示墙','Company qualification, certification and honor wall','Стена сертификатов, квалификаций и наград компании')} width="1586" height="992" loading="lazy" decoding="async"/><figcaption>{t('认证范围、证书编号及有效期限以证书原件为准。','Certification scope, certificate numbers and validity are subject to the original documents.','Область сертификации, номера и сроки действия определяются оригиналами документов.')}</figcaption></figure><div className="certification-grid" aria-label={t('全球合规与认证体系','Global compliance and certification','Глобальное соответствие и сертификация')}>{certificationData.map(([title,description],index)=><article key={title[1]}><span>{String(index+1).padStart(2,'0')}</span><h4>{t(...title)}</h4><p>{t(...description)}</p></article>)}</div></div>
     </div></section>
 
     <section className="brand-trade section shell">

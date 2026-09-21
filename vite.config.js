@@ -22,7 +22,7 @@ export default defineConfig({
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined
           if (id.includes('react') || id.includes('scheduler')) return 'vendor-react'
-          if (id.includes('gsap') || id.includes('lenis')) return 'vendor-motion'
+          if (id.includes('gsap')) return 'vendor-motion'
           if (id.includes('lucide-react') || id.includes('@phosphor-icons')) return 'vendor-icons'
           return 'vendor'
         },
