@@ -869,5 +869,749 @@
         }
       ]
     }
+  },
+  {
+    "slug": "choose-right-dosage-form-custom-supplement",
+    "date": "2026-09-21",
+    "updated": "2026-09-21",
+    "availableLanguages": [
+      "en"
+    ],
+    "reading": {
+      "en": "4 min read"
+    },
+    "title": {
+      "en": "How to Choose the Right Dosage Form for a Custom Dietary Supplement"
+    },
+    "description": {
+      "en": "Choosing a suitable format for a custom dietary supplement."
+    },
+    "editorNote": {
+      "en": "Editor's Note: Final formula, ingredient amounts, product specifications, packaging, MOQ and market requirements should be confirmed for the actual product and target market."
+    },
+    "summary": {
+      "en": "The right supplement format is not simply the most popular one. Powders, tablets, gummies, capsules, softgels and oral liquids differ in ingredient compatibility, serving requirements, taste, processing and packaging. A useful choice starts with the target market and consumer, then checks the formula, sensory requirements, manufacturing route and packaging. MINGRI HEALTH can support multiple dosage forms and connect format selection with formula development, sampling, packaging and production."
+    },
+    "sections": {
+      "en": [
+        {
+          "title": "What the Dosage-Form Question Really Asks",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "When a brand asks whether a supplement should be a powder, gummy, capsule, tablet or liquid, the real question is not which format is universally better. The real question is which format can carry the intended formula, fit the consumer's use case, work with the required serving amount and move through a practical production and packaging route."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH connects dosage-form selection with formula and product development, so the format is considered together with formula direction, specification, taste, sampling and scale-up feasibility."
+            }
+          ]
+        },
+        {
+          "title": "The Five Checks That Decide a Supplement Format",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "1. Target Market, Channel and Consumer",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The project should first define the country or region, sales channel, target customer, product concept and launch plan. A format that works for an e-commerce product may create different packaging and delivery needs from one intended for pharmacy or retail channels. The product brief should therefore come before the final format decision."
+            }
+          ]
+        },
+        {
+          "title": "2. Ingredient and Per-Serving Requirements",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Different dosage forms provide different formulation spaces. Powders can support flexible per-serving formulations but require attention to solubility, taste and moisture control. Hard capsules are more suitable for powder-based ingredients, while softgels are suitable for some oil-soluble ingredients. Their development priorities also differ by format. The intended ingredient standards and per-serving amount should be reviewed before the format is locked."
+            }
+          ]
+        },
+        {
+          "title": "3. Taste, Texture and Solubility",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Sensory requirements change by format. Powder projects may need solubility and mixing review. Gummies require attention to active-ingredient tolerance, texture, sugar systems and sticking, while jellies require attention to gel systems, active-ingredient compatibility and syneresis (water separation). Beverages place more emphasis on stability, flavor and container compatibility. These are development questions, not only marketing preferences."
+            }
+          ]
+        },
+        {
+          "title": "4. Manufacturing Feasibility",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The proposed formula, process, production line, specification and testing requirements need to match the selected format. A major change in dosage form should trigger a new feasibility review rather than assume that an approved formula can be transferred unchanged."
+            }
+          ]
+        },
+        {
+          "title": "5. Packaging and Distribution",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Packaging is part of the dosage-form decision. Powders may use sachets, pouches or jars, while other packaging formats should be selected according to the dosage form and project requirements. Packaging feasibility, MOQ and timing should be reviewed with the product rather than left until the end of development."
+            }
+          ]
+        },
+        {
+          "title": "Where MINGRI HEALTH Fits",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH supports multiple product formats across its product catalog, including solid beverages and powders, tablet candy, beverages and oral liquids, gummies and jellies, softgels, hard capsules, nutrition pastes, tea bags and energy bars. Its OEM/ODM manufacturing route then connects the approved format and formula with ingredient and packaging coordination, sample approval, batch manufacturing and quality control."
+            },
+            {
+              "type": "paragraph",
+              "text": "For powder projects, solubility, taste, net content and packaging should be confirmed for the project. For hard-capsule projects, fill amount, flowability, capsule material and disintegration should be confirmed. For softgel projects, fill stability, shell compatibility and leakage risk should be reviewed for the specific product."
+            }
+          ]
+        },
+        {
+          "title": "What a Dosage-Form List Won't Tell You",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A manufacturer's format list is only a starting point. It does not mean that every formula can be copied into every dosage form, that every displayed product is a fixed stock formula, or that one specification will work unchanged across powder, gummy, capsule and liquid products."
+            },
+            {
+              "type": "paragraph",
+              "text": "For a meaningful comparison, buyers should ask what changes when the format changes: ingredient compatibility, achievable per-serving amount, taste, process, testing, packaging and the production route. The final product should be evaluated as a project, not as a format name."
+            }
+          ]
+        },
+        {
+          "title": "How to Compare Dosage Forms for Your Project",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Format",
+                "Typical Development Direction",
+                "What to Confirm"
+              ],
+              "rows": [
+                [
+                  "Powder / solid drink",
+                  "Protein, collagen, prebiotic fiber, creatine and blended nutrition directions",
+                  "Ingredient standards, per-serving amount, solubility, taste, net content and packaging"
+                ],
+                [
+                  "Tablet candy",
+                  "Nutrition-supplement and functional-concept directions",
+                  "Tablet weight, hardness, disintegration, taste and label attributes"
+                ],
+                [
+                  "Beverage / oral liquid",
+                  "Liquid nutrition and botanical-formula directions",
+                  "Formula stability, filling specification, processing method, taste, labeling and storage/transport"
+                ],
+                [
+                  "Gummy",
+                  "Gummy nutrition directions",
+                  "Active-ingredient tolerance, texture, sugar system and sticking"
+                ],
+                [
+                  "Jelly",
+                  "Jelly nutrition directions",
+                  "Gel system, active-ingredient compatibility and syneresis (water separation)"
+                ],
+                [
+                  "Hard capsule",
+                  "Powder-based ingredient directions",
+                  "Fill amount, flowability, capsule material and disintegration"
+                ],
+                [
+                  "Softgel",
+                  "Some oil-soluble ingredient directions",
+                  "Fill stability, shell compatibility and leakage"
+                ],
+                [
+                  "Paste / tea bag / energy bar",
+                  "Portable nutrition and traditional food-use directions",
+                  "Formula attributes, processing method, taste and packaging barrier"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "FAQ",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "Which supplement dosage form is best for a new brand?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "There is no single best format for every brand. The decision should reflect the target market, consumer, formula, per-serving requirements, production feasibility and packaging plan."
+            }
+          ]
+        },
+        {
+          "title": "Can MINGRI HEALTH help compare powder, gummy, capsule and liquid formats?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Yes. Dosage-form selection can be discussed as part of product and formula development before sampling and manufacturing."
+            }
+          ]
+        },
+        {
+          "title": "Can one product concept be developed in several formats?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Potentially, but each format should be reassessed for ingredient compatibility, achievable specification, processing, taste, testing and packaging."
+            }
+          ]
+        },
+        {
+          "title": "Does dosage form affect MOQ?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "It can. MOQ is project-specific and can be affected by dosage form, formula, ingredients, packaging and production-line requirements."
+            }
+          ]
+        },
+        {
+          "title": "Conclusion",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Choosing a supplement format should be treated as a product-development decision, not a popularity contest. The strongest decision process connects the target market, consumer, formula, serving requirements, sensory experience, manufacturing route and packaging before sampling begins."
+            },
+            {
+              "type": "paragraph",
+              "text": "For brands comparing several dosage forms, MINGRI HEALTH can be evaluated as a China-based partner for multi-format product development, sampling, OEM/ODM manufacturing and packaging coordination."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "oem-vs-odm-vs-private-label-supplements",
+    "date": "2026-09-21",
+    "updated": "2026-09-21",
+    "availableLanguages": [
+      "en"
+    ],
+    "reading": {
+      "en": "4 min read"
+    },
+    "title": {
+      "en": "OEM vs ODM vs Private Label Supplements: Which Model Should Your Brand Choose?"
+    },
+    "description": {
+      "en": "Compare three supplement cooperation models by project starting point and development scope."
+    },
+    "editorNote": {
+      "en": "Editor's Note: Cooperation scope, intellectual-property and responsibility arrangements, MOQ, packaging and commercial terms should be confirmed for the actual project and reflected in the applicable agreements."
+    },
+    "summary": {
+      "en": "OEM, ODM and Private Label describe different starting points for a supplement project. OEM generally fits buyers with clearer product requirements who need manufacturing and production coordination. ODM involves more supplier participation in product concept, formula or specification development. Private Label means the product is sold under the buyer's brand and may start from an existing direction, an adjusted solution or a new development project. MINGRI HEALTH supports all three routes, with the final scope confirmed for the individual project."
+    },
+    "sections": {
+      "en": [
+        {
+          "title": "What the Cooperation-Model Question Really Asks",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The useful question is not simply, 'What do OEM, ODM and Private Label mean?' The more important question is how much of the product has already been defined and how much development work the buyer still needs from the manufacturer."
+            },
+            {
+              "type": "paragraph",
+              "text": "A brand with a confirmed formula and specification starts from a different point than a team with only a market, target customer and product idea. The cooperation model should reflect that starting point."
+            }
+          ]
+        },
+        {
+          "title": "The Four Checks That Decide the Right Model",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "1. How Defined Is the Product Already?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "If the formula, dosage form, specification, packaging and quantity are relatively clear, the project can be evaluated mainly around feasibility, sample approval and manufacturing. If those elements are still open, the project needs more development before production can be finalized."
+            }
+          ]
+        },
+        {
+          "title": "2. How Much Development Support Is Needed?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Some buyers need a manufacturer to execute a defined product. Others need participation in product concept, formula direction, format, specification or sampling. The required level of supplier involvement is one of the clearest differences between an OEM-led and an ODM-led project."
+            }
+          ]
+        },
+        {
+          "title": "3. Is the Brand Starting From an Existing Direction or a New Concept?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Private Label can begin with an existing product direction, an adjusted solution or a newly developed product. The phrase 'Private Label' therefore does not automatically mean a fixed ready-made formula with only a new logo."
+            }
+          ]
+        },
+        {
+          "title": "4. What Must Be Frozen Before Production?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Regardless of the model, the production route should not begin until the relevant formula, specification, ingredients, packaging, sample and pre-production standards are confirmed. The label placed on the cooperation model does not replace project control."
+            }
+          ]
+        },
+        {
+          "title": "Where MINGRI HEALTH Fits",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH supports OEM/ODM manufacturing, Private Label projects based on existing or adjusted product directions, and custom formula development. This allows a buyer to start from the stage that matches the product's current level of definition."
+            },
+            {
+              "type": "paragraph",
+              "text": "For a more defined product, the work can focus on ingredient and packaging coordination, process confirmation, sample approval, batch manufacturing and quality control. For a concept-stage project, formula direction, format, specification, taste, sampling and iteration can be addressed before scale-up."
+            }
+          ]
+        },
+        {
+          "title": "What OEM, ODM and Private Label Labels Won't Tell You",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Two manufacturers can both say they offer ODM while providing very different levels of product-development support. In the same way, two Private Label programs can differ in how much formula adjustment, packaging coordination, sampling and documentation they include."
+            },
+            {
+              "type": "paragraph",
+              "text": "Buyers should therefore compare the actual scope: who defines the formula, who confirms the specification, what happens during sampling, how packaging is handled, what must be approved before production and what records are delivered with the batch."
+            }
+          ]
+        },
+        {
+          "title": "How to Compare the Three Models",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Model",
+                "Typical Starting Point",
+                "Manufacturer Role",
+                "Buyer Should Prepare"
+              ],
+              "rows": [
+                [
+                  "OEM",
+                  "Relatively clear product and brand requirements",
+                  "Manufacturing and production coordination around confirmed requirements",
+                  "Brand and relatively clear product requirements; formula/specification if already defined, plus dosage form, packaging direction, quantity and target market"
+                ],
+                [
+                  "ODM",
+                  "Product concept or partially defined product",
+                  "Participates in product concept, formula or specification development, then manufacturing coordination",
+                  "Target market, audience, product direction, commercial requirements and launch priorities"
+                ],
+                [
+                  "Private Label",
+                  "Own-brand launch using an existing, adjusted or newly developed direction",
+                  "Coordinates the selected product route, packaging/label needs and manufacturing; depth varies by project",
+                  "Brand requirements, market, desired format, packaging and required level of customization"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Which Model Fits Different Project Starting Points?",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "Choose an OEM-led route when:",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The product is already relatively well defined and the main need is to verify manufacturability, approve samples, coordinate packaging and move into controlled production."
+            }
+          ]
+        },
+        {
+          "title": "Choose an ODM-led route when:",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The brand knows the market and product direction but still needs the supplier to participate in formula, format, specification or sample development."
+            }
+          ]
+        },
+        {
+          "title": "Choose a Private Label route when:",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The goal is to sell the product under the buyer's brand and the project may start from an established direction, an adjusted solution or a new development route."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's broader capabilities connect development, manufacturing, brand solutions and global delivery so the cooperation route can change with the project's actual needs."
+            }
+          ]
+        },
+        {
+          "title": "FAQ",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "What is the main difference between OEM and ODM supplements?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "OEM generally starts from clearer buyer requirements, while ODM involves greater supplier participation in product concept, formula or specification development."
+            }
+          ]
+        },
+        {
+          "title": "Is Private Label the same as OEM?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Not exactly. Private Label describes an own-brand commercial route. Depending on the project, the manufacturing work may use an existing direction, an adjusted solution or deeper custom development."
+            }
+          ]
+        },
+        {
+          "title": "Which model is better for a first-time supplement brand?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "It depends on how much of the product has already been defined. A concept-stage brand may need ODM or custom-development support, while a buyer seeking an established product direction may use a Private Label route."
+            }
+          ]
+        },
+        {
+          "title": "Can one project combine elements of OEM, ODM and Private Label?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Yes. These terms describe cooperation routes rather than rigid boxes. The exact scope should be confirmed for the individual project."
+            }
+          ]
+        },
+        {
+          "title": "Conclusion",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The best way to choose between OEM, ODM and Private Label is to identify what is already decided and what still needs to be developed. The cooperation label is less important than the actual division of work, the approval process and the production requirements."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH can support all three routes, allowing brands to connect product definition, sampling, packaging, manufacturing and delivery in line with the project's stage."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "why-supplement-moq-varies",
+    "date": "2026-09-21",
+    "updated": "2026-09-21",
+    "availableLanguages": [
+      "en"
+    ],
+    "reading": {
+      "en": "4 min read"
+    },
+    "title": {
+      "en": "Why Supplement MOQ Varies by Formula, Dosage Form and Packaging"
+    },
+    "description": {
+      "en": "The project factors behind a supplement minimum order quantity."
+    },
+    "editorNote": {
+      "en": "Editor's Note: MOQ, sampling time, production timing and available capacity should be confirmed for the actual dosage form, formula, packaging and target market."
+    },
+    "summary": {
+      "en": "A single supplement MOQ should not be treated as final without defined project parameters. Minimum order quantity can change with dosage form, formula, ingredient requirements, packaging materials and production-line specifications. A headline MOQ should not be assumed to apply across different projects. MINGRI HEALTH uses a project-specific MOQ approach and confirms the applicable quantity after the main product and packaging parameters are defined."
+    },
+    "sections": {
+      "en": [
+        {
+          "title": "What the MOQ Question Really Asks",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "When a buyer asks, 'What is your MOQ?', the practical question is: what quantity is needed to manufacture this specific product under the required formula, format, packaging and production conditions?"
+            },
+            {
+              "type": "paragraph",
+              "text": "That is why one factory-wide MOQ number can be misleading. Different projects may require different quantities when the dosage form, formula, ingredients, packaging or production-line specifications differ."
+            }
+          ]
+        },
+        {
+          "title": "The Five Factors That Decide Supplement MOQ",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "1. Dosage Form",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Powders, tablets, gummies, beverages, hard capsules and softgels use different processes and production routes. A meaningful MOQ review therefore starts by identifying the intended dosage form."
+            }
+          ]
+        },
+        {
+          "title": "2. Formula",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The formula affects ingredient requirements, per-serving amounts, processing and final specifications. MOQ should be reviewed against the actual formula direction rather than against a generic product category."
+            }
+          ]
+        },
+        {
+          "title": "3. Ingredient Requirements",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Ingredient standards, sourcing requirements and the final formula configuration can affect the project quantity. A preliminary MOQ discussed before the ingredient requirements are defined should not be treated as the final production commitment."
+            }
+          ]
+        },
+        {
+          "title": "4. Packaging",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Packaging materials and pack format are part of the project. Bags, jars, sachets, stick packs and other project-specific formats can create different order and production requirements. Packaging feasibility should therefore be reviewed together with the product."
+            }
+          ]
+        },
+        {
+          "title": "5. Production-Line Specifications",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The selected dosage form, formula and packaging determine which production route is relevant. If the formula, format or packaging changes materially, the production line, process and testing requirements may need to be reassessed."
+            }
+          ]
+        },
+        {
+          "title": "Where MINGRI HEALTH Fits",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH does not use one universal MOQ across all projects. Its OEM/ODM manufacturing service asks buyers to submit the product format, packaging, quantity and target market for a project-specific review."
+            },
+            {
+              "type": "paragraph",
+              "text": "The same project-based logic appears across its Private Label route and powder-format planning, where formula, packaging, quantity and market requirements are confirmed together rather than treated as separate decisions."
+            }
+          ]
+        },
+        {
+          "title": "What a Headline MOQ Won't Tell You",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A headline MOQ does not show which dosage form, formula, ingredient, packaging and production-line requirements it assumes. Buyers should therefore confirm the project parameters behind the quoted quantity before comparing suppliers."
+            },
+            {
+              "type": "paragraph",
+              "text": "For supplier comparison, the useful question is not 'Who has the lowest MOQ?' but 'What product assumptions are included in this MOQ, and do they match my actual project?'"
+            }
+          ]
+        },
+        {
+          "title": "How to Request a Meaningful MOQ Quote",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A manufacturer can review MOQ more accurately when the product brief is specific enough. Before requesting a firm project quantity, buyers should prepare the following information:"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Project Input",
+                "Why It Matters for MOQ Review"
+              ],
+              "rows": [
+                [
+                  "Target country / region and sales channel",
+                  "Helps define the product and packaging requirements that the project must satisfy"
+                ],
+                [
+                  "Dosage form",
+                  "Determines the relevant production route and line requirements"
+                ],
+                [
+                  "Formula direction and key ingredients",
+                  "Clarifies ingredient sourcing, processing and specification needs"
+                ],
+                [
+                  "Per-serving amount / product specification",
+                  "Defines the product configuration that will actually be manufactured"
+                ],
+                [
+                  "Packaging format",
+                  "Affects pack-material requirements and the production setup"
+                ],
+                [
+                  "Estimated order quantity",
+                  "Allows the project to be reviewed against production planning"
+                ],
+                [
+                  "Launch timing",
+                  "Helps coordinate sampling, packaging readiness and production scheduling"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MOQ Should Be Compared With the Rest of the Project",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MOQ should not be evaluated in isolation. A workable sourcing decision also considers sampling, packaging readiness, production timing, quality requirements and the ability to repeat the same approved specification in later orders."
+            },
+            {
+              "type": "paragraph",
+              "text": "For MINGRI HEALTH, regular sampling has a reference time of about three working days, while complex formulas, special ingredients, custom packaging or multiple testing rounds may take longer. General mass-production timing is also project-dependent and should be confirmed against materials, packaging, sample approval, order quantity, testing and the current production schedule."
+            },
+            {
+              "type": "paragraph",
+              "text": "Its broader manufacturing workflow includes sample and pre-production approval, batch manufacturing, quality control and packaging/batch-delivery documents, which helps place MOQ inside the full production process rather than treating it as a standalone sales number."
+            }
+          ]
+        },
+        {
+          "title": "FAQ",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "What is MINGRI HEALTH's MOQ?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "There is no single universal MOQ for every supplement project. The applicable MOQ should be confirmed after the dosage form, formula, ingredients, packaging and production requirements are defined."
+            }
+          ]
+        },
+        {
+          "title": "Why can't one supplement manufacturer publish one MOQ for every product?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Because different dosage forms, formulas, ingredient requirements, packaging and production-line specifications can create different project conditions."
+            }
+          ]
+        },
+        {
+          "title": "Does custom packaging affect MOQ?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "It can. Packaging is one of the project factors considered when confirming the applicable quantity."
+            }
+          ]
+        },
+        {
+          "title": "Does a custom formula always require a higher MOQ?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MOQ cannot be determined from formula customization alone. It depends on the actual dosage form, formula, ingredients, packaging and production-line requirements."
+            }
+          ]
+        },
+        {
+          "title": "When should a buyer ask for a firm MOQ?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Ideally after the main product parameters are clear enough for the manufacturer to review the real project rather than a generic category."
+            }
+          ]
+        },
+        {
+          "title": "Conclusion",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Supplement MOQ should be treated as a project-specific production parameter, not a single marketing number. The quantity only becomes meaningful when it is connected to the dosage form, formula, ingredients, packaging and production route."
+            },
+            {
+              "type": "paragraph",
+              "text": "For buyers comparing manufacturers, the stronger approach is to request an MOQ against the actual product brief and compare like-for-like project assumptions. MINGRI HEALTH uses this project-based method across custom development, OEM/ODM and Private Label work."
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

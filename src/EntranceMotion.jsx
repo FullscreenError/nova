@@ -26,6 +26,7 @@ const cardMotionSelector = [
   '.product-grid .product-tile',
   '.catalog-list > .catalog-format',
   '.real-products-grid > .real-product-card',
+  '.certification-grid > article',
 ].join(',')
 
 export default function EntranceMotion() {
@@ -69,11 +70,14 @@ export default function EntranceMotion() {
       cards.forEach(card => {
         if (cardObserved.has(card)) return
         cardObserved.add(card)
-        const group = card.closest('.advantage-accordion, .product-grid, .catalog-list, .real-products-grid')
-        const siblings = group ? [...group.querySelectorAll(cardMotionSelector)].filter(item => item.closest('.advantage-accordion, .product-grid, .catalog-list, .real-products-grid') === group) : [card]
+        const group = card.closest('.advantage-accordion, .product-grid, .catalog-list, .real-products-grid, .certification-grid')
+        const siblings = group ? [...group.querySelectorAll(cardMotionSelector)].filter(item => item.closest('.advantage-accordion, .product-grid, .catalog-list, .real-products-grid, .certification-grid') === group) : [card]
         const index = Math.max(0, siblings.indexOf(card))
         const isCatalogCard = card.matches('.catalog-format, .real-product-card')
-        card.dataset.cardMotion = isCatalogCard
+        const isCertificationCard = card.matches('.certification-grid > article')
+        card.dataset.cardMotion = isCertificationCard
+          ? index % 4 < 2 ? 'from-left' : 'from-right'
+          : isCatalogCard
           ? 'from-bottom'
           : index % 2 === 0
             ? 'from-left'

@@ -17,10 +17,15 @@ function renderArticleBlocks(blocks){
   const groups=[]
   for(const block of blocks){
     const last=groups.at(-1)
-    if(block.type!=='paragraph'&&last?.type===block.type)last.items.push(block.text)
+    if(block.type==='table')groups.push(block)
+    else if(block.type!=='paragraph'&&last?.type===block.type)last.items.push(block.text)
     else groups.push(block.type==='paragraph'?{type:'paragraph',text:block.text}:{type:block.type,items:[block.text]})
   }
-  return groups.map((group,index)=>group.type==='paragraph'?<p key={index}>{group.text}</p>:React.createElement(group.type==='ordered'?'ol':'ul',{key:index},group.items.map((item,itemIndex)=><li key={itemIndex}>{item}</li>)))
+  return groups.map((group,index)=>{
+    if(group.type==='paragraph')return <p key={index}>{group.text}</p>
+    if(group.type==='table')return <div className="blog-article__table-scroll" key={index} role="region" aria-label="Article comparison table" tabIndex={0}><table><thead><tr>{group.headers.map((header,i)=><th key={i} scope="col">{header}</th>)}</tr></thead><tbody>{group.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=><td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>
+    return React.createElement(group.type==='ordered'?'ol':'ul',{key:index},group.items.map((item,itemIndex)=><li key={itemIndex}>{item}</li>))
+  })
 }
 
 function renderArticleSection(section,index){
