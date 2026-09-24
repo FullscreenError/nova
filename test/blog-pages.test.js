@@ -26,6 +26,8 @@ test('new editorial articles preserve their comparison tables',()=>{
     'choose-right-dosage-form-custom-supplement',
     'oem-vs-odm-vs-private-label-supplements',
     'why-supplement-moq-varies',
+    'supplement-sample-review-before-mass-production',
+    'quality-documents-supplement-buyers-should-request',
   ]
   for(const slug of slugs){
     const post=blogPosts.find(item=>item.slug===slug)
@@ -37,5 +39,21 @@ test('new editorial articles preserve their comparison tables',()=>{
     assert.equal(tables.length,1,slug)
     assert.ok(tables[0].headers.length>=2)
     assert.ok(tables[0].rows.length>=3)
+  }
+})
+
+test('articles with visible citations keep valid internal links',()=>{
+  const slugs=[
+    'supplement-sample-review-before-mass-production',
+    'quality-documents-supplement-buyers-should-request',
+  ]
+  for(const slug of slugs){
+    const post=blogPosts.find(item=>item.slug===slug)
+    const links=post.sections.en.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+    assert.ok(links.length>=4,slug)
+    for(const link of links){
+      assert.ok(link.text)
+      assert.match(link.href,/^\/(?:services(?:\/[-a-z]+)?|quality)$/)
+    }
   }
 })

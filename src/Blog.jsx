@@ -13,16 +13,31 @@ const copy={
 
 const englishLabel={en:'English article',zh:'英文文章',ru:'Статья на английском'}
 
+function renderLinkedText(block){
+  if(!block.links?.length)return block.text
+  const matches=block.links.map(link=>({...link,index:block.text.indexOf(link.text)})).filter(link=>link.index>=0).sort((a,b)=>a.index-b.index)
+  const parts=[]
+  let cursor=0
+  for(const [index,link] of matches.entries()){
+    if(link.index<cursor)continue
+    if(link.index>cursor)parts.push(block.text.slice(cursor,link.index))
+    parts.push(<a key={`${link.href}-${index}`} href={link.href}>{link.text}</a>)
+    cursor=link.index+link.text.length
+  }
+  if(cursor<block.text.length)parts.push(block.text.slice(cursor))
+  return parts
+}
+
 function renderArticleBlocks(blocks){
   const groups=[]
   for(const block of blocks){
     const last=groups.at(-1)
     if(block.type==='table')groups.push(block)
     else if(block.type!=='paragraph'&&last?.type===block.type)last.items.push(block.text)
-    else groups.push(block.type==='paragraph'?{type:'paragraph',text:block.text}:{type:block.type,items:[block.text]})
+    else groups.push(block.type==='paragraph'?block:{type:block.type,items:[block.text]})
   }
   return groups.map((group,index)=>{
-    if(group.type==='paragraph')return <p key={index}>{group.text}</p>
+    if(group.type==='paragraph')return <p key={index}>{renderLinkedText(group)}</p>
     if(group.type==='table')return <div className="blog-article__table-scroll" key={index} role="region" aria-label="Article comparison table" tabIndex={0}><table><thead><tr>{group.headers.map((header,i)=><th key={i} scope="col">{header}</th>)}</tr></thead><tbody>{group.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=><td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>
     return React.createElement(group.type==='ordered'?'ol':'ul',{key:index},group.items.map((item,itemIndex)=><li key={itemIndex}>{item}</li>))
   })
