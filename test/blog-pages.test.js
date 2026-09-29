@@ -57,3 +57,21 @@ test('articles with visible citations keep valid internal links',()=>{
     }
   }
 })
+
+test('manufacturer ranking articles preserve ranking and buyer-checklist tables',()=>{
+  const slugs=[
+    'top-10-supplement-oem-odm-manufacturers-china',
+    'top-10-private-label-supplement-manufacturers-china',
+  ]
+  for(const slug of slugs){
+    const post=blogPosts.find(item=>item.slug===slug)
+    assert.ok(post,slug)
+    assert.deepEqual(blogPostLanguages(post),['en'])
+    assert.ok(post.summary.en)
+    assert.ok(post.editorNote.en)
+    const tables=post.sections.en.flatMap(section=>section.blocks.filter(block=>block.type==='table'))
+    assert.equal(tables.length,2,slug)
+    assert.equal(tables[0].rows.length,10,`${slug} ranking`)
+    assert.ok(tables[1].rows.length>=8,`${slug} checklist`)
+  }
+})
