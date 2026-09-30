@@ -276,3 +276,27 @@ html[lang="en"] .card-nav-cta,html[lang="ru"] .card-nav-cta{font-size:11px}
   .dual-story{padding-top:34px}
   .dual-story h2{margin:56px 0 22px}
 }
+
+/* Keep the closing section usable when a desktop viewport is wide but short. */
+#root{max-width:100%;overflow-x:clip}
+.contact{height:auto;overflow:clip}
+.contact-inner{height:auto}
+.contact-lower,.footer-certification-marks,.contact-social{min-width:0}
+.footer-certification-marks,.contact-social{flex-wrap:wrap}
+
+@media(min-width:681px){
+  .contact{min-height:max(760px,100svh)}
+  .contact-inner{min-height:max(760px,100svh)}
+}
+
+@media(min-width:681px) and (max-height:850px){
+  .contact-inner{padding-top:28px}
+  .contact-main{margin:34px 0 30px}
+  .contact h2{font-size:clamp(52px,5.2vw,82px);line-height:.98}
+  .contact-note{margin-top:20px}
+  .contact-actions{margin-top:28px}
+  .contact-button{padding:18px 22px}
+  .contact-lower{padding-bottom:14px}
+  .footer-certification-marks img{width:clamp(52px,3.8vw,66px)}
+  .footer-row{min-height:96px}
+}
