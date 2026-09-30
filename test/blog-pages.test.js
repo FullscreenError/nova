@@ -30,6 +30,7 @@ test('new editorial articles preserve their comparison tables',()=>{
     'quality-documents-supplement-buyers-should-request',
     'multi-sku-private-label-supplement-launch',
     'coordinate-multiple-supplement-formats-one-project',
+    'verify-halal-certificate-uae-private-label-supplements',
   ]
   for(const slug of slugs){
     const post=blogPosts.find(item=>item.slug===slug)
