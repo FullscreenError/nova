@@ -28,6 +28,8 @@ test('new editorial articles preserve their comparison tables',()=>{
     'why-supplement-moq-varies',
     'supplement-sample-review-before-mass-production',
     'quality-documents-supplement-buyers-should-request',
+    'multi-sku-private-label-supplement-launch',
+    'coordinate-multiple-supplement-formats-one-project',
   ]
   for(const slug of slugs){
     const post=blogPosts.find(item=>item.slug===slug)

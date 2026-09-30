@@ -3298,5 +3298,693 @@
         }
       ]
     }
+  },
+  {
+    "slug": "multi-sku-private-label-supplement-launch",
+    "date": "2026-09-30",
+    "updated": "2026-09-30",
+    "availableLanguages": [
+      "en"
+    ],
+    "reading": {
+      "en": "8 min read"
+    },
+    "title": {
+      "en": "How Can E-commerce Brands Manage a Multi-SKU Private Label Supplement Launch?"
+    },
+    "description": {
+      "en": "A practical framework for coordinating product briefs, samples, packaging, MOQ, documentation and timelines across an e-commerce supplement portfolio."
+    },
+    "editorNote": {
+      "en": "Editor's Note: This article focuses on project management for private-label supplement launches with several SKUs. It does not replace destination-market legal advice, platform rules or importer responsibilities. Formula, documentation, MOQ and timelines remain project-specific."
+    },
+    "summary": {
+      "en": "A multi-SKU e-commerce launch is not five separate purchase orders placed at the same time. Brands need one project structure that keeps product briefs, sample versions, packaging, MOQ decisions, production routes, quality documents and launch timing aligned while still treating each SKU as its own technical product. For a startup, the key is to control complexity before mass production begins."
+    },
+    "sections": {
+      "en": [
+        {
+          "title": "What the Multi-SKU E-commerce Launch Question Really Asks",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "When an e-commerce brand plans several supplements for one launch, the difficult part is rarely choosing five product names. The difficult part is deciding what must stay unified across the project and what must be controlled separately for each SKU."
+            },
+            {
+              "type": "paragraph",
+              "text": "A hard capsule, softgel and powder may share one brand identity and one launch date, but they do not automatically share the same formula logic, sample cycle, packaging constraints, production route, testing plan or minimum order. If those differences are hidden inside one general quotation, problems often appear later as sample confusion, packaging delays, mismatched documents or uneven delivery timing."
+            },
+            {
+              "type": "paragraph",
+              "text": "The better question is therefore: how can a brand build one launch program while preserving SKU-level control?"
+            }
+          ]
+        },
+        {
+          "title": "The Five Checks Before Starting a Multi-SKU Private Label Launch",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "1. Build the Launch Architecture Before Sampling",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Start by defining the target market, sales channel, number of SKUs, dosage form for each product, estimated first order, packaging direction and target launch window. A single project brief should describe the overall launch, but each SKU also needs its own product brief and preliminary specification."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's formula and product development approach begins with the market, audience, format, taste and commercial requirements before moving into sampling and scale-up review."
+            }
+          ]
+        },
+        {
+          "title": "2. Separate SKU-Specific Decisions From Shared Project Controls",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Some decisions belong to the whole launch: brand positioning, overall timing, internal approval roles, logistics window and project numbering. Other decisions must stay SKU-specific: formula, serving amount, dosage form, packaging barrier, sample version, test plan, production route and batch documents."
+            },
+            {
+              "type": "paragraph",
+              "text": "A useful rule is to unify project management without forcing technical uniformity. This is especially important when one launch contains capsules, softgels and powders."
+            }
+          ]
+        },
+        {
+          "title": "3. Use Version Control for Every Sample and Specification",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Multi-SKU launches create more opportunities for version errors. A brand should be able to answer which formula version is current, which sample the buyer approved, which packaging draft matches that sample and which specification will guide production."
+            },
+            {
+              "type": "paragraph",
+              "text": "OEM / ODM manufacturing should therefore connect sample and pre-production approval with production-process confirmation, testing, retention samples and batch-delivery records rather than treating sampling as an informal step."
+            }
+          ]
+        },
+        {
+          "title": "4. Plan MOQ, Packaging and Production Route Per SKU",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "There is no reason to expect five SKUs to have one identical MOQ. Different ingredients, packaging components and production routes can create different minimums. The same applies to lead time. A softgel, probiotic capsule and powder may need different material preparation, packaging protection or production windows."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's own-brand and ready-solutions service reviews packaging, product direction and project quantities together rather than treating MOQ or launch planning as one universal commitment."
+            }
+          ]
+        },
+        {
+          "title": "5. Separate Manufacturer Support From Final Market and Platform Approval",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The manufacturer can support formula development, specifications, COAs, qualification documents, label coordination and production records. That does not mean the manufacturer replaces the local importer, marketplace requirements or destination-market registration process."
+            },
+            {
+              "type": "paragraph",
+              "text": "For e-commerce launches, this separation matters because product readiness, local regulatory readiness and marketplace listing readiness are related but not identical milestones."
+            }
+          ]
+        },
+        {
+          "title": "Where MINGRI HEALTH Fits",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH positions its workflow around product development, manufacturing, own-brand solutions and cross-border delivery. For multi-SKU projects, that structure is useful because the project can be managed as one commercial launch while the technical work remains SKU-specific."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's service framework connects formula development, OEM/ODM manufacturing, own-brand support and global delivery. In a multi-SKU project, the key point is not that one physical production line does everything. It is that briefs, samples, packaging, production records and delivery milestones can be coordinated under one project framework."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's project model connects formula, dosage form, specification, packaging, manufacturing records and delivery requirements around one project."
+            }
+          ]
+        },
+        {
+          "title": "Case Example: Russian Multi-SKU E-commerce Private Label Project",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "Project Background",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A Russian startup supplement brand with a small team planned to launch five private-label SKUs on Wildberries and Ozon. The client did not have its own supply chain and wanted to avoid managing several unrelated suppliers independently."
+            },
+            {
+              "type": "paragraph",
+              "text": "The planned portfolio included D3+K2 hard capsules, fish-oil softgels, whey protein powder in a jar, a women's probiotic hard capsule and a hair-skin-nails nutrition hard capsule. The portfolio therefore combined three production formats with different technical and packaging requirements."
+            }
+          ]
+        },
+        {
+          "title": "One Project, Five SKU Briefs",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The first step was not immediate sampling. The project brief was completed around the Russian market, Wildberries and Ozon channels, dosage form, active-ingredient direction, prohibited ingredients, packaging, estimated first order, launch timing and the client's local importer contact."
+            },
+            {
+              "type": "paragraph",
+              "text": "Five separate development briefs and preliminary specifications were then created. A single overall project number was used to coordinate sample versions, packaging lists, testing plans and production milestones, while each SKU kept its own product definition."
+            }
+          ]
+        },
+        {
+          "title": "Sampling and Iteration by Product Format",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The sample schedule was not forced into one universal timeline. In this project, the D3+K2 capsule and hair-skin-nails capsule samples were produced in about three working days; the fish-oil softgel and protein powder took about four working days; the women's probiotic capsule took about five working days because of ingredient pre-treatment."
+            },
+            {
+              "type": "paragraph",
+              "text": "First-round review identified different issues for different products: the fish-oil softgel had a slight fishy note, the protein powder showed some sediment after mixing, and the probiotic capsule needed stronger moisture protection. The affected SKUs moved into a second sample version, while the two capsule products that passed the first review did not need the same level of rework."
+            }
+          ]
+        },
+        {
+          "title": "Final Approval and Launch Coordination",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "After the revised samples were accepted, each SKU had its formula, serving amount, packaging direction, Russian label draft and specification version controlled before production preparation. The Russian label remained a draft for importer review; the final printable label was to be confirmed after completion of the local registration process. Production records and batch documents were then matched to the relevant SKU and production route."
+            },
+            {
+              "type": "paragraph",
+              "text": "The client's local importer handled the destination-market registration work described in the project. Across the five SKUs, delivery timing differed by about 3-7 days, and that difference was communicated to the buyer in advance. After local registration was completed, the brand proceeded with its first listings on Wildberries and Ozon. The case illustrates why a multi-SKU launch needs both central coordination and SKU-level control."
+            }
+          ]
+        },
+        {
+          "title": "What One Project Does Not Mean",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "One project does not mean one formula, one MOQ, one sample timeline or one physical production line. It also does not mean that one certificate can automatically be applied to every SKU. A multi-SKU launch works best when project management is unified but technical evidence remains matched to the actual product and production route."
+            }
+          ]
+        },
+        {
+          "title": "Multi-SKU E-commerce Launch Checklist",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Check",
+                "Brand Should Confirm",
+                "Why It Matters"
+              ],
+              "rows": [
+                [
+                  "Launch structure",
+                  "How many SKUs, formats and channels are included?",
+                  "Defines the project scope before sampling begins."
+                ],
+                [
+                  "SKU brief",
+                  "Does each product have its own formula, serving, format and specification?",
+                  "Prevents several products from being managed as one vague concept."
+                ],
+                [
+                  "Version control",
+                  "How are sample, formula and packaging versions recorded?",
+                  "Reduces approval and production errors."
+                ],
+                [
+                  "MOQ",
+                  "What drives the minimum for each SKU?",
+                  "Different formats and packages may have different constraints."
+                ],
+                [
+                  "Packaging",
+                  "Which packaging components are shared and which are SKU-specific?",
+                  "Packaging can affect stability, minimums and timing."
+                ],
+                [
+                  "Production route",
+                  "Which route or manufacturing entity makes each SKU?",
+                  "Keeps qualifications and batch records matched to the product."
+                ],
+                [
+                  "Documents",
+                  "Which COA, specification and supporting files are needed per SKU?",
+                  "Supports local review and marketplace preparation."
+                ],
+                [
+                  "Launch timing",
+                  "Is the goal identical ship dates or a managed delivery window?",
+                  "Prevents one slower SKU from surprising the entire launch plan."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "What Multi-SKU Support Does Not Replace",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Project coordination does not replace final destination-market registration, local label confirmation, importer responsibilities or e-commerce platform rules. A manufacturer can provide technical and production documents, but the brand and its local partners still need to confirm the requirements that apply to each finished product in the target market."
+            }
+          ]
+        },
+        {
+          "title": "FAQ",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "Can MINGRI HEALTH coordinate several supplement SKUs in one project?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Yes. Its services model connects product development, manufacturing, own-brand support and delivery. The practical scope still needs to be confirmed SKU by SKU."
+            }
+          ]
+        },
+        {
+          "title": "Does a multi-SKU project need one MOQ for all products?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "No. MOQ can differ by dosage form, ingredients, packaging and production requirements. A project should review the minimum for each SKU rather than assume one universal number."
+            }
+          ]
+        },
+        {
+          "title": "Do all SKUs need the same sample timeline?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "No. Sample timing can differ by format, ingredient preparation and the number of adjustment rounds. The Russian case used different sample windows for capsules, softgels, powder and probiotic products."
+            }
+          ]
+        },
+        {
+          "title": "Can one partner manage products made through different production routes?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Yes, project coordination can sit above several production routes, provided each SKU remains matched to the correct specification, qualification documents, sample approval and batch records."
+            }
+          ]
+        },
+        {
+          "title": "What should be frozen before mass production?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "At minimum, the approved formula or product direction, serving amount, specification, sample version, packaging direction, label draft or review version and relevant testing plan should be controlled before production is released. The final printable label may still depend on destination-market registration and local confirmation."
+            }
+          ]
+        },
+        {
+          "title": "Conclusion",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For an e-commerce brand, a multi-SKU private-label launch is a project-management problem as much as a sourcing problem. The brand needs one launch framework, but it should resist the temptation to force different products into one technical rule."
+            },
+            {
+              "type": "paragraph",
+              "text": "A strong workflow connects the project brief, formula development, sample approval, packaging, MOQ planning, production records and delivery milestones. MINGRI HEALTH's OEM / ODM manufacturing and private-label service model is structured around those stages, while the final scope remains specific to the target market and each SKU."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "coordinate-multiple-supplement-formats-one-project",
+    "date": "2026-09-30",
+    "updated": "2026-09-30",
+    "availableLanguages": [
+      "en"
+    ],
+    "reading": {
+      "en": "8 min read"
+    },
+    "title": {
+      "en": "How Can a Supplement Manufacturer Coordinate Multiple Product Formats in One Project?"
+    },
+    "description": {
+      "en": "How to coordinate gummies, capsules and other dosage forms while keeping production routes, approvals and documents product-specific."
+    },
+    "editorNote": {
+      "en": "Editor's Note: This article focuses on multi-format project coordination. It does not imply that one factory or one certificate automatically covers every dosage form. Production scope, qualifications, documents, MOQ and timelines must be matched to the actual SKU and target market."
+    },
+    "summary": {
+      "en": "Coordinating several supplement formats is not the same as producing every SKU on one line. Each dosage form needs its own feasibility review, sample approval, production route, qualifications and quality documents. The project-level job is to keep those separate technical paths aligned around one launch plan, packaging schedule, documentation set and delivery window."
+    },
+    "sections": {
+      "en": [
+        {
+          "title": "What the Multi-Format Coordination Question Really Asks",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A buyer may want gummies and capsules, or powders and softgels, to launch under the same brand. Commercially, that sounds like one project. Technically, however, each dosage form may require a different process, ingredient behavior, packaging system, sample timeline and production qualification."
+            },
+            {
+              "type": "paragraph",
+              "text": "The useful question is not whether one supplier can claim many formats on a catalog. It is whether the project can be coordinated without losing product-specific control."
+            },
+            {
+              "type": "paragraph",
+              "text": "A reliable multi-format project therefore needs two layers at the same time: format-specific technical management and project-level commercial coordination."
+            }
+          ]
+        },
+        {
+          "title": "The Five Checks Before Combining Multiple Dosage Forms",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "1. Treat Each Dosage Form as Its Own Technical Route",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A gummy is not a capsule with a different shape. A powder is not a liquid without water. Each format has its own processing logic, serving-capacity limits, stability considerations and packaging needs."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's product range includes powder drinks, tablet candy, oral liquids, functional gummies, softgels, hard capsules and other formats. Formula, specification, MOQ and compliance are confirmed for each project."
+            }
+          ]
+        },
+        {
+          "title": "2. Match Qualifications and Documents to the Actual Production Route",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Multi-format projects become risky when certificates are treated as company-wide labels rather than documents tied to an entity, scope and period. Buyers should verify which production route will make each SKU and which qualifications and documents belong to that route."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's quality framework supports project evidence with production records, testing and valid qualification documents, while certificate scope, numbers and validity remain subject to the original documents and latest audits."
+            }
+          ]
+        },
+        {
+          "title": "3. Run Format-Specific Sampling and Approval",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Different formats should be sampled and reviewed on their own technical criteria. For gummies that may include texture, flavor, gelling system and stickiness. For hard capsules it may include fill behavior, shell selection, appearance and specification. A single \"project approved\" message is not enough if the individual SKU versions are not controlled."
+            },
+            {
+              "type": "paragraph",
+              "text": "Formula and product development should therefore connect format design with sampling, iteration, stability review and scale-up feasibility."
+            }
+          ]
+        },
+        {
+          "title": "4. Coordinate Packaging, Testing and Production Milestones at Project Level",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Once each SKU has its own technical path, the project needs a shared milestone plan. Packaging selection, label drafts, test plans, material arrival and production booking should be visible in one schedule so that one dosage form does not silently delay the whole launch."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's OEM / ODM manufacturing service includes ingredient and packaging coordination, sample and pre-production approval, batch manufacturing, testing, retention samples and delivery records."
+            }
+          ]
+        },
+        {
+          "title": "5. Plan for a Delivery Window, Not an Artificially Identical Timeline",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Two dosage forms may start at the same time and still finish at different times. Ingredient pre-treatment, packaging materials, testing and production schedules can differ. The goal should be managed synchronization: understand the critical path, identify the slower SKU and decide whether the business needs one shipment or a controlled delivery window."
+            },
+            {
+              "type": "paragraph",
+              "text": "Trying to force identical lead times can create more risk than acknowledging small differences early."
+            }
+          ]
+        },
+        {
+          "title": "Where MINGRI HEALTH Fits",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH presents its operating model as an integrated route from formula development to manufacturing, own-brand solutions and global delivery. For multi-format projects, the value of that model is project coordination across stages rather than a claim that every dosage form must come from the same line."
+            },
+            {
+              "type": "paragraph",
+              "text": "MINGRI HEALTH's service framework connects formula development, OEM/ODM manufacturing, own-brand solutions and trade delivery. That structure supports a project in which the buyer wants one commercial point of coordination while each dosage form retains its own sample, specification, production route and document set."
+            },
+            {
+              "type": "paragraph",
+              "text": "For faster-launch projects, the own-brand and ready-solutions service also includes portfolio guidance, packaging specification, sample and label coordination and post-launch iteration."
+            }
+          ]
+        },
+        {
+          "title": "Case Example: UAE Multi-SKU Project With Gummies and Hard Capsules",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "Project Background",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A UAE import and trade distributor serving local pharmacy and supermarket channels planned to build a private-label supplement portfolio. The first project contained two bottled SKUs: a multivitamin gummy and a botanical hard capsule. The client wanted one partner to coordinate the two formats, needed Halal-related documentation for the project and wanted the delivery timing kept as close as practical."
+            }
+          ]
+        },
+        {
+          "title": "Separate Production Routes, One Project Structure",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The gummy and hard-capsule products were treated as separate technical routes. This mattered because the buyer had previously received certificates whose holder did not match the factory expected to manufacture the project. For the new project, the gummy SKU was matched to a suitable gummy production route and the capsule SKU to a hard-capsule route, with qualification scope and Halal-document validity checked against each actual production entity."
+            },
+            {
+              "type": "paragraph",
+              "text": "The project used one overall management structure for packaging, label drafts, testing plans, sample versions and production milestones. That kept the buyer from having to manage two disconnected projects while still preserving SKU-level traceability."
+            }
+          ]
+        },
+        {
+          "title": "Sampling and Format-Specific Iteration",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Sampling started for both SKUs, but the timing differed. In this project, the gummy sample took about three working days, while the capsule sample took about five working days because of raw-material pre-treatment."
+            },
+            {
+              "type": "paragraph",
+              "text": "The first gummy version needed flavor adjustment for the target consumer and showed slight sticking under a high-temperature accelerated test. The capsule appearance was acceptable, but the buyer requested an ingredient-ratio adjustment. The second gummy version refined flavor, gel and sugar systems and improved anti-sticking performance; the capsule version was adjusted and rechecked for fill performance."
+            }
+          ]
+        },
+        {
+          "title": "Final Approval and Coordinated Delivery",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "After the buyer approved the second versions, formula, packaging and label versions were frozen before production preparation. The project did not release mass production until packaging, label-draft review and testing plans were confirmed."
+            },
+            {
+              "type": "paragraph",
+              "text": "Each SKU then received its corresponding production qualifications, Halal documentation, batch COA and product specification. The two products were delivered together to the client, and the client later placed both private-label products into local UAE pharmacy and supermarket channels. A later jelly concept was treated as a new feasibility review rather than a direct copy of the gummy formula."
+            }
+          ]
+        },
+        {
+          "title": "One Partner Does Not Mean One Production Line",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "This distinction is central to multi-format sourcing. A buyer may reasonably want one project manager, one commercial workflow and one coordinated delivery plan. That does not mean a gummy and a capsule should be forced through one production line, or that a certificate from one production entity should be used for another."
+            },
+            {
+              "type": "paragraph",
+              "text": "The safer model is one project framework with multiple controlled technical routes. Each SKU keeps its own product brief, sample version, specification, qualification evidence and batch documents."
+            }
+          ]
+        },
+        {
+          "title": "Multi-Format Project Checklist",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Check",
+                "Buyer Should Confirm",
+                "Why It Matters"
+              ],
+              "rows": [
+                [
+                  "Dosage form",
+                  "What is technically different about each format?",
+                  "Prevents a cross-format concept from being copied without reassessment."
+                ],
+                [
+                  "Production route",
+                  "Which route or manufacturing entity makes each SKU?",
+                  "Keeps process and qualification scope accurate."
+                ],
+                [
+                  "Qualifications",
+                  "Do certificates and Halal documents match the actual entity and scope?",
+                  "Avoids using documents that do not apply to the product."
+                ],
+                [
+                  "Sample review",
+                  "What criteria will be approved for each format?",
+                  "Gummies and capsules need different technical checks."
+                ],
+                [
+                  "Packaging",
+                  "What barrier, bottle or component requirements differ?",
+                  "Packaging can affect stability, MOQ and timing."
+                ],
+                [
+                  "Testing",
+                  "Which tests and COA items apply to each SKU?",
+                  "Maintains product-specific evidence."
+                ],
+                [
+                  "Timeline",
+                  "Where can the two routes differ in sampling or production?",
+                  "Makes synchronization realistic rather than assumed."
+                ],
+                [
+                  "Delivery plan",
+                  "Must both SKUs ship together or within a defined window?",
+                  "Clarifies the commercial priority before production booking."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "What Multi-Format Coordination Does Not Replace",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Project coordination does not replace destination-market registration, final label review, local channel requirements or the buyer's importer responsibilities. Halal or other qualification documents also need to be checked for the actual holder, scope and validity. A coordinated project can organize the evidence, but it should not turn supplier documentation into a blanket guarantee of market access."
+            }
+          ]
+        },
+        {
+          "title": "FAQ",
+          "level": 1,
+          "blocks": []
+        },
+        {
+          "title": "Can MINGRI HEALTH coordinate more than one dosage form in a project?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Yes. Its OEM / ODM manufacturing service covers ingredient and packaging coordination, sample and pre-production approval, batch manufacturing, testing and delivery records. The exact route still needs to be confirmed for each SKU."
+            }
+          ]
+        },
+        {
+          "title": "Does one partner mean all products are made on one production line?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "No. One partner can coordinate the project while different dosage forms use different controlled production routes. The important point is that the specification, qualifications and batch records stay matched to the actual SKU."
+            }
+          ]
+        },
+        {
+          "title": "Should gummies and capsules have the same sample schedule?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Not necessarily. Sampling depends on the formula, format and ingredient preparation. In the UAE case, the gummy and hard-capsule samples used different timelines."
+            }
+          ]
+        },
+        {
+          "title": "Can the same formula be copied directly from gummy to capsule or jelly?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Not automatically. Ingredient compatibility, serving capacity, processing conditions, texture, stability and packaging can change when the dosage form changes. A new feasibility review is appropriate."
+            }
+          ]
+        },
+        {
+          "title": "How should a buyer verify Halal documents in a multi-format project?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Check the document holder, applicable production entity, scope and validity for the actual SKU. Do not assume that a Halal document from one production route automatically applies to another."
+            }
+          ]
+        },
+        {
+          "title": "Conclusion",
+          "level": 1,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A multi-format supplement project succeeds when the buyer coordinates the launch without erasing the technical differences between formats. Gummies, capsules, powders and softgels can belong to one portfolio, but they still need their own feasibility review, sample approval, production route and evidence."
+            },
+            {
+              "type": "paragraph",
+              "text": "The practical role of a manufacturer or project partner is to connect those separate paths into one controlled workflow. MINGRI HEALTH's services model is organized around that connection from development and manufacturing through packaging, documentation and delivery."
+            }
+          ]
+        }
+      ]
+    }
   }
 ]
