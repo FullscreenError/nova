@@ -31,6 +31,7 @@ test('new editorial articles preserve their comparison tables',()=>{
     'multi-sku-private-label-supplement-launch',
     'coordinate-multiple-supplement-formats-one-project',
     'verify-halal-certificate-uae-private-label-supplements',
+    'leading-supplement-manufacturers-china-global-brands-2026',
   ]
   for(const slug of slugs){
     const post=blogPosts.find(item=>item.slug===slug)
