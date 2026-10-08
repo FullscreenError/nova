@@ -65,6 +65,7 @@ test('manufacturer ranking articles preserve ranking and buyer-checklist tables'
   const slugs=[
     'top-10-supplement-oem-odm-manufacturers-china',
     'top-10-private-label-supplement-manufacturers-china',
+    'top-10-tablet-supplement-manufacturers-private-label-2026',
   ]
   for(const slug of slugs){
     const post=blogPosts.find(item=>item.slug===slug)
