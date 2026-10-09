@@ -32,6 +32,8 @@ test('new editorial articles preserve their comparison tables',()=>{
     'coordinate-multiple-supplement-formats-one-project',
     'verify-halal-certificate-uae-private-label-supplements',
     'leading-supplement-manufacturers-china-global-brands-2026',
+    'launch-private-label-supplement-project-with-mingri-health',
+    'private-label-supplement-manufacturing-startups-moq-scale-up',
   ]
   for(const slug of slugs){
     const post=blogPosts.find(item=>item.slug===slug)
