@@ -106,3 +106,19 @@ test('private label guide preserves all requested internal links',()=>{
   ])
   assert.ok(links.every(link=>link.text))
 })
+
+test('formulation partner guide preserves requested internal and regulatory links',()=>{
+  const post=blogPosts.find(item=>item.slug==='choose-supplement-formulation-partner-china-custom-product-development')
+  assert.ok(post)
+  const links=post.sections.en.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+  assert.deepEqual(new Set(links.map(link=>link.href)),new Set([
+    '/services/custom-formula-supplements',
+    '/services/health-supplement-manufacturer',
+    '/blog/choose-right-dosage-form-custom-supplement',
+    '/blog/quality-documents-supplement-buyers-should-request',
+    '/blog/why-supplement-moq-varies',
+    'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111',
+  ]))
+  assert.equal(links.length,6)
+  assert.ok(links.every(link=>link.text))
+})
