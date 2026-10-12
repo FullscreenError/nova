@@ -43,8 +43,10 @@
 .blog-article__body section.blog-article__subsection{padding-top:24px;padding-bottom:24px}
 .blog-page .blog-article__body h2{font-size:clamp(22px,1.5vw,26px);font-weight:500;line-height:1.25;margin-bottom:14px}
 .blog-article__body h3{font-size:clamp(18px,1.2vw,21px);font-weight:500;line-height:1.3;margin-bottom:12px}
-.blog-article__body p a{color:var(--green-deep);text-decoration:underline;text-decoration-color:rgba(35,82,69,.35);text-underline-offset:3px}
-.blog-article__body p a:hover{text-decoration-color:currentColor}
+.blog-article__summary a,.blog-article__body p a{color:#365f6d;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(54,95,109,.58);text-underline-offset:3px;transition:color .2s ease,background-color .2s ease,text-decoration-color .2s ease}
+.blog-article__summary a:visited,.blog-article__body p a:visited{color:#365f6d}
+.blog-article__summary a:hover,.blog-article__body p a:hover{color:var(--green-deep);background:rgba(143,198,209,.2);text-decoration-color:currentColor}
+.blog-article__summary a:focus-visible,.blog-article__body p a:focus-visible{border-radius:2px;background:rgba(143,198,209,.2)}
 .blog-article__table-scroll{max-width:100%;overflow-x:auto;margin:22px 0 4px;border:1px solid var(--line);border-radius:8px;scrollbar-width:thin}
 .blog-article__table-scroll:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .blog-article__table-scroll table{width:100%;min-width:620px;border-collapse:collapse;color:#59635f;font-size:13px;line-height:1.55;text-align:left}
