@@ -82,3 +82,27 @@ test('manufacturer ranking articles preserve ranking and buyer-checklist tables'
     assert.ok(tables[1].rows.length>=8,`${slug} checklist`)
   }
 })
+
+test('private label guide preserves all requested internal links',()=>{
+  const post=blogPosts.find(item=>item.slug==='private-label-dietary-supplements-complete-guide-overseas-brands')
+  assert.ok(post)
+  const links=[
+    ...(post.summaryLinks?.en||[]),
+    ...post.sections.en.flatMap(section=>section.blocks.flatMap(block=>block.links||[])),
+  ]
+  assert.deepEqual(links.map(link=>link.href),[
+    '/services/custom-formula-supplements',
+    '/services/health-supplement-manufacturer',
+    '/services/private-label-supplements',
+    '/blog/custom-formula-development-china',
+    '/products',
+    '/blog/choose-right-dosage-form-custom-supplement',
+    '/blog/why-supplement-moq-varies',
+    '/quality',
+    '/blog/quality-documents-supplement-buyers-should-request',
+    '/blog/multi-sku-private-label-supplement-launch',
+    '/about',
+    '/blog/private-label-supplement-manufacturer-china',
+  ])
+  assert.ok(links.every(link=>link.text))
+})
