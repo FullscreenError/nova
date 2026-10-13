@@ -122,3 +122,32 @@ test('formulation partner guide preserves requested internal and regulatory link
   assert.equal(links.length,6)
   assert.ok(links.every(link=>link.text))
 })
+
+test('manufacturer and ecommerce guides preserve their requested links',()=>{
+  const expected={
+    'health-supplement-manufacturer-china-choose-oem-odm-partner':[
+      '/services/health-supplement-manufacturer',
+      '/blog/choose-right-dosage-form-custom-supplement',
+      '/blog/why-supplement-moq-varies',
+      '/quality',
+      '/services/private-label-supplements',
+    ],
+    'private-label-supplement-manufacturer-china-ecommerce-brands-concept-launch':[
+      '/services/private-label-supplements',
+      '/services/custom-formula-supplements',
+      '/blog/choose-right-dosage-form-custom-supplement',
+      '/blog/why-supplement-moq-varies',
+      '/blog/supplement-sample-review-before-mass-production',
+      '/blog/quality-documents-supplement-buyers-should-request',
+      '/blog/multi-sku-private-label-supplement-launch',
+    ],
+  }
+  for(const [slug,hrefs] of Object.entries(expected)){
+    const post=blogPosts.find(item=>item.slug===slug)
+    assert.ok(post,slug)
+    const links=post.sections.en.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+    assert.deepEqual(new Set(links.map(link=>link.href)),new Set(hrefs),slug)
+    assert.equal(links.length,hrefs.length,slug)
+    assert.ok(links.every(link=>link.text),slug)
+  }
+})
