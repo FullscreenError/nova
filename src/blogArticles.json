@@ -4693,7 +4693,13 @@
           },
           {
             "type": "paragraph",
-            "text": "During sample review, feedback can include taste, appearance, texture, solubility, specification and packaging direction. Revisions should be controlled by version so the buyer and production team are evaluating the same product. Before scale-up, the approved sample should connect to the confirmed formula, specification, label copy, packaging materials and acceptance criteria."
+            "text": "During sample review, feedback can include taste, appearance, texture, solubility, specification and packaging direction. Revisions should be controlled by version so the buyer and production team are evaluating the same product. Before scale-up, the approved sample should connect to the confirmed formula, specification, label copy, packaging materials and acceptance criteria.",
+            "links": [
+              {
+                "text": "sample review",
+                "href": "/blog/supplement-sample-review-before-mass-production"
+              }
+            ]
           }
         ]
       },
@@ -4721,7 +4727,13 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Once the sample is approved, the project should move from development into controlled production preparation. Formula, specification, packaging, label content and acceptance standards should be frozen before mass production begins."
+            "text": "Once the sample is approved, the project should move from development into controlled production preparation. Formula, specification, packaging, label content and acceptance standards should be frozen before mass production begins.",
+            "links": [
+              {
+                "text": "mass production",
+                "href": "/blog/dietary-supplement-manufacturing-process-china"
+              }
+            ]
           },
           {
             "type": "paragraph",
@@ -4743,7 +4755,13 @@
           },
           {
             "type": "paragraph",
-            "text": "MINGRI HEALTH can coordinate project documentation according to the product and destination market. Depending on the project, buyers may need certificates, testing information, COA-related materials, specifications, label information and export-supporting documents."
+            "text": "MINGRI HEALTH can coordinate project documentation according to the product and destination market. Depending on the project, buyers may need certificates, testing information, COA-related materials, specifications, label information and export-supporting documents.",
+            "links": [
+              {
+                "text": "export-supporting documents",
+                "href": "/blog/quality-documents-supplement-buyers-should-request"
+              }
+            ]
           },
           {
             "type": "paragraph",
@@ -4937,6 +4955,26 @@
         ]
       },
       {
+        "title": "Can MINGRI HEALTH help coordinate labels and export-supporting documents for a Private Label project?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Yes. MINGRI HEALTH can coordinate project documentation according to the product and destination market. Depending on the project, this may include certificates, testing information, COA-related materials, specifications, label information and export-supporting documents. Final market access, label approval and sales compliance should be confirmed for the actual destination market by the customer, importer and/or an appropriate local professional."
+          }
+        ]
+      },
+      {
+        "title": "Can MINGRI HEALTH coordinate a Private Label project from sampling through production and cross-border project support?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Yes. MINGRI HEALTH connects sampling, packaging, production coordination and cross-border project support within the Private Label project process. The exact factory route, MOQ, schedule, documentation and commercial terms should still be confirmed for the actual project."
+          }
+        ]
+      },
+      {
         "title": "Conclusion",
         "level": 1,
         "blocks": [
@@ -5096,7 +5134,13 @@
           },
           {
             "type": "paragraph",
-            "text": "After the brief is reviewed, the project can move through feasibility assessment, formula or specification discussion, sampling and sample review. Sampling should not be treated as a formality. It is the point where taste, appearance, texture, solubility, specification and packaging feedback can be recorded before the production version is approved."
+            "text": "After the brief is reviewed, the project can move through feasibility assessment, formula or specification discussion, sampling and sample review. Sampling should not be treated as a formality. It is the point where taste, appearance, texture, solubility, specification and packaging feedback can be recorded before the production version is approved.",
+            "links": [
+              {
+                "text": "sample review",
+                "href": "/blog/supplement-sample-review-before-mass-production"
+              }
+            ]
           },
           {
             "type": "paragraph",
@@ -5146,7 +5190,13 @@
           },
           {
             "type": "paragraph",
-            "text": "This becomes even more important when a brand expands into several SKUs. Different formats may need different production lines, packaging materials and document sets. Multi-SKU growth is easier when each product has its own clear brief, version history and approval record."
+            "text": "This becomes even more important when a brand expands into several SKUs. Different formats may need different production lines, packaging materials and document sets. Multi-SKU growth is easier when each product has its own clear brief, version history and approval record.",
+            "links": [
+              {
+                "text": "Multi-SKU",
+                "href": "/blog/multi-sku-private-label-supplement-launch"
+              }
+            ]
           }
         ]
       },
@@ -5271,6 +5321,16 @@
           {
             "type": "paragraph",
             "text": "No. Product and batch controls still need to match the actual formula, process and market. Final destination-market compliance, labeling and sales requirements should be confirmed by the buyer, importer and appropriate local professionals."
+          }
+        ]
+      },
+      {
+        "title": "Can MINGRI HEALTH support repeat orders and multi-SKU growth as a supplement brand grows?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Yes. MINGRI HEALTH's project approach supports repeat-order planning by keeping the approved formula, specification, packaging files, sample version, testing requirements and batch information connected to the project. As a brand expands into multiple SKUs, each product can be managed with its own clear brief, version history and approval record."
           }
         ]
       },
