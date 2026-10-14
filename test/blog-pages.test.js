@@ -151,3 +151,25 @@ test('manufacturer and ecommerce guides preserve their requested links',()=>{
     assert.ok(links.every(link=>link.text),slug)
   }
 })
+
+test('published articles include the requested service links',()=>{
+  const expected={
+    'how-choose-dietary-supplement-manufacturer-china-2026':['dietary supplement manufacturer','/services/health-supplement-manufacturer'],
+    'dietary-supplement-manufacturing-process-china':['dietary supplement manufacturer','/services/health-supplement-manufacturer'],
+    'launch-private-label-supplement-project-with-mingri-health':['Private Label cooperation','/services/private-label-supplements'],
+    'private-label-supplement-manufacturing-startups-moq-scale-up':['Private Label cooperation','/services/private-label-supplements'],
+    'multi-sku-private-label-supplement-launch':['Private Label dietary supplement support','/services/private-label-supplements'],
+    'top-10-private-label-supplement-manufacturers-china':['Private Label support','/services/private-label-supplements'],
+    'private-label-supplement-manufacturer-china':['Private Label dietary supplements','/services/private-label-supplements'],
+    'custom-formula-development-china':['Custom formula development','/services/custom-formula-supplements'],
+    'choose-right-dosage-form-custom-supplement':['formula and product development','/services/custom-formula-supplements'],
+  }
+  for(const [slug,[text,href]] of Object.entries(expected)){
+    const post=blogPosts.find(item=>item.slug===slug)
+    assert.ok(post,slug)
+    const blocks=post.sections.en.flatMap(section=>section.blocks)
+    const linkedBlock=blocks.find(block=>block.links?.some(link=>link.text===text&&link.href===href))
+    assert.ok(linkedBlock,`${slug}: ${text}`)
+    assert.ok(linkedBlock.text.includes(text),`${slug}: linked text must exist in the paragraph`)
+  }
+})
