@@ -194,3 +194,22 @@ test('custom formula article preserves requested links and FAQ',()=>{
   assert.equal(faqIndex,conclusionIndex-1)
   assert.equal(sections[faqIndex].blocks.length,6)
 })
+
+test('private label manufacturer article preserves requested links and FAQ changes',()=>{
+  const post=blogPosts.find(item=>item.slug==='private-label-supplement-manufacturer-china')
+  assert.ok(post)
+  const expected=[
+    ['sample review and final sample approval','/blog/supplement-sample-review-before-mass-production'],
+    ['multiple SKUs','/blog/multi-sku-private-label-supplement-launch'],
+    ['supporting documents','/blog/quality-documents-supplement-buyers-should-request'],
+  ]
+  const sections=post.sections.en
+  const links=sections.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+  for(const [text,href] of expected){
+    assert.ok(links.some(link=>link.text===text&&link.href===href),`${text}: ${href}`)
+  }
+  const exportFaq=sections.find(section=>section.title==='Can MINGRI HEALTH help coordinate labels and export documentation for Private Label dietary supplements?')
+  assert.ok(exportFaq)
+  assert.equal(exportFaq.blocks[0].text,'Yes. MINGRI HEALTH can coordinate labels, project documentation, trade documents, logistics and destination-country documents for overseas projects.')
+  assert.ok(sections.some(section=>section.title==='Can MINGRI HEALTH support multi-SKU Private Label projects?'))
+})
