@@ -410,7 +410,13 @@
             },
             {
               "type": "paragraph",
-              "text": "MINGRI HEALTH's standard OEM/ODM workflow includes sampling, sample review and final sample approval before production preparation. The reference sampling time is approximately three working days for standard projects, while complex formulas, special ingredients or packaging may require additional time."
+              "text": "MINGRI HEALTH's standard OEM/ODM workflow includes sampling, sample review and final sample approval before production preparation. The reference sampling time is approximately three working days for standard projects, while complex formulas, special ingredients or packaging may require additional time.",
+              "links": [
+                {
+                  "text": "sample review and final sample approval",
+                  "href": "/blog/supplement-sample-review-before-mass-production"
+                }
+              ]
             }
           ]
         },
@@ -434,7 +440,13 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A Private Label relationship should also be evaluated for repeat orders and product-line expansion. Buyers planning multiple SKUs should consider how formula changes, packaging materials, documentation and delivery timing will be coordinated across projects."
+              "text": "A Private Label relationship should also be evaluated for repeat orders and product-line expansion. Buyers planning multiple SKUs should consider how formula changes, packaging materials, documentation and delivery timing will be coordinated across projects.",
+              "links": [
+                {
+                  "text": "multiple SKUs",
+                  "href": "/blog/multi-sku-private-label-supplement-launch"
+                }
+              ]
             },
             {
               "type": "paragraph",
@@ -448,7 +460,13 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Overseas buyers should clarify the destination country and sales channel early because product attributes, labels, claims and supporting documents can differ by market. Supplier support should be separated from the buyer's final market-entry responsibility."
+              "text": "Overseas buyers should clarify the destination country and sales channel early because product attributes, labels, claims and supporting documents can differ by market. Supplier support should be separated from the buyer's final market-entry responsibility.",
+              "links": [
+                {
+                  "text": "supporting documents",
+                  "href": "/blog/quality-documents-supplement-buyers-should-request"
+                }
+              ]
             },
             {
               "type": "paragraph",
@@ -548,12 +566,22 @@
           ]
         },
         {
-          "title": "Does MINGRI HEALTH support overseas delivery projects?",
+          "title": "Can MINGRI HEALTH help coordinate labels and export documentation for Private Label dietary supplements?",
           "level": 2,
           "blocks": [
             {
               "type": "paragraph",
               "text": "Yes. MINGRI HEALTH can coordinate labels, project documentation, trade documents, logistics and destination-country documents for overseas projects."
+            }
+          ]
+        },
+        {
+          "title": "Can MINGRI HEALTH support multi-SKU Private Label projects?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Yes. MINGRI HEALTH supports multi-SKU coordination as part of ongoing Private Label cooperation. Formula, ingredient, specification or label changes should be recorded with the version, date, reason and approver, while packaging, documentation and delivery timing are coordinated across projects."
             }
           ]
         },
