@@ -43,7 +43,7 @@ const vite = await createServer({
 
 try {
   const { SiteRoot } = await vite.ssrLoadModule('/src/main.jsx')
-  const { entries } = await vite.ssrLoadModule('/src/serviceData.js')
+  const { entries, englishServiceSeo } = await vite.ssrLoadModule('/src/serviceData.js')
   const serviceTemplate = await fs.readFile(path.resolve('dist/services.html'), 'utf8')
   const productTemplate = await fs.readFile(path.resolve('dist/products.html'), 'utf8')
   const coreTemplates=Object.fromEntries(await Promise.all(Object.entries(coreMeta).map(async([name,meta])=>[name,await fs.readFile(path.resolve('dist',meta.file),'utf8')])))
@@ -95,8 +95,9 @@ try {
 
   for (const page of servicePages) {
     const textIndex = page.language === 'zh' ? 0 : page.language === 'ru' ? 2 : 1
-    const title = `${entries[page.index].title[textIndex]} — MINGRI HEALTH`
-    const description = entries[page.index].intro[textIndex]
+    const seo = page.language === 'en' ? englishServiceSeo[page.index] : null
+    const title = seo?.metaTitle || `${entries[page.index].title[textIndex]} — MINGRI HEALTH`
+    const description = seo?.metaDescription || entries[page.index].intro[textIndex]
     const url = `https://mingrihealth.com${page.pathname}`
     const alternatives = [...serviceLanguages, 'x-default'].map(code => `<link rel="alternate" hreflang="${code === 'zh' ? 'zh-CN' : code}" href="https://mingrihealth.com${servicePath(page.index, code === 'x-default' ? 'en' : code)}" />`).join('\n')
     const content = renderToString(React.createElement(SiteRoot, { pathname: page.pathname }))
