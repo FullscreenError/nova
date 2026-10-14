@@ -213,3 +213,41 @@ test('private label manufacturer article preserves requested links and FAQ chang
   assert.equal(exportFaq.blocks[0].text,'Yes. MINGRI HEALTH can coordinate labels, project documentation, trade documents, logistics and destination-country documents for overseas projects.')
   assert.ok(sections.some(section=>section.title==='Can MINGRI HEALTH support multi-SKU Private Label projects?'))
 })
+
+test('articles 08 and 09 preserve requested links and FAQ additions',()=>{
+  const expected={
+    'launch-private-label-supplement-project-with-mingri-health':{
+      links:[
+        ['sample review','/blog/supplement-sample-review-before-mass-production'],
+        ['mass production','/blog/dietary-supplement-manufacturing-process-china'],
+        ['export-supporting documents','/blog/quality-documents-supplement-buyers-should-request'],
+      ],
+      faqs:[
+        'Can MINGRI HEALTH help coordinate labels and export-supporting documents for a Private Label project?',
+        'Can MINGRI HEALTH coordinate a Private Label project from sampling through production and cross-border project support?',
+      ],
+    },
+    'private-label-supplement-manufacturing-startups-moq-scale-up':{
+      links:[
+        ['sample review','/blog/supplement-sample-review-before-mass-production'],
+        ['Multi-SKU','/blog/multi-sku-private-label-supplement-launch'],
+      ],
+      faqs:['Can MINGRI HEALTH support repeat orders and multi-SKU growth as a supplement brand grows?'],
+    },
+  }
+  for(const [slug,requirements] of Object.entries(expected)){
+    const post=blogPosts.find(item=>item.slug===slug)
+    assert.ok(post,slug)
+    const sections=post.sections.en
+    const links=sections.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+    for(const [text,href] of requirements.links){
+      assert.ok(links.some(link=>link.text===text&&link.href===href),`${slug}: ${text}`)
+    }
+    const conclusionIndex=sections.findIndex(section=>section.title==='Conclusion')
+    for(const title of requirements.faqs){
+      const faqIndex=sections.findIndex(section=>section.title===title)
+      assert.ok(faqIndex>=0,`${slug}: ${title}`)
+      assert.ok(faqIndex<conclusionIndex,`${slug}: FAQ must appear before Conclusion`)
+    }
+  }
+})
