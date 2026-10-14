@@ -173,3 +173,24 @@ test('published articles include the requested service links',()=>{
     assert.ok(linkedBlock.text.includes(text),`${slug}: linked text must exist in the paragraph`)
   }
 })
+
+test('custom formula article preserves requested links and FAQ',()=>{
+  const post=blogPosts.find(item=>item.slug==='custom-formula-dietary-supplements-china-concept-mass-production')
+  assert.ok(post)
+  const expected=[
+    ['custom formula dietary supplements','/services/custom-formula-supplements'],
+    ['evaluate the dosage form','/blog/choose-right-dosage-form-custom-supplement'],
+    ['sampling should occur before mass production','/blog/supplement-sample-review-before-mass-production'],
+    ['Chinese manufacturer','/services/health-supplement-manufacturer'],
+  ]
+  const sections=post.sections.en
+  const links=sections.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+  for(const [text,href] of expected){
+    assert.ok(links.some(link=>link.text===text&&link.href===href),`${text}: ${href}`)
+  }
+  const faqIndex=sections.findIndex(section=>section.title==='Frequently Asked Questions')
+  const conclusionIndex=sections.findIndex(section=>section.title==='Conclusion')
+  assert.ok(faqIndex>=0)
+  assert.equal(faqIndex,conclusionIndex-1)
+  assert.equal(sections[faqIndex].blocks.length,6)
+})
