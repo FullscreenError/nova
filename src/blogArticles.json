@@ -3701,7 +3701,13 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A buyer may want gummies and capsules, or powders and softgels, to launch under the same brand. Commercially, that sounds like one project. Technically, however, each dosage form may require a different process, ingredient behavior, packaging system, sample timeline and production qualification."
+              "text": "A buyer may want gummies and capsules, or powders and softgels, to launch under the same brand. Commercially, that sounds like one project. Technically, however, each dosage form may require a different process, ingredient behavior, packaging system, sample timeline and production qualification.",
+              "links": [
+                {
+                  "text": "each dosage form",
+                  "href": "/blog/choose-right-dosage-form-custom-supplement"
+                }
+              ]
             },
             {
               "type": "paragraph",
@@ -3798,7 +3804,13 @@
             },
             {
               "type": "paragraph",
-              "text": "MINGRI HEALTH's service framework connects formula development, OEM/ODM manufacturing, own-brand solutions and trade delivery. That structure supports a project in which the buyer wants one commercial point of coordination while each dosage form retains its own sample, specification, production route and document set."
+              "text": "MINGRI HEALTH's service framework connects formula development, OEM/ODM manufacturing, own-brand solutions and trade delivery. That structure supports a project in which the buyer wants one commercial point of coordination while each dosage form retains its own sample, specification, production route and document set.",
+              "links": [
+                {
+                  "text": "OEM/ODM manufacturing",
+                  "href": "/services/health-supplement-manufacturer"
+                }
+              ]
             },
             {
               "type": "paragraph",
@@ -3817,7 +3829,13 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A UAE import and trade distributor serving local pharmacy and supermarket channels planned to build a private-label supplement portfolio. The first project contained two bottled SKUs: a multivitamin gummy and a botanical hard capsule. The client wanted one partner to coordinate the two formats, needed Halal-related documentation for the project and wanted the delivery timing kept as close as practical."
+              "text": "A UAE import and trade distributor serving local pharmacy and supermarket channels planned to build a private-label supplement portfolio. The first project contained two bottled SKUs: a multivitamin gummy and a botanical hard capsule. The client wanted one partner to coordinate the two formats, needed Halal-related documentation for the project and wanted the delivery timing kept as close as practical.",
+              "links": [
+                {
+                  "text": "private-label supplement portfolio",
+                  "href": "/blog/multi-sku-private-label-supplement-launch"
+                }
+              ]
             }
           ]
         },
@@ -3995,6 +4013,16 @@
             {
               "type": "paragraph",
               "text": "Check the document holder, applicable production entity, scope and validity for the actual SKU. Do not assume that a Halal document from one production route automatically applies to another."
+            }
+          ]
+        },
+        {
+          "title": "Can MINGRI HEALTH help an existing Private Label project expand into an additional product format?",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Yes. An additional dosage form can be coordinated as part of a broader Private Label project, but it should be treated as a new technical route rather than a direct copy of the existing product. The new format should go through its own feasibility review, sampling and approval, specification confirmation, production route and supporting documentation."
             }
           ]
         },

@@ -251,3 +251,23 @@ test('articles 08 and 09 preserve requested links and FAQ additions',()=>{
     }
   }
 })
+
+test('article 13 preserves requested links and FAQ addition',()=>{
+  const post=blogPosts.find(item=>item.slug==='coordinate-multiple-supplement-formats-one-project')
+  assert.ok(post)
+  const expected=[
+    ['each dosage form','/blog/choose-right-dosage-form-custom-supplement'],
+    ['OEM/ODM manufacturing','/services/health-supplement-manufacturer'],
+    ['private-label supplement portfolio','/blog/multi-sku-private-label-supplement-launch'],
+  ]
+  const sections=post.sections.en
+  const links=sections.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+  for(const [text,href] of expected){
+    assert.ok(links.some(link=>link.text===text&&link.href===href),`${text}: ${href}`)
+  }
+  const faqTitle='Can MINGRI HEALTH help an existing Private Label project expand into an additional product format?'
+  const faqIndex=sections.findIndex(section=>section.title===faqTitle)
+  const conclusionIndex=sections.findIndex(section=>section.title==='Conclusion')
+  assert.ok(faqIndex>=0)
+  assert.equal(faqIndex,conclusionIndex-1)
+})
