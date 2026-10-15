@@ -10083,5 +10083,593 @@
       }
     ]
   }
+},
+{
+  "slug": "private-label-dietary-supplements-pharmacies-china",
+  "date": "2026-10-15",
+  "updated": "2026-10-15",
+  "availableLanguages": [
+    "en"
+  ],
+  "reading": {
+    "en": "10 min read"
+  },
+  "title": {
+    "en": "Private Label Dietary Supplements for Pharmacies: How to Build an Own-Brand Range With a Manufacturer in China"
+  },
+  "description": {
+    "en": "A practical guide for pharmacies building a Private Label supplement range with a manufacturer in China, covering dosage forms, sampling, MOQ, packaging, documentation and multi-SKU coordination."
+  },
+  "editorNote": {
+    "en": "Editor's Note: Product formulas, dosage forms, MOQ, packaging, documentation, timelines and destination-market requirements should be confirmed for each project. This article does not replace local regulatory, labeling or market-entry advice."
+  },
+  "summary": {
+    "en": "Building a pharmacy own-brand supplement range involves more than selecting finished products and applying a new label. The project may need to connect the target market, sales channel, product portfolio, dosage forms, formula or specification direction, sampling, packaging, production planning and supporting documentation. MINGRI HEALTH works with brand owners, cross-border sellers, distributors, pharmacies, supermarkets and other customers, and supports OEM, ODM and Private Label cooperation for overseas nutrition and health product projects. The exact product route, formula, specification, MOQ, packaging, documentation and production schedule are confirmed according to the individual project."
+  },
+  "sections": {
+    "en": [
+      {
+        "title": "1. Start With the Market and Pharmacy Channel",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A pharmacy own-brand project should begin by defining what will be sold, where it will be sold and how the product range will be structured."
+          },
+          {
+            "type": "paragraph",
+            "text": "The initial brief can include:"
+          },
+          {
+            "type": "unordered",
+            "text": "target country or region;"
+          },
+          {
+            "type": "unordered",
+            "text": "sales channel;"
+          },
+          {
+            "type": "unordered",
+            "text": "target customer and product positioning;"
+          },
+          {
+            "type": "unordered",
+            "text": "product concept and preferred dosage form;"
+          },
+          {
+            "type": "unordered",
+            "text": "formula or ingredient direction, if already known;"
+          },
+          {
+            "type": "unordered",
+            "text": "packaging preference;"
+          },
+          {
+            "type": "unordered",
+            "text": "expected first-order quantity; and"
+          },
+          {
+            "type": "unordered",
+            "text": "intended launch timing."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH's project-planning approach treats pharmacy as one possible sales-channel direction alongside e-commerce, retail and distributor networks."
+          },
+          {
+            "type": "paragraph",
+            "text": "This matters because the same supplement concept may require different decisions when the dosage form, packaging, specification, documentation or destination market changes."
+          },
+          {
+            "type": "paragraph",
+            "text": "For a buyer planning several own-brand products, it is therefore more useful to define the product portfolio first than to begin with a general product catalog."
+          }
+        ]
+      },
+      {
+        "title": "2. Choose the Right Private Label Cooperation Route",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A pharmacy own-brand project does not always begin from a finished formula."
+          },
+          {
+            "type": "paragraph",
+            "text": "Some buyers may already have a relatively defined product and mainly need manufacturing and packaging execution. Others may begin with a product concept, preferred ingredients or a market direction and still need formula, dosage-form or specification development."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH supports OEM, ODM and Private Label Dietary Supplements cooperation.",
+            "links": [
+              {
+                "text": "Private Label Dietary Supplements",
+                "href": "/services/private-label-supplements"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Its Private Label service may involve an existing product direction, an adjusted solution or new development. If deeper product development is needed, the project can move through a formula-development route."
+          },
+          {
+            "type": "paragraph",
+            "text": "The appropriate cooperation model therefore depends on how much of each product has already been defined."
+          }
+        ]
+      },
+      {
+        "title": "3. Build the Range Around Suitable Dosage Forms",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A pharmacy-channel own-brand range may involve more than one dosage form, but different formats should not automatically be treated as interchangeable."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH supports multiple dosage-form directions, including:"
+          },
+          {
+            "type": "unordered",
+            "text": "solid beverages and powders;"
+          },
+          {
+            "type": "unordered",
+            "text": "compressed candy products;"
+          },
+          {
+            "type": "unordered",
+            "text": "beverages and oral liquids;"
+          },
+          {
+            "type": "unordered",
+            "text": "gummies and jellies;"
+          },
+          {
+            "type": "unordered",
+            "text": "softgels;"
+          },
+          {
+            "type": "unordered",
+            "text": "hard capsules;"
+          },
+          {
+            "type": "unordered",
+            "text": "nutrition pastes;"
+          },
+          {
+            "type": "unordered",
+            "text": "tea bags; and"
+          },
+          {
+            "type": "unordered",
+            "text": "energy bars."
+          },
+          {
+            "type": "paragraph",
+            "text": "The final dosage form, formula, specification and manufacturing route are confirmed according to the individual project."
+          },
+          {
+            "type": "paragraph",
+            "text": "For example, a powder, gummy and hard capsule may belong to the same commercial product range, but each format has different technical and manufacturing requirements."
+          },
+          {
+            "type": "paragraph",
+            "text": "If the product format has not yet been confirmed, How to Choose the Right Dosage Form for a Custom Dietary Supplement provides a more detailed decision framework.",
+            "links": [
+              {
+                "text": "How to Choose the Right Dosage Form for a Custom Dietary Supplement",
+                "href": "/blog/choose-right-dosage-form-custom-supplement"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "For a buyer, the useful question is therefore not simply whether a supplier lists many formats. The more practical question is whether each format can keep its own technical route while still being coordinated within one broader project."
+          }
+        ]
+      },
+      {
+        "title": "4. Treat Each SKU as a Separate Technical Route",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When several products are being developed under one own-brand range, each SKU should have a clear product definition."
+          },
+          {
+            "type": "paragraph",
+            "text": "Different SKUs may involve different:"
+          },
+          {
+            "type": "unordered",
+            "text": "dosage forms;"
+          },
+          {
+            "type": "unordered",
+            "text": "formulas;"
+          },
+          {
+            "type": "unordered",
+            "text": "raw materials;"
+          },
+          {
+            "type": "unordered",
+            "text": "production routes;"
+          },
+          {
+            "type": "unordered",
+            "text": "packaging materials;"
+          },
+          {
+            "type": "unordered",
+            "text": "sample versions;"
+          },
+          {
+            "type": "unordered",
+            "text": "testing requirements;"
+          },
+          {
+            "type": "unordered",
+            "text": "documentation; and"
+          },
+          {
+            "type": "unordered",
+            "text": "production schedules."
+          },
+          {
+            "type": "paragraph",
+            "text": "A broader project can coordinate these products commercially, but product-specific technical control should still be maintained."
+          },
+          {
+            "type": "paragraph",
+            "text": "This distinction is especially important when the range combines different dosage forms."
+          },
+          {
+            "type": "paragraph",
+            "text": "A more detailed explanation is available in How Can a Supplement Manufacturer Coordinate Multiple Product Formats in One Project?.",
+            "links": [
+              {
+                "text": "How Can a Supplement Manufacturer Coordinate Multiple Product Formats in One Project?",
+                "href": "/blog/coordinate-multiple-supplement-formats-one-project"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "5. Use Sampling Before Production Approval",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Sampling provides a checkpoint between a product concept and mass production."
+          },
+          {
+            "type": "paragraph",
+            "text": "Depending on the product, sample review may cover taste, appearance, texture, solubility, product specification and packaging-related feedback."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH's workflow uses sampling, sample review and approval before the project moves into production preparation. Standard projects use approximately three working days as a reference sampling period, while complex formulas, special ingredients, customized packaging or projects requiring additional testing or adjustment may take longer."
+          },
+          {
+            "type": "paragraph",
+            "text": "For a multi-SKU own-brand range, one approved sample should not automatically be treated as approval for another product."
+          },
+          {
+            "type": "paragraph",
+            "text": "Each product should have its own confirmed formula, specification, label content, packaging materials and acceptance standards before production preparation."
+          },
+          {
+            "type": "paragraph",
+            "text": "More detail on this stage is available in How Are Supplement Samples Reviewed Before Mass Production?.",
+            "links": [
+              {
+                "text": "How Are Supplement Samples Reviewed Before Mass Production?",
+                "href": "/blog/supplement-sample-review-before-mass-production"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "6. Plan Packaging and MOQ Together",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Packaging should not be treated only as a design step at the end of the project."
+          },
+          {
+            "type": "paragraph",
+            "text": "It can affect MOQ, production timing, product compatibility and the overall commercial plan."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH can discuss Private Label packaging directions such as bags, jars and sachets, while other suitable packaging formats may be selected according to the dosage form. Packaging feasibility, MOQ and lead time are confirmed on a project-by-project basis."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH also does not use one universal MOQ for every Private Label dietary supplement project."
+          },
+          {
+            "type": "paragraph",
+            "text": "MOQ can vary according to:"
+          },
+          {
+            "type": "unordered",
+            "text": "dosage form;"
+          },
+          {
+            "type": "unordered",
+            "text": "formula;"
+          },
+          {
+            "type": "unordered",
+            "text": "ingredients;"
+          },
+          {
+            "type": "unordered",
+            "text": "packaging materials; and"
+          },
+          {
+            "type": "unordered",
+            "text": "production-line specifications."
+          },
+          {
+            "type": "paragraph",
+            "text": "For a multi-SKU own-brand range, MOQ should therefore be evaluated according to the individual product route rather than assuming that every SKU will use the same minimum quantity."
+          }
+        ]
+      },
+      {
+        "title": "7. Match Quality Evidence and Documentation to the Actual Product",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Overseas supplement projects may require quality information and supporting documentation to stay aligned with the actual product and manufacturing route."
+          },
+          {
+            "type": "paragraph",
+            "text": "The relevant information can depend on the project and may involve product specifications, testing information, production records, label information and other supporting documentation."
+          },
+          {
+            "type": "paragraph",
+            "text": "Certificate scope should also be checked against the relevant product, production entity, scope and validity rather than assuming that one certificate automatically applies to every SKU."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH can coordinate production systems and supporting project documentation according to the product and destination-market requirements. Final market entry, labeling and sales compliance should still be confirmed for the specific product and market by the customer, importer and/or an appropriate local professional."
+          },
+          {
+            "type": "paragraph",
+            "text": "For a more detailed buyer checklist, see What Quality Documents Should Supplement Buyers Ask a Manufacturer For?.",
+            "links": [
+              {
+                "text": "What Quality Documents Should Supplement Buyers Ask a Manufacturer For?",
+                "href": "/blog/quality-documents-supplement-buyers-should-request"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "8. A Relevant Multi-SKU Example for Pharmacy and Supermarket Channels",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "One MINGRI HEALTH project involved a UAE importer and distributor serving pharmacy and supermarket channels."
+          },
+          {
+            "type": "paragraph",
+            "text": "The project included two Private Label products:"
+          },
+          {
+            "type": "unordered",
+            "text": "a multivitamin gummy; and"
+          },
+          {
+            "type": "unordered",
+            "text": "a botanical hard capsule."
+          },
+          {
+            "type": "paragraph",
+            "text": "The customer itself was an importer and distributor rather than a pharmacy."
+          },
+          {
+            "type": "paragraph",
+            "text": "The two products were coordinated within one broader project while keeping the production route, sample review, documentation and quality evidence specific to each SKU."
+          },
+          {
+            "type": "paragraph",
+            "text": "For the gummy, the development review focused on active-component compatibility, the gelling and sugar system, flavor and sticking risk."
+          },
+          {
+            "type": "paragraph",
+            "text": "For the hard capsule, the review focused on powder flow, fill limits and capsule-material compatibility."
+          },
+          {
+            "type": "paragraph",
+            "text": "After first-round feedback, the gummy flavor and anti-sticking approach were adjusted, while the capsule formula ratio and fill verification were refined. Second-round samples were then approved before production preparation."
+          },
+          {
+            "type": "paragraph",
+            "text": "The project also required applicable Halal and quality documentation to match the actual production route for each SKU."
+          },
+          {
+            "type": "paragraph",
+            "text": "This example shows how products intended for pharmacy and supermarket channels can be coordinated commercially while still maintaining separate technical controls for each dosage form."
+          }
+        ]
+      },
+      {
+        "title": "9. Plan Repeat Orders From the First Production Version",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An own-brand range may change over time through repeat orders, packaging updates, product adjustments or additional SKUs."
+          },
+          {
+            "type": "paragraph",
+            "text": "Maintaining a clear approved version of each product can make later orders easier to manage."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH's manufacturing workflow includes project review and repeat-order planning so that customer feedback, product changes and possible improvements can be recorded for later batches."
+          },
+          {
+            "type": "paragraph",
+            "text": "If a later order changes the formula, packaging, specification or label, those changes can be evaluated against the previously approved version instead of treating the next order as a completely unrelated project."
+          },
+          {
+            "type": "paragraph",
+            "text": "The complete workflow is explained in Dietary Supplement Manufacturing Process in China: From Inquiry to Delivery.",
+            "links": [
+              {
+                "text": "Dietary Supplement Manufacturing Process in China: From Inquiry to Delivery",
+                "href": "/blog/dietary-supplement-manufacturing-process-china"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "10. Where MINGRI HEALTH Fits",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH works with brand owners, cross-border sellers, distributors, pharmacies, supermarkets and other customers, with its overseas positioning covering markets including Europe, the United States and the Middle East."
+          },
+          {
+            "type": "paragraph",
+            "text": "Its OEM, ODM and Private Label cooperation can connect different stages of a project, including product development, dosage-form selection, sampling, packaging, production preparation, manufacturing and project documentation."
+          },
+          {
+            "type": "paragraph",
+            "text": "Depending on the project, cooperation may begin from an existing product direction, an adjusted solution or new development."
+          },
+          {
+            "type": "paragraph",
+            "text": "There is no universal MOQ for all products."
+          },
+          {
+            "type": "paragraph",
+            "text": "For standard sampling projects, approximately three working days is used as a reference, while complex projects may require longer."
+          },
+          {
+            "type": "paragraph",
+            "text": "For mass production, the general reference is approximately 30-45 days after the order is placed and packaging has been reviewed and confirmed. Actual lead time depends on raw materials, packaging materials, sample approval, order quantity, testing requirements and the production schedule."
+          },
+          {
+            "type": "paragraph",
+            "text": "The actual cooperation route therefore needs to be confirmed according to the specific product rather than assuming that one formula, MOQ, timeline or documentation package applies to an entire own-brand range."
+          }
+        ]
+      },
+      {
+        "title": "Frequently Asked Questions",
+        "level": 1,
+        "blocks": []
+      },
+      {
+        "title": "Can pharmacies discuss Private Label dietary supplement projects with MINGRI HEALTH?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Yes. Pharmacies are among the customer types MINGRI HEALTH works with, and MINGRI HEALTH supports OEM, ODM and Private Label cooperation. The exact product, formula, dosage form, packaging, MOQ, documentation and cooperation scope should be confirmed according to the individual project."
+          }
+        ]
+      },
+      {
+        "title": "Can a pharmacy-channel Private Label project include multiple supplement formats?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH supports multiple dosage-form directions, including solid beverages and powders, compressed candy products, beverages and oral liquids, gummies and jellies, softgels, hard capsules, nutrition pastes, tea bags and energy bars. The feasibility, formula, specification and manufacturing route should be confirmed separately for each product in the project."
+          }
+        ]
+      },
+      {
+        "title": "Does a pharmacy need a finished formula before discussing a Private Label project?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Not necessarily. Private Label cooperation may involve an existing product direction, an adjusted solution or new development. The appropriate route depends on how much of the product concept, formula and specification has already been defined."
+          }
+        ]
+      },
+      {
+        "title": "What is the MOQ for a pharmacy-channel Private Label supplement project?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "There is no single universal MOQ. The applicable quantity can vary according to dosage form, formula, ingredients, packaging materials and production-line specifications."
+          }
+        ]
+      },
+      {
+        "title": "How long does sampling take?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For standard projects, approximately three working days is used as a reference sampling time. Complex formulas, special ingredients, customized packaging or projects requiring additional testing or adjustment may take longer."
+          }
+        ]
+      },
+      {
+        "title": "Can MINGRI HEALTH coordinate a multi-SKU project intended for pharmacy or retail channels?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH has coordinated multi-SKU overseas projects involving different dosage forms. In the UAE importer and distributor project serving pharmacy and supermarket channels, packaging selection, label review, testing plans, sample versions and production scheduling were coordinated while product-specific manufacturing and documentation requirements remained separate for each SKU."
+          }
+        ]
+      },
+      {
+        "title": "Can MINGRI HEALTH guarantee that every product will meet all requirements in the destination market?",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "No blanket guarantee should be made. MINGRI HEALTH can coordinate production and supporting project documentation according to the product and destination-market requirements. Final market entry, labeling and sales compliance should be confirmed for the specific product and market by the customer, importer and/or an appropriate local professional."
+          }
+        ]
+      },
+      {
+        "title": "Conclusion",
+        "level": 1,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Building a pharmacy own-brand supplement range involves more than selecting several products and applying one brand identity."
+          },
+          {
+            "type": "paragraph",
+            "text": "A structured project connects the target market and sales channel with the product brief, dosage form, formula or specification, sampling, packaging, MOQ, manufacturing route, quality evidence and supporting documentation for each SKU."
+          },
+          {
+            "type": "paragraph",
+            "text": "MINGRI HEALTH supports OEM, ODM and Private Label cooperation across multiple supplement formats and works with customer types that include pharmacies and other retail channels."
+          },
+          {
+            "type": "paragraph",
+            "text": "For a pharmacy-channel buyer, the practical starting point is to define the target market, planned product range, preferred formats, packaging direction and expected order requirements so that the appropriate product and manufacturing route can be evaluated project by project."
+          }
+        ]
+      }
+    ]
+  }
 }
 ]

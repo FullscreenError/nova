@@ -271,3 +271,30 @@ test('article 13 preserves requested links and FAQ addition',()=>{
   assert.ok(faqIndex>=0)
   assert.equal(faqIndex,conclusionIndex-1)
 })
+
+test('pharmacy private label guide preserves requested links and FAQ',()=>{
+  const post=blogPosts.find(item=>item.slug==='private-label-dietary-supplements-pharmacies-china')
+  assert.ok(post)
+  assert.deepEqual(blogPostLanguages(post),['en'])
+  assert.ok(post.summary.en)
+  assert.ok(post.editorNote.en)
+  const sections=post.sections.en
+  const links=sections.flatMap(section=>section.blocks.flatMap(block=>block.links||[]))
+  assert.deepEqual(links.map(link=>[link.text,link.href]),[
+    ['Private Label Dietary Supplements','/services/private-label-supplements'],
+    ['How to Choose the Right Dosage Form for a Custom Dietary Supplement','/blog/choose-right-dosage-form-custom-supplement'],
+    ['How Can a Supplement Manufacturer Coordinate Multiple Product Formats in One Project?','/blog/coordinate-multiple-supplement-formats-one-project'],
+    ['How Are Supplement Samples Reviewed Before Mass Production?','/blog/supplement-sample-review-before-mass-production'],
+    ['What Quality Documents Should Supplement Buyers Ask a Manufacturer For?','/blog/quality-documents-supplement-buyers-should-request'],
+    ['Dietary Supplement Manufacturing Process in China: From Inquiry to Delivery','/blog/dietary-supplement-manufacturing-process-china'],
+  ])
+  for(const link of links){
+    const block=sections.flatMap(section=>section.blocks).find(item=>item.links?.includes(link))
+    assert.ok(block.text.includes(link.text))
+  }
+  const faqIndex=sections.findIndex(section=>section.title==='Frequently Asked Questions')
+  const conclusionIndex=sections.findIndex(section=>section.title==='Conclusion')
+  assert.ok(faqIndex>=0)
+  assert.ok(faqIndex<conclusionIndex)
+  assert.equal(sections.slice(faqIndex+1,conclusionIndex).filter(section=>section.level===2).length,7)
+})
