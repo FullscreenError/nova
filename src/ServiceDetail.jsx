@@ -1,4 +1,5 @@
 import React from 'react'
+import RelatedBuyerGuides from './RelatedBuyerGuides'
 import { ArrowUpRight } from 'lucide-react'
 import { entries, detailTranslations, englishServiceSeo } from './serviceData'
 import { servicePath, serviceLanguages } from './serviceRoutes'
@@ -51,6 +52,7 @@ export default function ServiceDetail({ index, language }) {
       <section className="service-faq" id="faq"><h2>{t(['合作常见问题', 'Planning your project', 'Вопросы по проекту'])}</h2>{faq.map(([q,a]) => <article key={t(q)}><h3>{t(q)}</h3><p>{t(a)}</p></article>)}</section>
       <section className="service-resources"><h2>{t(['产品与公司资料', 'Products and company information', 'Продукция и компания'])}</h2><a href={corePath('products',language)}>{t(['查看可选产品剂型', 'Explore product formats', 'Формы продукции'])} ↗</a><a href={corePath('about',language)}>{t(['了解公司与质量体系', 'Company and quality overview', 'Компания и система качества'])} ↗</a></section>
       <nav className="service-related" aria-label={t(['相关服务', 'Related services', 'Другие услуги'])}><h2>{t(['其他合作方向', 'Other ways to work together', 'Другие направления сотрудничества'])}</h2>{entries.map((entry, i) => i !== index && <a key={entry.id} href={servicePath(i, language)}>{t(entry.title)}<ArrowUpRight size={18}/></a>)}</nav>
+      <RelatedBuyerGuides index={index} language={language}/>
     </div>
     <footer className="business-footer"><div className="shell"><h2>{t(['讨论你的产品计划', 'Discuss your product plan', 'Обсудим ваш продукт'])}</h2><a href="mailto:mrjk168@outlook.com">mrjk168@outlook.com <ArrowUpRight size={18}/></a><a className="service-privacy" href={corePath('privacy',language)}>{t(['隐私政策', 'Privacy policy', 'Конфиденциальность'])}</a></div></footer>
   </main>

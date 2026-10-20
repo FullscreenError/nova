@@ -13,3 +13,25 @@ test('each service locale has a unique stable URL that resolves to its content',
   assert.equal(matchService('/services'), null)
   assert.equal(matchService('/services/unknown'), null)
 })
+
+
+test('buyer guide groups link to four distinct published English articles per service', async()=>{
+  const { serviceBuyerGuides, buyerGuideImages }=await import('../src/serviceBuyerGuides.js')
+  const { blogPosts, blogPostLanguages }=await import('../src/blogData.js')
+  const fs=await import('node:fs')
+  assert.deepEqual(Object.keys(serviceBuyerGuides),['0','1','2'])
+  const allSlugs=[]
+  for(const group of Object.values(serviceBuyerGuides)){
+    assert.equal(group.intro.length,3)
+    assert.equal(group.guides.length,4)
+    for(const [slug,imageKey,description] of group.guides){
+      const post=blogPosts.find(post=>post.slug===slug)
+      assert.ok(post,slug)
+      assert.ok(blogPostLanguages(post).includes('en'),slug)
+      assert.ok(description)
+      assert.ok(fs.existsSync(new URL('../public'+buyerGuideImages[imageKey].src,import.meta.url)))
+      allSlugs.push(slug)
+    }
+  }
+  assert.equal(new Set(allSlugs).size,12)
+})
