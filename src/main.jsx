@@ -3,8 +3,9 @@ import { matchService, servicePath } from './serviceRoutes'
 import ProductFormatPage from './ProductFormatPage'
 import { matchProductFormat, productFormats, productPath } from './productRoutes'
 import React from 'react'
+import ProcessExplorer from './ProcessExplorer'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import { ArrowDownRight, ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
 import './styles.css'
 import './DoseObjects.css'
 import CardNav from './CardNav'
@@ -56,14 +57,6 @@ const serviceData = [
   {icon:Globe2,no:'04',title:'贸易与全球交付',en:'TRADE & DELIVERY',text:'协同标签、产品资料、包材与交付，让合作从样品稳定走向批量。',href:'/services/global-supplement-delivery'},
 ]
 
-const processData = [
-  [['需求定义','Define the brief','Определение задачи'],['明确市场、渠道、人群、剂型与目标成本','Align the market, channel, audience, format and target cost.','Определяем рынок, канал, аудиторию, форму и целевую стоимость.']],
-  [['方案与配方','Solution and formula','Решение и рецептура'],['评估成熟配方或进入定制研发','Select a proven formula or begin custom development.','Выбираем готовую рецептуру или начинаем индивидуальную разработку.']],
-  [['样品测试','Sample testing','Тестирование образцов'],['确认口感、规格、稳定性与包装方向','Confirm taste, specification, stability and packaging direction.','Подтверждаем вкус, спецификацию, стабильность и упаковку.']],
-  [['合规与包材','Compliance and packaging','Соответствие и упаковка'],['协同标签、产品资料和包装落地','Coordinate labels, product documents and packaging execution.','Согласуем маркировку, документы и производство упаковки.']],
-  [['规模生产','Scaled manufacturing','Серийное производство'],['按确认标准组织生产与质量控制','Manufacture and control quality against approved standards.','Производим и контролируем качество по утвержденным стандартам.']],
-  [['交付复盘','Delivery and review','Поставка и анализ'],['完成交付并支持后续产品迭代','Complete delivery and support the next product iteration.','Завершаем поставку и поддерживаем дальнейшее развитие продукта.']],
-]
 
 const qualityData = [
   [['原料管理','Ingredient management','Управление сырьем'],['从供应商与来料环节开始建立质量边界。','Set quality boundaries from supplier approval through incoming inspection.','Устанавливаем требования к качеству от поставщика до входного контроля.']],
@@ -207,7 +200,7 @@ export function App({initialLanguage='en'}){
     <section className="process section shell" id="process">
       <div className="section-index">04 / OEM & ODM PROCESS</div>
       <div className="section-head"><div><p className="kicker">OEM / ODM</p><h2>{t('每一步清晰，','A clear process,','Понятный процесс,')}<br/><span>{t('合作才更确定。','from brief to delivery.','от задачи до поставки.')}</span></h2></div><p>{t('根据项目复杂度调整流程，以阶段确认减少返工与信息损耗。','A staged process that reduces rework and keeps decisions aligned.','Поэтапный процесс снижает переделки и сохраняет согласованность решений.')}</p></div>
-      <ol className="process-list">{processData.map(([title,text],i)=><li key={title[1]}><span>0{i+1}</span><div><h3>{t(...title)}</h3><p>{t(...text)}</p></div><ArrowDownRight size={20}/></li>)}</ol>
+      <ProcessExplorer language={language}/>
     </section>
 
     <section className="quality section" id="quality"><div className="shell">
