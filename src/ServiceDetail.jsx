@@ -3,7 +3,8 @@ import RelatedBuyerGuides from './RelatedBuyerGuides'
 import { ArrowUpRight } from 'lucide-react'
 import { entries, detailTranslations, englishServiceSeo } from './serviceData'
 import { servicePath, serviceLanguages } from './serviceRoutes'
-import { questions, commonQuestions } from './serviceQuestions'
+import { getServiceQuestions } from './serviceQuestions'
+import OemWorkflow from './OemWorkflow'
 import InquiryForm from './InquiryForm'
 import SiteHeader from './SiteHeader'
 import { corePath } from './coreRoutes'
@@ -20,7 +21,7 @@ export default function ServiceDetail({ index, language }) {
   const seo = language === 'en' ? englishServiceSeo[index] : null
   const heading = seo?.h1 || title
   const url = `https://mingrihealth.com${servicePath(index, language)}`
-  const faq = [...questions[index], ...commonQuestions]
+  const faq = getServiceQuestions(index)
   const home = t(['首页', 'Home', 'Главная'])
   const services = t(['核心业务', 'Services', 'Услуги'])
   const schema = {
@@ -49,6 +50,7 @@ export default function ServiceDetail({ index, language }) {
     <section className="service-detail-hero shell"><p className="kicker">{item.no} / {t(['核心业务', 'CORE CAPABILITIES', 'КЛЮЧЕВЫЕ УСЛУГИ'])}</p><h1>{heading}</h1>{seo&&<p className="service-detail-subtitle">{seo.subtitle}</p>}<p>{t(item.intro)}</p><button className="business-inquiry" onClick={() => setOpen(true)}>{t(['咨询这项服务', 'Discuss this service', 'Обсудить услугу'])}<ArrowUpRight size={18}/></button></section>
     <div className="service-detail-content shell">
       <section className="service-overview"><h2>{t(['合作范围', 'Scope of cooperation', 'Объем сотрудничества'])}</h2><div className="business-details">{[[t(['适合客户', 'Who it is for', 'Для кого']), details.forWhom], [t(['服务内容', 'What we do', 'Что мы делаем']), details.services], [t(['交付内容', 'Deliverables', 'Результаты']), details.outputs]].map(([label, values]) => <section key={label}><h3>{label}</h3><ul>{values.map(value => <li key={value}>{value}</li>)}</ul></section>)}</div></section>
+      {index===1&&<OemWorkflow language={language}/>}
       <section className="service-faq" id="faq"><h2>{t(['合作常见问题', 'Planning your project', 'Вопросы по проекту'])}</h2>{faq.map(([q,a]) => <article key={t(q)}><h3>{t(q)}</h3><p>{t(a)}</p></article>)}</section>
       <section className="service-resources"><h2>{t(['产品与公司资料', 'Products and company information', 'Продукция и компания'])}</h2><a href={corePath('products',language)}>{t(['查看可选产品剂型', 'Explore product formats', 'Формы продукции'])} ↗</a><a href={corePath('about',language)}>{t(['了解公司与质量体系', 'Company and quality overview', 'Компания и система качества'])} ↗</a></section>
       <nav className="service-related" aria-label={t(['相关服务', 'Related services', 'Другие услуги'])}><h2>{t(['其他合作方向', 'Other ways to work together', 'Другие направления сотрудничества'])}</h2>{entries.map((entry, i) => i !== index && <a key={entry.id} href={servicePath(i, language)}>{t(entry.title)}<ArrowUpRight size={18}/></a>)}</nav>
