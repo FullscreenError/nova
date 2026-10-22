@@ -6,9 +6,9 @@ export const questions = [
     [['研发阶段交付什么？','What does development deliver?','Каковы результаты разработки?'],['配方方向、产品规格、样品及迭代记录，以及量产建议和成本区间；具体范围按项目确认。','Deliverables include a formula direction, specifications, samples and iteration records, plus scale-up guidance and a cost range. Confirm the scope for your project.','Результаты включают направление рецептуры, спецификации, образцы, историю доработок и рекомендации по масштабированию и стоимости. Объем согласуется для проекта.']],
   ],
   [
-    [['已有配方能委托生产吗？','Can you manufacture an existing formula?','Можно ли произвести готовую рецептуру?'],['成熟配方委托生产属于服务范围，需先确认原料、工艺、规格与样品。','Production of proven formulas is within the service scope, subject to ingredient, process, specification and sample confirmation.','Производство по готовым рецептурам входит в услуги после согласования сырья, процесса, спецификации и образцов.']],
-    [['生产前需要确认什么？','What must be agreed before production?','Что согласовать перед производством?'],['确认配方与规格、原料和包材、生产工艺、样品及产前标准。','Agree on the formula and specifications, ingredients and packaging, production process, samples and pre-production standards.','Согласуйте рецептуру, спецификации, сырье, упаковку, процесс, образцы и допроизводственные стандарты.']],
-    [['生产交付包含哪些资料？','Which records accompany production?','Какие документы сопровождают производство?'],['服务范围包括生产与质量记录、检测与留样，以及包装和批次交付资料；按项目确认具体文件。','The scope includes production and quality records, testing and retention samples, and packaging and batch-delivery documents. Confirm the documents required for the project.','Объем включает производственные записи, документы качества, испытания, контрольные образцы и документы по упаковке и партиям. Перечень согласуется для проекта.']],
+    [['已有配方能委托生产吗？','Can you manufacture an existing formula?','Можно ли произвести готовую рецептуру?'],['已有配方项目可根据原料、生产工艺、规格、生产线适配性及样品确认情况进行评估。','Projects with an existing formula can be evaluated based on raw materials, manufacturing process, specification, production-line fit and sample confirmation.','Проекты с существующей рецептурой оцениваются с учетом сырья, производственного процесса, спецификации, соответствия производственной линии и подтверждения образцов.']],
+    [['生产前需要确认什么？','What must be agreed before production?','Что согласовать перед производством?'],['批量生产前，应确认样品、配方、规格、标签内容、包装材料和验收标准。','Before mass production, the sample, formula, specification, label content, packaging materials and acceptance standards should be confirmed.','Перед серийным производством необходимо подтвердить образец, рецептуру, спецификацию, содержание маркировки, упаковочные материалы и критерии приемки.']],
+    [['生产交付包含哪些资料？','Which records accompany production?','Какие документы сопровождают производство?'],['项目资料可包括产品规格、检验计划、批次记录、合规核对清单及相关交付资料。适用资料根据具体产品和项目确认。','Project documentation may include product specifications, inspection plans, batch records, compliance checklists and relevant delivery documentation. The applicable documentation is confirmed according to the specific product and project.','Проектная документация может включать спецификации продукта, планы контроля, записи по партиям, контрольные перечни соответствия и документы поставки. Применимый комплект подтверждается для конкретного продукта и проекта.']],
   ],
   [
     [['成熟方案适合什么项目？','Who are ready solutions for?','Для кого подходят готовые решения?'],['适合需要成熟选品方向、首次进入营养健康行业或希望减少前期探索的团队。','They suit teams seeking proven product directions, entering the nutrition market or reducing early product exploration.','Для команд, которым нужны проверенные направления, выход на рынок питания или сокращение начального поиска продукта.']],
@@ -25,3 +25,16 @@ export const commonQuestions = [
   [['起订量和交期是多少？','What are the minimum order and lead time?','Каковы минимальный заказ и сроки?'],['目前不提供统一承诺。请提交剂型、包装、数量及目标市场，由团队结合项目确认。','There is no single published commitment. Submit the format, packaging, quantity and target market for a project-specific review.','Единых опубликованных условий нет. Передайте форму, упаковку, количество и рынок для оценки проекта.']],
   [['如何查看适用资质？','How can I check applicable qualifications?','Как проверить применимые сертификаты?'],['关于我们页面提供质量与资质概览。具体证书主体、适用范围和有效性请在项目沟通时核实。','The About page provides a quality and qualifications overview. Verify the certificate holder, scope and validity during project discussions.','На странице компании представлен обзор качества и квалификаций. Уточните владельца, область действия и срок сертификатов при обсуждении проекта.']],
 ]
+
+
+// Manufacturer-specific terms leave other service pages on their existing FAQ.
+export const manufacturerMoqAnswer = [
+  '没有适用于所有项目的统一起订量。最低数量取决于剂型、配方、原料、包装及生产线要求。批量生产通常在下单并完成包装确认后约需 30–45 天。实际时间取决于原料、包装、样品确认、订单数量、检测及生产排期。',
+  'There is no universal MOQ. The applicable minimum depends on the dosage form, formula, raw materials, packaging and production-line requirements. Bulk production generally takes 30–45 days after order placement and packaging approval. Actual timing depends on raw materials, packaging, sample approval, order quantity, testing and production scheduling.',
+  'Единого MOQ для всех проектов нет. Минимальный объем зависит от формы продукта, рецептуры, сырья, упаковки и требований производственной линии. Серийное производство обычно занимает 30–45 дней после размещения заказа и утверждения упаковки. Фактический срок зависит от сырья, упаковки, утверждения образца, объема заказа, испытаний и производственного графика.',
+]
+export function getServiceQuestions(index){
+  return [...questions[index], ...commonQuestions].map(([question,answer],questionIndex)=>[
+    question,index===1&&questionIndex===questions[index].length?manufacturerMoqAnswer:answer,
+  ])
+}
