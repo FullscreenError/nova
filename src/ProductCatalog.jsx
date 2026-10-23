@@ -183,7 +183,6 @@ export default function ProductCatalog({products,initialLanguage='en'}){
     <Breadcrumbs page="products" language={language}/>
 
     <section className="catalog-hero shell">
-      <div className="section-index">PRODUCT CATALOG / 2024</div>
       <div className="catalog-hero-grid"><div><p className="kicker">{t(['产品目录','Product catalog','Каталог продуктов'])}</p><h1>{t(['按剂型寻找，','Explore by format,','Выберите форму,'])}<br/><span>{t(['适合你的产品方向。','build for your market.','создайте свой продукт.'])}</span></h1></div><p>{t(['以下内容用于展示可合作的剂型与开发方向。具体配方、规格、起订量与市场合规要求，将根据项目需求进一步确认。','Explore available dosage forms and development directions. Formula, specification, MOQ and compliance are confirmed for each project.','Доступные формы и направления разработки. Рецептура, спецификация, MOQ и требования согласуются для каждого проекта.'])}</p></div>
     </section>
 
