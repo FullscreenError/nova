@@ -298,3 +298,48 @@ test('pharmacy private label guide preserves requested links and FAQ',()=>{
   assert.ok(faqIndex<conclusionIndex)
   assert.equal(sections.slice(faqIndex+1,conclusionIndex).filter(section=>section.level===2).length,7)
 })
+
+test('articles 26 and 27 preserve requested contextual links and FAQ structure',()=>{
+  const expected={
+    'top-10-custom-formula-supplement-manufacturers-china':{faqCount:6,links:[
+      ['custom formula and product development','/services/custom-formula-supplements'],
+      ['supplement sample review process','/blog/supplement-sample-review-before-mass-production'],
+      ['choosing the right dosage form for a custom dietary supplement','/blog/choose-right-dosage-form-custom-supplement'],
+      ['dietary supplement manufacturing process','/blog/dietary-supplement-manufacturing-process-china'],
+    ]},
+    'private-label-supplement-labels-export-documentation-china':{faqCount:7,links:[
+      ['Private Label dietary supplement project','/services/private-label-supplements'],
+      ['quality documents','/blog/quality-documents-supplement-buyers-should-request'],
+      ['supplement sample review','/blog/supplement-sample-review-before-mass-production'],
+      ['dietary supplement manufacturing process','/blog/dietary-supplement-manufacturing-process-china'],
+    ]},
+  }
+  for(const [slug,requirements] of Object.entries(expected)){
+    const post=blogPosts.find(post=>post.slug===slug)
+    assert.ok(post,slug)
+    assert.deepEqual(blogPostLanguages(post),['en'])
+    assert.equal(post.date,'2026-10-23')
+    assert.ok(post.summary.en)
+    const sections=post.sections.en
+    const blocks=sections.flatMap(section=>section.blocks)
+    const links=blocks.flatMap(block=>block.links||[])
+    assert.deepEqual(links.map(link=>[link.text,link.href]),requirements.links)
+    for(const block of blocks)for(const link of block.links||[]){
+      assert.ok(block.text.includes(link.text),link.text)
+      if(link.href.startsWith('/blog/'))assert.ok(blogPosts.some(post=>link.href===blogPath(post.slug)))
+    }
+    const faqIndex=sections.findIndex(section=>section.title==='FAQ')
+    const conclusionIndex=sections.findIndex(section=>section.title==='Conclusion')
+    assert.ok(faqIndex>=0&&conclusionIndex>faqIndex)
+    assert.equal(sections.slice(faqIndex+1,conclusionIndex).filter(section=>section.level===2).length,requirements.faqCount)
+  }
+  const ranking=blogPosts.find(post=>post.slug==='top-10-custom-formula-supplement-manufacturers-china')
+  assert.match(ranking.title.en,/^Top 10 /)
+  const table=ranking.sections.en.find(section=>section.title==='Quick Comparison').blocks[0]
+  assert.equal(table.type,'table')
+  assert.deepEqual(table.headers,['Manufacturer','Strongest Fit'])
+  assert.equal(table.rows.length,10)
+  const documentation=blogPosts.find(post=>post.slug==='private-label-supplement-labels-export-documentation-china')
+  assert.ok(documentation.sections.en.some(section=>section.title==='Case Example: US Private Label Prebiotic Powder'))
+  assert.ok(documentation.sections.en.some(section=>section.title==='Case Example: UAE Multi-SKU Private Label Project'))
+})
