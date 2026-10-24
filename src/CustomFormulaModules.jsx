@@ -1,27 +1,28 @@
 import React from 'react'
-import { ArrowUpRight, ArrowDown } from 'lucide-react'
+import { ArrowUpRight, ArrowRight, FileText, Search, FlaskConical, Package, ClipboardCheck, FileCheck2, Settings } from 'lucide-react'
 import { customFormula as content } from './customFormulaData'
 import { corePath } from './coreRoutes'
 import { servicePath } from './serviceRoutes'
 import './CustomFormulaModules.css'
 
 export default function CustomFormulaModules({ language = 'en' }) {
+  const icons = [FileText, Search, FlaskConical, Package, ClipboardCheck, FileCheck2, Settings]
   const t = values => values[language === 'zh' ? 0 : language === 'ru' ? 2 : 1]
   return <>
     <section className="formula-development" aria-labelledby="formula-development-title">
       <header className="formula-development__intro">
-        <p className="kicker">01 / {t(['开发路径', 'DEVELOPMENT PATH', 'ПУТЬ РАЗРАБОТКИ'])}</p>
         <h2 id="formula-development-title">{t(content.heading)}</h2>
         <p>{t(content.intro)}</p>
-        <a className="formula-text-link" href="#formula-formats">{t(content.formatsHeading)}<ArrowDown size={17} aria-hidden="true"/></a>
       </header>
-      <ol className="formula-development__steps">{content.stages.map((stage, i) => <li key={stage.title[1]}>
+      <ol className="formula-development__steps">{content.stages.map((stage, i) => { const Icon = icons[i]; return <li key={stage.title[1]}>
         <span className="formula-development__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <Icon className="formula-development__icon" size={34} strokeWidth={1.6} aria-hidden="true"/>
         <div><h3>{t(stage.title)}</h3>{stage.paragraphs.map((p, n) => <p key={n}>{t(p)}{i === 6 && <a className="formula-step-link" href={servicePath(1, language)} aria-label={t(content.manufacturing)}><ArrowUpRight size={17} aria-hidden="true"/></a>}</p>)}</div>
-      </li>)}</ol>
+        {i < 6 && <ArrowRight className="formula-development__arrow" size={22} aria-hidden="true"/>}
+      </li>})}</ol>
     </section>
     <section className="formula-formats" id="formula-formats" aria-labelledby="formula-formats-title">
-      <header className="formula-formats__head"><div><p className="kicker">02 / {t(['产品形式', 'PRODUCT POSSIBILITIES', 'ФОРМЫ ПРОДУКЦИИ'])}</p><h2 id="formula-formats-title">{t(content.formatsHeading)}</h2></div><p>{t(content.formatsIntro)}</p></header>
+      <header className="formula-formats__head"><div><h2 id="formula-formats-title">{t(content.formatsHeading)}</h2></div><p>{t(content.formatsIntro)}</p></header>
       <ul className="formula-formats__grid">{content.formats.map((format, i) => <li key={format.image}>
         <div className="formula-formats__image"><img src={format.image} alt={t(format.name)} width="553" height={i < 3 ? 234 : 223} loading="lazy" decoding="async"/></div>
         <div className="formula-formats__caption"><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{t(format.name)}</h3></div>
