@@ -15,7 +15,7 @@ export default function BusinessServices({initialLanguage='en'}){
   const index=language==='zh'?0:language==='en'?1:2
   const t=values=>values[index]
   React.useEffect(()=>{localStorage.setItem('nova-language',language)},[language])
-  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t(['核心业务 — MINGRI HEALTH','Capabilities — MINGRI HEALTH','Услуги — MINGRI HEALTH'])},[language])
+  React.useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':language;document.title=t(['核心业务 — MINGRI HEALTH','Dietary Supplement OEM/ODM & Private Label Services | MINGRI HEALTH','Услуги — MINGRI HEALTH'])},[language])
   React.useEffect(()=>{
     const scrollToHash=()=>{
       const id=decodeURIComponent(window.location.hash.slice(1))
