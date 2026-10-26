@@ -232,24 +232,24 @@ export const customFormula = {
   ],
   "handoff": [
     [
-      "定制配方开发并不止于样品获批。",
-      "Custom formula development continues beyond sample approval.",
-      "Разработка индивидуальной рецептуры продолжается и после утверждения образца."
+      "配方、规格、标签内容、包装材料和验收标准确认后，项目即可进入生产准备阶段。",
+      "After the formula, specification, label content, packaging materials and acceptance criteria are confirmed, the project can move into production preparation.",
+      "После согласования рецептуры, спецификации, текста этикетки, упаковочных материалов и критериев приёмки проект может перейти к подготовке производства."
     ],
     [
-      "配方、规格、标签内容、包装及验收标准确认后，项目即可进入原料与包装准备、生产排期、质量要求、批次文件、生产和交付协调阶段。",
-      "Once the formula, specification, label content, packaging and acceptance criteria have been confirmed, the project can move into raw-material and packaging preparation, production scheduling, quality requirements, batch documentation, manufacturing and delivery coordination.",
-      "После согласования рецептуры, спецификации, этикетки, упаковки и критериев приёмки проект переходит к подготовке сырья и упаковки, планированию производства, требованиям к качеству, документации партии, изготовлению и координации поставки."
+      "MINGRI HEALTH围绕原料、包装材料、生产排期、质量要求及批次文件协调下一阶段工作。",
+      "MINGRI HEALTH coordinates the next stage around raw materials, packaging materials, production scheduling, quality requirements and batch documentation.",
+      "MINGRI HEALTH координирует следующий этап: сырьё, упаковочные материалы, график производства, требования к качеству и документацию партии."
     ],
     [
-      "对于从配方开发转入商业化生产的项目，可进一步了解MINGRI HEALTH的OEM/ODM生产流程。",
-      "For projects moving from formulation into commercial production, explore MINGRI HEALTH's OEM/ODM manufacturing process.",
-      "Для перехода от разработки рецептуры к коммерческому производству ознакомьтесь с процессом OEM/ODM MINGRI HEALTH."
+      "获批项目随后可按已确认的项目要求，推进生产、质量控制和交付。",
+      "The approved project can then proceed to production, quality control and delivery according to the confirmed project requirements.",
+      "Затем утверждённый проект может перейти к производству, контролю качества и поставке согласно согласованным требованиям."
     ]
   ],
   "manufacturing": [
-    "了解OEM/ODM生产流程",
-    "Explore OEM/ODM manufacturing",
-    "Процесс OEM/ODM-производства"
+    "了解MINGRI HEALTH的OEM/ODM生产流程。",
+    "Explore MINGRI HEALTH's OEM/ODM manufacturing process.",
+    "Ознакомьтесь с процессом OEM/ODM-производства MINGRI HEALTH."
   ]
 }

@@ -29,6 +29,6 @@ export default function CustomFormulaModules({ language = 'en' }) {
       </li>)}</ul>
       <div className="formula-formats__footer"><div>{content.notes.map((p, i) => <p key={i}>{t(p)}</p>)}</div><a className="formula-catalog-link" href={corePath('products', language)}>{t(content.explore)}<ArrowUpRight size={19} aria-hidden="true"/></a></div>
     </section>
-    <section className="formula-handoff" aria-labelledby="formula-handoff-title"><div><p className="kicker">{t(['下一阶段', 'THE NEXT STAGE', 'СЛЕДУЮЩИЙ ЭТАП'])}</p><h2 id="formula-handoff-title">{t(content.handoffHeading)}</h2></div><div>{content.handoff.map((p, i) => <p key={i}>{t(p)}</p>)}<a className="formula-text-link" href={servicePath(1, language)}>{t(content.manufacturing)}<ArrowUpRight size={18} aria-hidden="true"/></a></div></section>
+
   </>
 }
