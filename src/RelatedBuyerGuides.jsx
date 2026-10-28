@@ -10,7 +10,7 @@ export default function RelatedBuyerGuides({index,language}){
   const t=(zh,en,ru)=>language==='zh'?zh:language==='ru'?ru:en
   return <section className="buyer-guides" aria-labelledby="buyer-guides-title">
     <div className="buyer-guides__head"><div><p className="kicker">{t('明日健康内容中心','MINGRI HEALTH JOURNAL','ЖУРНАЛ MINGRI HEALTH')}</p><h2 id="buyer-guides-title">{t('相关采购指南','Related Buyer Guides','Руководства для покупателей')}</h2></div><p>{group.intro[language==='zh'?0:language==='ru'?2:1]}</p></div>
-    <div className="buyer-guides__grid">{group.guides.map(([slug,imageKey,description],i)=>{
+    <div className={`buyer-guides__grid${group.guides.length===3?' buyer-guides__grid--three':''}`}>{group.guides.map(([slug,imageKey,description],i)=>{
       const post=blogPosts.find(post=>post.slug===slug)
       const image=buyerGuideImages[imageKey]
       return <a className="buyer-guide" key={slug} href={blogPostPath(post,language)} hrefLang="en">

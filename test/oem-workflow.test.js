@@ -28,8 +28,8 @@ test('manufacturer FAQ terms are isolated and do not mutate shared service answe
     assert.deepEqual(faq.at(-2),commonQuestions[0])
   }
   const manufacturer=getServiceQuestions(1)
-  assert.deepEqual(manufacturer[3][1],manufacturerMoqAnswer)
-  assert.match(manufacturer[3][1][1],/30–45 days after order placement and packaging approval/)
+  assert.deepEqual(manufacturer.at(-2)[1],manufacturerMoqAnswer)
+  assert.match(manufacturer.at(-2)[1][1],/30–45 days after order placement and packaging approval/)
   assert.match(manufacturer[0][1][1],/production-line fit/)
   assert.match(manufacturer[1][1][1],/label content, packaging materials and acceptance standards/)
   assert.match(manufacturer[2][1][1],/compliance checklists/)

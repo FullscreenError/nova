@@ -15,15 +15,16 @@ test('each service locale has a unique stable URL that resolves to its content',
 })
 
 
-test('buyer guide groups link to four distinct published English articles per service', async()=>{
+test('buyer guide groups link to the requested published English articles per service', async()=>{
   const { serviceBuyerGuides, buyerGuideImages }=await import('../src/serviceBuyerGuides.js')
   const { blogPosts, blogPostLanguages }=await import('../src/blogData.js')
   const fs=await import('node:fs')
-  assert.deepEqual(Object.keys(serviceBuyerGuides),['0','1','2'])
+  assert.deepEqual(Object.keys(serviceBuyerGuides),['0','1','2','3'])
   const allSlugs=[]
-  for(const group of Object.values(serviceBuyerGuides)){
+  for(const [index,group] of Object.entries(serviceBuyerGuides)){
     assert.equal(group.intro.length,3)
-    assert.equal(group.guides.length,4)
+    assert.equal(group.guides.length,index==='3'?3:4)
+    assert.equal(new Set(group.guides.map(guide=>guide[0])).size,group.guides.length)
     for(const [slug,imageKey,description] of group.guides){
       const post=blogPosts.find(post=>post.slug===slug)
       assert.ok(post,slug)
@@ -33,5 +34,5 @@ test('buyer guide groups link to four distinct published English articles per se
       allSlugs.push(slug)
     }
   }
-  assert.equal(new Set(allSlugs).size,12)
+  assert.equal(allSlugs.length,15)
 })

@@ -27,6 +27,14 @@ export const serviceBuyerGuides = {
       ['multi-sku-private-label-supplement-launch', 'formats', 'Coordinate several products while keeping each SKU clearly defined.'],
     ],
   },
+  3: {
+    intro: ['帮助你规划营养补充剂项目资料与全球交付的实用指南。', 'Practical guides to help you plan your supplement project documentation and global delivery.', 'Практические руководства по планированию документации и международных поставок для вашего проекта.'],
+    guides: [
+      ['launch-private-label-supplement-project-with-mingri-health', 'formula', 'A step-by-step guide to formula, packaging, labels, documentation and delivery for global brands.'],
+      ['quality-documents-supplement-buyers-should-request', 'quality', 'A guide to COA, specifications, testing reports and project-specific export documentation.'],
+      ['dietary-supplement-manufacturing-process-china', 'packaging', 'Follow the process from inquiry and sample development to mass production, quality control and global delivery.'],
+    ],
+  },
 }
 export const buyerGuideImages = {
   formula: {src:'/buyer-guide-formula.webp',alt:'Technician weighing supplement powder in a factory formulation laboratory'},
