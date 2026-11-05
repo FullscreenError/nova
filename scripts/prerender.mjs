@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises'
+import { getNonBlogMetadata } from '../src/seoMetadata.js'
 import path from 'node:path'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
@@ -156,6 +157,27 @@ try {
     const outputPath=path.resolve('dist',`${page.pathname.slice(1)}.html`)
     await fs.mkdir(path.dirname(outputPath),{recursive:true})
     await fs.writeFile(outputPath,html)
+  }
+  // Keep page bodies and all blog HTML exactly as rendered; patch only non-blog head metadata.
+  const seoPages=[...pages.filter(p=>!['/blog','/404'].includes(p.pathname)).map(p=>({pathname:p.pathname,file:p.file})),...localizedCorePages.filter(p=>!p.pathname.endsWith('/blog')).map(p=>({...p,file:p.pathname.slice(1).replace(/\/$/,'/index')+'.html'})),...servicePages.map(p=>({...p,file:p.pathname.slice(1)+'.html'})),...productPages.map(p=>({...p,file:p.pathname.slice(1)+'.html'}))]
+  for(const page of seoPages){
+    const file=path.resolve('dist',page.file)
+    const html=await fs.readFile(file,'utf8')
+    const split=html.indexOf('</head>')
+    let head=html.slice(0,split)
+    const meta=getNonBlogMetadata(page.pathname)
+    if(meta?.title){
+      head=head.replace(/<title>.*?<\/title>/,`<title>${escape(meta.title)}</title>`)
+      head=head.replace(/(<meta property="og:title" content=")[^"]*("\s*\/>)/,(_,a,b)=>a+escape(meta.title)+b)
+    }
+    if(meta?.description)head=head.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*("\s*\/>)/g,(_,a,b)=>a+escape(meta.description)+b)
+    if(!/<meta property="og:image"/.test(head))head+='\n<meta property="og:image" content="https://mingrihealth.com/hero-realistic-capsule.png" />'
+    const title=head.match(/<title>(.*?)<\/title>/)?.[1]||''
+    const description=head.match(/<meta name="description" content="([^"]*)"/)?.[1]||''
+    const image=head.match(/<meta property="og:image" content="([^"]*)"/)?.[1]||''
+    head=head.replace(/<meta name="twitter:(?:card|title|description|image)"[^>]*>/g,'')
+    head+=`\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${title}" />\n<meta name="twitter:description" content="${description}" />\n<meta name="twitter:image" content="${image}" />\n`
+    await fs.writeFile(file,head+html.slice(split))
   }
   const sitemapPath = path.resolve('dist/sitemap.xml')
   const sitemap = await fs.readFile(sitemapPath, 'utf8')

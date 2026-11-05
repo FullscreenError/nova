@@ -65,7 +65,7 @@ export default function CardNav({ items, language = 'en', onLanguageChange, cont
       </div>
       <div className="card-nav-content" aria-hidden={!open}>
         {items.map((item, index) => <section key={index} ref={element => cardsRef.current[index] = element} className="nav-card" style={{ background:item.bgColor, color:item.textColor }}>
-          <div className="nav-card-head"><span>0{index + 1}</span><h3>{item.label}</h3></div>
+          <div className="nav-card-head"><span>0{index + 1}</span><p className="nav-card-label">{item.label}</p></div>
           <div className="nav-card-links">{item.links.map(link => <a key={link.href} href={link.href} onClick={close}><ArrowUpRight size={14}/>{link.label}</a>)}</div>
         </section>)}
       </div>
