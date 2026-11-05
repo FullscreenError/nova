@@ -3,6 +3,7 @@ import { matchService, servicePath } from './serviceRoutes'
 import ProductFormatPage from './ProductFormatPage'
 import { matchProductFormat, productFormats, productPath } from './productRoutes'
 import React from 'react'
+import NonBlogSeo from './NonBlogSeo'
 import ProcessExplorer from './ProcessExplorer'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { ArrowUpRight, Check, Factory, FlaskConical, Globe2, MoveRight, PackageCheck, Sparkles } from 'lucide-react'
@@ -261,7 +262,7 @@ export function SiteRoot({pathname='/'}){
   const corePage=coreRoute?.page==='about'?<AboutPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='contact'?<ContactPage initialLanguage={coreRoute.language}/>:coreRoute?.page==='privacy'?<PrivacyPolicy initialLanguage={coreRoute.language}/>:coreRoute?.page==='services'?<BusinessServices initialLanguage={coreRoute.language}/>:coreRoute?.page==='products'?<ProductCatalog products={products} initialLanguage={coreRoute.language}/>:coreRoute?.page==='blog'?<BlogIndex initialLanguage={coreRoute.language}/>:['faq','industries','quality'].includes(coreRoute?.page)?<KnowledgePage page={coreRoute.page} initialLanguage={coreRoute.language}/>:coreRoute?.page==='home'?<App initialLanguage={coreRoute.language}/>:null
   const notFoundLanguage=pagePath.startsWith('/zh/')?'zh':pagePath.startsWith('/ru/')?'ru':'en'
   const rootPage=serviceRoute?<ServiceDetail {...serviceRoute}/>:productFormatRoute?<ProductFormatPage {...productFormatRoute}/>:blogRoute?.slug?<BlogArticle index={blogRoute.index} language={blogRoute.language}/>:corePage?corePage:isProductCatalog?<ProductCatalog products={products}/>:isBusinessServices?<BusinessServices/>:isPrivacyPolicy?<PrivacyPolicy/>:isAboutPage?<AboutPage/>:isContactPage?<ContactPage/>:<NotFoundPage language={notFoundLanguage}/>
-  return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}</AccessibilityBoundary></React.StrictMode>
+  return <React.StrictMode><AccessibilityBoundary><EntranceMotion/>{rootPage}<NonBlogSeo pathname={pagePath}/></AccessibilityBoundary></React.StrictMode>
 }
 
 if(typeof document!=='undefined'){

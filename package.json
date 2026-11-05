@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/check-knowledge-pages.mjs && node scripts/check-blog-pages.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/check-knowledge-pages.mjs && node scripts/check-blog-pages.mjs && node scripts/check-seo-metadata.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test"
   },
