@@ -343,3 +343,17 @@ test('articles 26 and 27 preserve requested contextual links and FAQ structure',
   assert.ok(documentation.sections.en.some(section=>section.title==='Case Example: US Private Label Prebiotic Powder'))
   assert.ok(documentation.sections.en.some(section=>section.title==='Case Example: UAE Multi-SKU Private Label Project'))
 })
+test('articles 29 and 30 preserve requested tables, FAQs and contextual links',()=>{
+  const specs=[['custom-gummy-supplement-manufacturing-china',4,6],['private-label-powder-supplements-china',5,8]]
+  for(const [slug,tableCount,faqCount] of specs){
+    const post=blogPosts.find(p=>p.slug===slug)
+    assert.ok(post,slug)
+    const sections=post.sections.en
+    assert.equal(sections.flatMap(s=>s.blocks).filter(b=>b.type==='table').length,tableCount)
+    const faqStart=sections.findIndex(s=>s.title==='Frequently Asked Questions')
+    assert.equal(sections.slice(faqStart+1).filter(s=>s.level===2).length,faqCount)
+    const links=sections.flatMap(s=>s.blocks).flatMap(b=>b.links||[])
+    assert.equal(new Set(links.map(l=>l.href)).size,6)
+    for(const section of sections)for(const block of section.blocks)for(const link of block.links||[])assert.ok(block.text.includes(link.text))
+  }
+})
