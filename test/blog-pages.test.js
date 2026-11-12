@@ -357,3 +357,19 @@ test('articles 29 and 30 preserve requested tables, FAQs and contextual links',(
     for(const section of sections)for(const block of section.blocks)for(const link of block.links||[])assert.ok(block.text.includes(link.text))
   }
 })
+
+test('articles 31 and 32 preserve tables, FAQs, heading levels and requested links',()=>{
+  for(const [slug,linkCount] of [['private-label-probiotic-capsules-china',5],['fish-oil-softgel-manufacturing-china',6]]){
+    const post=blogPosts.find(p=>p.slug===slug)
+    assert.ok(post,slug)
+    const sections=post.sections.en
+    const blocks=sections.flatMap(s=>s.blocks)
+    assert.equal(blocks.filter(b=>b.type==='table').length,2)
+    assert.ok(sections.every(s=>[1,2].includes(s.level)))
+    const faq=sections.findIndex(s=>s.title==='Frequently Asked Questions')
+    assert.equal(sections.slice(faq+1).filter(s=>s.level===2).length,6)
+    const links=blocks.flatMap(b=>b.links||[])
+    assert.equal(new Set(links.map(l=>l.href)).size,linkCount)
+    for(const b of blocks)for(const l of b.links||[])assert.ok(b.text.includes(l.text))
+  }
+})
