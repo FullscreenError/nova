@@ -373,3 +373,18 @@ test('articles 31 and 32 preserve tables, FAQs, heading levels and requested lin
     for(const b of blocks)for(const l of b.links||[])assert.ok(b.text.includes(l.text))
   }
 })
+
+test('article 33 preserves supplier comparison tables, FAQs and ten requested link destinations',()=>{
+  const post=blogPosts.find(p=>p.slug==='health-supplement-manufacturers-china-2026-comparison')
+  assert.ok(post)
+  const sections=post.sections.en,blocks=sections.flatMap(s=>s.blocks)
+  assert.equal(blocks.filter(b=>b.type==='table').length,4)
+  const faq=sections.findIndex(s=>s.title==='Frequently Asked Questions')
+  assert.equal(sections.slice(faq+1).filter(s=>s.level===2).length,12)
+  const links=blocks.flatMap(b=>b.links||[])
+  assert.equal(new Set(links.map(l=>l.href)).size,10)
+  assert.equal(new Set(links.filter(l=>l.href.startsWith('https:')).map(l=>l.href)).size,4)
+  for(const b of blocks)for(const l of b.links||[])assert.ok(b.text.includes(l.text))
+  const pharmacy=blocks.find(b=>b.text?.startsWith('For related purchasing considerations'))
+  assert.deepEqual(pharmacy.links,[{text:'Private Label Dietary Supplements for Pharmacies',href:'/blog/private-label-dietary-supplements-pharmacies-china'}])
+})
