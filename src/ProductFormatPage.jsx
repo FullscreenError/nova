@@ -7,7 +7,7 @@ import SiteHeader from './SiteHeader'
 import { corePath } from './coreRoutes'
 import { catalogPhotos, productCollections } from './ProductCatalog'
 import { productFormats, productLanguages, productPath } from './productRoutes'
-import { productFormatContent, productCommonQuestions } from './productFormatContent'
+import { productFormatContent, productCommonQuestions, productPackSpecifications } from './productFormatContent'
 import './ProductCatalog.css'
 import './Breadcrumbs.css'
 import './ProductFormatPage.css'
@@ -52,7 +52,7 @@ export default function ProductFormatPage({ index, language }) {
     <nav className="breadcrumbs shell" aria-label={t(['面包屑导航', 'Breadcrumb', 'Навигационная цепочка'])}><ol><li><a href={corePath('home',language)}>{labels.home}</a></li><li><span aria-hidden="true">›</span><a href={corePath('products',language)}>{labels.products}</a></li><li><span aria-hidden="true">›</span><span aria-current="page">{title}</span></li></ol></nav>
 
     <section className="format-hero shell">
-      <div className="format-hero-copy"><p className="kicker">{t(['产品剂型', 'Product Format', 'Форма продукта'])}</p><h1>{language==='en'?keywordPages[route].h1:title}</h1><p>{description}</p><button type="button" onClick={() => openInquiry(title)}>{labels.inquiry}<ArrowUpRight size={18} aria-hidden="true"/></button></div>
+      <div className="format-hero-copy"><p className="kicker">{t(['产品剂型', 'Product Format', 'Форма продукта'])}</p><h1>{language==='en'?keywordPages[route].h1:title}</h1><p>{description}</p>{productPackSpecifications[format.shape]&&<p className="product-pack-specification">{t(productPackSpecifications[format.shape])}</p>}<button type="button" onClick={() => openInquiry(title)}>{labels.inquiry}<ArrowUpRight size={18} aria-hidden="true"/></button></div>
       <figure className="format-hero-media"><img src={photo.src} alt={t(photo.alt)} width="1200" height="1200" fetchPriority="high"/><figcaption>{t(['产品图片用于展示剂型与包装方向，具体方案按项目确认。', 'Image shows a format and packaging direction. Confirm the final plan for each project.', 'Изображение показывает направление формы и упаковки. Итоговый вариант согласуется для проекта.'])}</figcaption></figure>
     </section>
 
@@ -63,7 +63,7 @@ export default function ProductFormatPage({ index, language }) {
 
     <section className="format-directions shell" aria-labelledby="format-directions-title">
       <div className="format-section-heading"><h2 id="format-directions-title">{t(['可沟通的产品方向', 'Product Directions', 'Направления продуктов'])}</h2><p>{t(['以下内容用于建立沟通起点。配方、含量、规格和标签内容以项目确认为准。', 'Use these examples as a starting point. Confirm formula, potency, specification and label copy for each project.', 'Эти примеры служат отправной точкой. Состав, дозировка, спецификация и маркировка согласуются для проекта.'])}</p></div>
-      <div className="format-direction-grid">{products.map(item => <article key={item.en}><img src={item.image} alt={t(item.title)} width="1254" height="1254" loading="lazy" decoding="async"/><div><small>{clean(item.en)}</small><h3>{t(item.title)}</h3><p>{t(item.intro)}</p><button type="button" onClick={() => openInquiry(t(item.title))}>{t(['咨询产品方向', 'Discuss This Product', 'Обсудить продукт'])}<ArrowUpRight size={16} aria-hidden="true"/></button></div></article>)}</div>
+      <div className="format-direction-grid">{products.map(item => <article key={item.en}><img src={item.image} alt={t(item.title)} width="1254" height="1254" loading="lazy" decoding="async"/><div><small>{clean(item.en)}</small><h3>{t(item.title)}</h3><p>{t(item.intro)}</p>{productPackSpecifications[format.shape]&&<p className="product-pack-specification">{t(productPackSpecifications[format.shape])}</p>}<button type="button" onClick={() => openInquiry(t(item.title))}>{t(['咨询产品方向', 'Discuss This Product', 'Обсудить продукт'])}<ArrowUpRight size={16} aria-hidden="true"/></button></div></article>)}</div>
     </section>
 
     <div className="shell"><ProjectPlanning path={route} language={language}/></div>

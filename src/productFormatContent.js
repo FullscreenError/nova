@@ -27,3 +27,22 @@ export const productCommonQuestions = [
   [['包装和贴牌是否可以一起沟通？', 'Can packaging and private label be discussed together?', 'Можно ли одновременно обсудить упаковку и private label?'], ['可以。包装规格、标签信息与贴牌需求会结合产品方案和目标市场共同确认。', 'Yes. Packaging specifications, label information and private-label requirements are reviewed with the product plan and target market.', 'Да. Упаковка, маркировка и private label согласуются вместе с продуктом и требованиями рынка.']],
   [['如何确认配方与标签是否适合目标市场？', 'How is market suitability reviewed?', 'Как проверяется соответствие целевому рынку?'], ['立项时需要明确目标市场，并结合原料资料、产品类别和标签要求进行专项确认。', 'Define the target market at project start, then review ingredient documentation, product category and label requirements.', 'В начале проекта определяется рынок, затем проверяются документы на сырье, категория продукта и требования к маркировке.']],
 ]
+
+// Capsule counts confirmed by the customer; powder sizes are market references, not dosage advice.
+export const productPackSpecifications = {
+  softgel: [
+    '瓶装规格：30、60、90、120、150、180粒/瓶。',
+    'Bottle sizes: 30, 60, 90, 120, 150 or 180 softgels per bottle.',
+    'Фасовка: 30, 60, 90, 120, 150 или 180 мягких капсул во флаконе.',
+  ],
+  capsule: [
+    '瓶装规格：30、60、90、120、150、180粒/瓶。',
+    'Bottle sizes: 30, 60, 90, 120, 150 or 180 capsules per bottle.',
+    'Фасовка: 30, 60, 90, 120, 150 или 180 твёрдых капсул во флаконе.',
+  ],
+  powder: [
+    '常见包装参考：罐装或袋装净含量250g、500g、1kg；独立袋装10g×10袋/盒。最终净含量、袋数和包材按配方及项目确认，包装净含量不代表建议服用量。',
+    'Common market pack references: 250 g, 500 g or 1 kg tubs/pouches; 10 g sachets in a 10-sachet box. Final net weight, pack count and materials depend on the formula and project. Pack weight is not a recommended serving size.',
+    'Распространённые варианты на рынке: банки или пакеты по 250 г, 500 г или 1 кг; коробка из 10 саше по 10 г. Масса нетто, количество и материалы согласуются с учётом рецептуры и проекта. Масса упаковки не является рекомендуемой порцией.',
+  ],
+}

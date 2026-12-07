@@ -33,3 +33,11 @@ Implemented December 7, 2026 from the supplied keyword-layout proposal. URLs, Ch
 - No URL migration is needed. Existing sitemap generation continues to include the unchanged URLs.
 - After deployment, inspect representative URLs in GSC and monitor page/keyword groups in GSC/Semrush. Supplied search volume/KD estimates were not independently revalidated, and ranking gains are not guaranteed.
 - CMS, analytics instrumentation and external account changes are outside this change.
+
+## Packaging specification update
+
+Customer confirmed 30, 60, 90, 120, 150 and 180 units per bottle across softgel and hard-capsule products. Displayed on all corresponding catalog product cards, format-page product cards and format introductions in English, Chinese and Russian. These counts do not establish capsule fill weight, ingredient potency or MOQ.
+
+Powder market references shown: 250 g, 500 g and 1 kg tubs/pouches; 10 g sachets in a 10-sachet box. These are packaging discussion references, not claims of stock availability or recommended serving amounts. Final formula/material compatibility is confirmed per project.
+
+Sources checked: Myprotein Impact Whey (250 g / 1 kg / 2.5 kg / 5 kg): https://www.myprotein.com/p/sports-nutrition/myprotein-impact-whey-protein-v2-rocky-road-2.5kg/12309362/ ; Myprotein Impact Plant Protein page listing 500 g creatine: https://www.myprotein.com/p/sports-nutrition/vegan-protein-blend/11776868/?variation=17882479 ; Vital Proteins collagen sachets (10 x 10 g): https://www.vitalproteins.co.uk/collagen-peptides-uk.html . No competitor efficacy or nutritional claims were imported.
