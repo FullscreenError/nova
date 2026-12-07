@@ -1,3 +1,4 @@
+import { keywordPages } from './keywordPageContent.js'
 import { Factory, FlaskConical, Globe2, Sparkles } from 'lucide-react'
 export const entries=[
   {id:'formula',no:'01',icon:FlaskConical,en:'FORMULA & PRODUCT DEVELOPMENT',title:['配方与产品研发','Formula & product development','Разработка рецептур'],intro:['从市场需求开始，将目标人群、功能方向、剂型、口感与成本转化为可生产的产品方案。','MINGRI HEALTH supports custom formula dietary supplement development based on target market, product concept, dosage form and project requirements. Turn audience, benefit, format, taste and target cost into a manufacturable product plan.','Превращаем аудиторию, функцию, форму, вкус и стоимость в готовый производственный план.'],forWhom:['新产品立项','已有概念需要落地','现有产品升级'],services:['市场与竞品方向梳理','原料和功能成分建议','剂型、规格与口感设计','配方打样与迭代','稳定性及量产可行性评估'],outputs:['配方方向与产品规格','样品及迭代记录','量产建议与成本区间']},
@@ -7,10 +8,10 @@ export const entries=[
 ]
 
 export const englishServiceSeo=[
-  {h1:'Custom Formula Dietary Supplements',subtitle:'Formula & product development',metaTitle:'Custom Formula Dietary Supplements | MINGRI HEALTH',metaDescription:'MINGRI HEALTH supports custom formula dietary supplement development, including formula direction, dosage form, sampling, specification and scale-up planning.'},
-  {h1:'Dietary Supplement Manufacturer in China',subtitle:'OEM / ODM Manufacturing',metaTitle:'Dietary Supplement Manufacturer in China | MINGRI HEALTH',metaDescription:'MINGRI HEALTH supports OEM, ODM and Private Label dietary supplement manufacturing in China, with sampling, packaging and scaled production for overseas markets.'},
-  {h1:'Private Label Dietary Supplements',subtitle:'Own brand & ready solutions',metaTitle:'Private Label Dietary Supplements | MINGRI HEALTH',metaDescription:'MINGRI HEALTH supports Private Label dietary supplement projects with product direction, dosage form, packaging coordination, sampling and manufacturing.'},
-]
+  ['/services/custom-formula-supplements','Formula & product development'],
+  ['/services/health-supplement-manufacturer','OEM / ODM Manufacturing'],
+  ['/services/private-label-supplements','Own brand & ready solutions'],
+].map(([path,subtitle])=>({h1:keywordPages[path].h1,subtitle,metaTitle:keywordPages[path].title,metaDescription:keywordPages[path].description}))
 export const detailTranslations={
   en:[
     {forWhom:['New product initiatives','Concepts that need execution','Existing product upgrades'],services:['Market and competitor review','Ingredient and active-component guidance','Format, specification and taste design','Formula sampling and iteration','Stability and scale-up feasibility'],outputs:['Formula direction and product specification','Samples and iteration records','Scale-up guidance and cost range']},

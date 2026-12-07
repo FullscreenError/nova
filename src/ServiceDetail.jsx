@@ -1,3 +1,4 @@
+import ProjectPlanning from './ProjectPlanning'
 import React from 'react'
 import RelatedBuyerGuides from './RelatedBuyerGuides'
 import { ArrowUpRight } from 'lucide-react'
@@ -54,6 +55,7 @@ export default function ServiceDetail({ index, language }) {
       <section className="service-overview"><h2>{t(['合作范围', 'Scope of cooperation', 'Объем сотрудничества'])}</h2><div className="business-details">{[[t(['适合客户', 'Who it is for', 'Для кого']), details.forWhom], [t(['服务内容', 'What we do', 'Что мы делаем']), details.services], [t(['交付内容', 'Deliverables', 'Результаты']), details.outputs]].map(([label, values]) => <section key={label}><h3>{label}</h3><ul>{values.map(value => <li key={value}>{value}</li>)}</ul></section>)}</div></section>
       {index===0&&<CustomFormulaModules language={language}/>}
       {index===1&&<OemWorkflow language={language}/>}
+      <ProjectPlanning path={servicePath(index,language)} language={language}/>
       <section className="service-faq" id="faq"><h2>{t(['合作常见问题', 'Planning your project', 'Вопросы по проекту'])}</h2>{faq.map(([q,a],questionIndex) => <article key={t(q)}><h3>{t(q)}</h3>{t(a).split('\n').map((paragraph,i,paragraphs)=><p key={i}>{i===paragraphs.length-1&&getServiceAnswerLink(index,questionIndex,language)?<a href={getServiceAnswerLink(index,questionIndex,language)}>{paragraph}</a>:paragraph}</p>)}</article>)}</section>
       {index===0&&<FormulaManufacturing language={language}/>}
       <section className="service-resources"><h2>{t(['产品与公司资料', 'Products and company information', 'Продукция и компания'])}</h2><a href={corePath('products',language)}>{t(['查看可选产品剂型', 'Explore product formats', 'Формы продукции'])} ↗</a><a href={corePath('about',language)}>{t(['了解公司与质量体系', 'Company and quality overview', 'Компания и система качества'])} ↗</a></section>
