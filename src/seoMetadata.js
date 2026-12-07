@@ -1,3 +1,4 @@
+import { keywordPages } from './keywordPageContent.js'
 // SEO-only overrides. Visible copy and structured data stay in their existing modules.
 export const nonBlogMetadata = {
   "/zh/": {
@@ -65,7 +66,8 @@ export const nonBlogMetadata = {
   },
   "/ru/services/health-supplement-manufacturer": {
     "description": "OEM/ODM и Private Label производство добавок в Китае: образцы, упаковка, контроль качества и координация поставки. Обсудите проект с MINGRI HEALTH."
-  }
+  },
+  ...keywordPages
 }
 export function getNonBlogMetadata(pathname) {
   const path=pathname.replace(/\.html$/,'').replace(/\/+$/,'')||'/'
